@@ -521,8 +521,8 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   weaponHolder: {fileID: 6083736677602633262}
   startingWeapons:
-  - {fileID: 5712255810809184627, guid: 17e7fa63f19c1ab488c429101edc55de, type: 3}
-  - {fileID: 8886863889923736824, guid: 294e596bc1e9be946a70917e0fdb0214, type: 3}
+  - {fileID: 696349025596042653, guid: 972b5d01cedb2154b879077b407d2e1e, type: 3}
+  - {fileID: 1321515078087972662, guid: 492f65df7532aef449ecbf78648a6ecd, type: 3}
   - {fileID: 1965139093139232967, guid: a811ac46e3b0d80439ab8f92ab50e127, type: 3}
   playerAudioSource: {fileID: 8039334168045396443}
   playerCamera: {fileID: 5389514998902060546}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: sten
   m_EditorClassIdentifier: Assembly-CSharp::FirearmData
   weaponName: Sten MK2
-  icon: {fileID: 21300000, guid: 580f36c8cfb05a948b45d2025f811412, type: 3}
+  icon: {fileID: 21300000, guid: 9ab418e41c54c6f47b9d928003ffe8b4, type: 3}
   damage: 14
   impactForce: 120
   movementSpeedMultiplier: 1

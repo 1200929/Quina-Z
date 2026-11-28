@@ -1,0 +1,16 @@
+draw
+g36c reload sound.mp3 by GFL7 -- https://freesound.org/s/276960/ -- License: Creative Commons 0
+G3 Bolt Slap (2) by smill.and.welson -- https://freesound.org/s/858721/ -- License: Attribution 4.0
+Punches and hits by DSPena -- https://freesound.org/s/241950/ -- License: Creative Commons 0
+
+reload
+g36c reload sound.mp3 by GFL7 -- https://freesound.org/s/276960/ -- License: Creative Commons 0
+G3 Bolt Slap (2) by smill.and.welson -- https://freesound.org/s/858721/ -- License: Attribution 4.0
+Punches and hits by DSPena -- https://freesound.org/s/241950/ -- License: Creative Commons 0
+
+fire
+An AK-47 being shot // has distinctive metallic kalashnikov-esque report by serøutōnin--deprivəd -- https://freesound.org/s/855841/ -- License: Creative Commons 0
+
+fire_suppressed
+An AK-47 being shot // has distinctive metallic kalashnikov-esque report by serøutōnin--deprivəd -- https://freesound.org/s/855841/ -- License: Creative Commons 0
+Stapler 12 by Geoff-Bremner-Audio -- https://freesound.org/s/759397/ -- License: Attribution NonCommercial 4.0

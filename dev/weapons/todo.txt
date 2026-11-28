@@ -5,17 +5,17 @@ sawedoff_doublebarrel_shotgun
 holy_handgrenade
 blunderbuss
 sword_puzzle (d afonso henriques)
-
-//missing sound
 g3a3
 g3a3_upgraded
 ar10
+
+//missing sound
 glock17
 
 //RIGGED
+sten
 
 //MODELS
-sten
 mp18 (sten anims)
 scarl (ar10 anims)
 bow

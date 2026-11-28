@@ -17,8 +17,8 @@ MonoBehaviour:
   damage: 38
   impactForce: 400
   movementSpeedMultiplier: 0.92
-  attackSound: {fileID: 0}
-  drawSound: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: 23456c49deaacb246a907c8ce2779a34, type: 3}
+  drawSound: {fileID: 8300000, guid: d1a7b3639ecb466419421749343f7e38, type: 3}
   pellets: 1
   range: 2000
   damageAtMaxRange: 0.9
@@ -60,5 +60,5 @@ MonoBehaviour:
   recoilRecoveryDelay: 0.15
   useFireDelay: 0
   fireDelay: 0.1
-  reloadSound: {fileID: 0}
-  emptySound: {fileID: 0}
+  reloadSound: {fileID: 8300000, guid: d62eb9d1a7c61264db96e08feec8b02d, type: 3}
+  emptySound: {fileID: 8300000, guid: 556d4aefdb794aa4d8c1ee7ad9582879, type: 3}
