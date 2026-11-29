@@ -56,8 +56,8 @@ MonoBehaviour:
   recoilPitchMax: 2.25
   recoilYawMin: -1.95
   recoilYawMax: 1.95
-  recoilRecoverySpeed: 6
-  recoilRecoveryDelay: 0.15
+  recoilRecoverySpeed: 25
+  recoilRecoveryDelay: 0.2
   useFireDelay: 0
   fireDelay: 0.1
   reloadSound: {fileID: 8300000, guid: d62eb9d1a7c61264db96e08feec8b02d, type: 3}

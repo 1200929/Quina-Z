@@ -61,4 +61,4 @@ MonoBehaviour:
   useFireDelay: 1
   fireDelay: 0.44
   reloadSound: {fileID: 8300000, guid: e4297dccdc9125043ad2feed3e51c9f6, type: 3}
-  emptySound: {fileID: 8300000, guid: 94f4082b7146f104ea966ae9923f3854, type: 3}
+  emptySound: {fileID: 8300000, guid: 37bd5abb19ed77a43b5bf0885205efb1, type: 3}

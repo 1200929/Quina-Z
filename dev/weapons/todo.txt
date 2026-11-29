@@ -8,15 +8,14 @@ sword_puzzle (d afonso henriques)
 g3a3
 g3a3_upgraded
 ar10
-
-//missing sound
+sten
 glock17
 
+//missing sound
+
 //RIGGED
-sten
 
 //MODELS
-mp18 (sten anims)
 scarl (ar10 anims)
 bow
 crossbow
@@ -25,25 +24,29 @@ crossbow_spin
 kar98k
 
 //UP NEXT
-pá de padeiro
 axe (pa anims)
 dagger
-spear
-polearm
 greatsword (puzzle sword anims)
-
 p08
+pá de padeiro
+spear
+fabarm stf 12
+lewis gun
+m79 gl
+
+//no
+polearm
+
 c96
 sw model 10
 usp
 beretta 92
 
 charleville musket
-kar98k
 
+mp18 (sten anims)
 uzi
 
-fabarm stf 12
 spas 15
 
 fn fal
@@ -51,7 +54,6 @@ sg543
 g36k
 hk416/7
 
-lewis gun
 madsen
 m60e3
 minimi
@@ -61,6 +63,5 @@ awsf
 barret m82
 
 bazooka
-m79 gl
 milkor mgl
 m72 law
