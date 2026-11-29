@@ -304,6 +304,12 @@ public class WeaponFirearm : Weapon
         ServerFire(origin, dir);
     }
 
+    [Rpc(SendTo.ClientsAndHost, Delivery = RpcDelivery.Unreliable)]
+    private void BulletHoleRpc(Vector3 point, Vector3 normal)
+    {
+        BulletHoles.Spawn(point, normal);
+    }
+
     /// <summary>
     /// Server side of one bullet. Walks along the ray hit by hit: damages targets (losing some damage
     /// for each one passed), and tries to go through walls using the data's penetration settings.
@@ -352,6 +358,10 @@ public class WeaponFirearm : Weapon
 
                 // Solid, non-damageable surface
                 RaiseHit(hit, false);
+
+                // Buraco na parede (sem buracos em corpos nem em objetos que se movem)
+                if (hit.collider.attachedRigidbody == null)
+                BulletHoleRpc(hit.point, hit.normal);
 
                 if (!TryPassWall(hit, dir, out Vector3 exitPoint, out float thickness)) return;
 
