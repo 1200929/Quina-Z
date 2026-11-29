@@ -117,30 +117,43 @@ public class ZombieHealth : NetworkBehaviour, IDamageable
     }
 
     // Called by Weapon when a shot lands on this zombie (info). Only the server applies damage.
-    public void TakeDamage(DamageInfo info)
+   public void TakeDamage(DamageInfo info)
     {
-        if (!IsServer) return;
-        if (IsDead) return;
+    if (!IsServer) return;
+    if (IsDead) return;
 
-        // Explosions hit the whole body, so they never count as headshots or leg hits
-        bool bodyPartHit = info.type != DamageType.Explosion;
-        bool headshot = bodyPartHit && IsHead(info.collider);
+    // Explosions hit the whole body, so they never count as headshots or leg hits
+    bool bodyPartHit = info.type != DamageType.Explosion;
+    bool headshot = bodyPartHit && IsHead(info.collider);
 
-        float multiplier = headshot ? headMultiplier : 1f;
-        CurrentHealth -= info.damage * multiplier;
+    float multiplier = headshot ? headMultiplier : 1f;
+    CurrentHealth -= info.damage * multiplier;
+    bool kill = CurrentHealth <= 0f;
 
-        int pointsEarned = torsoPoints; // Default for now, any part that is not the legs or head is considered the torso for testing purposes.
-        if (headshot) pointsEarned = headPoints;
-        else if (bodyPartHit && IsLeg(info.collider)) pointsEarned = legPoints;
+    int pointsEarned = torsoPoints; // Default for now, any part that is not the legs or head is considered the torso for testing purposes.
+    if (headshot) pointsEarned = headPoints;
+    else if (bodyPartHit && IsLeg(info.collider)) pointsEarned = legPoints;
 
-        if (CurrentHealth <= 0f) pointsEarned += killBonus;
+    if (kill) pointsEarned += killBonus;
 
-        if (info.source != null)
-        {
-            PlayerPoints player = info.source.GetComponentInParent<PlayerPoints>();
-            if (player != null) player.AddPoints(pointsEarned);
-        }
-        if (CurrentHealth <= 0f) Die(info);
+    if (info.source != null)
+    {
+        PlayerPoints player = info.source.GetComponentInParent<PlayerPoints>();
+        if (player != null) player.AddPoints(pointsEarned);
+
+        // Avisa o jogador que disparou (só ele vê o marcador de acerto)
+        if (info.source.IsSpawned)
+            HitConfirmedRpc(headshot, kill, RpcTarget.Single(info.source.OwnerClientId, RpcTargetUse.Temp));
+    }
+
+    if (kill) Die(info);
+    }
+
+// Corre só na máquina de quem disparou
+    [Rpc(SendTo.SpecifiedInParams)]
+    private void HitConfirmedRpc(bool headshot, bool kill, RpcParams rpcParams = default)
+    {
+        HitMarker.Show(headshot, kill);
     }
 
     private static void SetLayerRecursive(Transform t, int layer)
