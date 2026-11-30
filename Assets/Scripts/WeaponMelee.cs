@@ -141,7 +141,9 @@ public class WeaponMelee : Weapon
 
         if (!serverHitThisSwing.Add(target)) return; // already damaged by an earlier ray of this swing
 
-        DealDamage(target, hit, dir, data.damage, DamageType.Melee);
+        PlayerPerks ownerPerks = GetComponentInParent<PlayerPerks>();
+        float damage = data.damage * (ownerPerks != null ? ownerPerks.MeleeDamageMultiplier : 1f);
+        DealDamage(target, hit, dir, damage, DamageType.Melee);
         PlayHitSound(true, hit.point);
         RaiseHit(hit, true);
         if (data.stopSwingOnHit) StopSwing(swingId);

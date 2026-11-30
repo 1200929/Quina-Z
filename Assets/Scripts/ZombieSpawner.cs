@@ -13,6 +13,8 @@ public class ZombieSpawner : NetworkBehaviour
     public GameObject zombiePrefab;
     public int maxZombiesOnMap = 10;
     public float timeBetweenWaves = 5f;
+    [Tooltip("Segundos que os jogadores têm, no fim de cada ronda, para escolher o perk.")]
+    public float perkSelectionTime = 15f;
     public float spawnDelay = 1.5f;
 
     [Header("Spawn Locations & UI")]
@@ -82,9 +84,28 @@ public class ZombieSpawner : NetworkBehaviour
             player.CommitPoints();
         }
 
+        // Fim de uma ronda (não na primeira): cura 25% e abre a escolha de perks
+        bool roundJustEnded = currentWave.Value > 0;
+        float wait = timeBetweenWaves;
+        if (roundJustEnded)
+        {
+            foreach (PlayerHealth health in FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None))
+                health.HealRoundEnd();
+
+            if (PerkManager.Instance != null)
+            {
+                PerkManager.Instance.BeginSelection(perkSelectionTime);
+                wait = perkSelectionTime;
+            }
+        }
+
         currentWave.Value++; // todos os clientes recebem o novo valor
 
-        yield return new WaitForSeconds(timeBetweenWaves);
+        yield return new WaitForSeconds(wait);
+
+        // Quem não escolheu recebe um perk ao acaso e o menu fecha
+        if (roundJustEnded && PerkManager.Instance != null)
+            PerkManager.Instance.EndSelection();
 
         int waveIndex = currentWave.Value - 1; // Wave 1 is Index 0
         if (waveIndex < zombiesPerWave.Length)

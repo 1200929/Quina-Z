@@ -41,12 +41,16 @@ public class PlayerMovement : NetworkBehaviour
     private float xRotation = 0f;
 
     private WeaponManager weaponManager;
+    private PlayerPerks perks;
+    private float MaxStamina => maxStamina * (perks != null ? perks.MaxStaminaMultiplier : 1f);
+    private float StaminaRegen => staminaRegenPerSecond * (perks != null ? perks.StaminaRegenMultiplier : 1f);
     private Weapon ActiveWeapon => weaponManager != null ? weaponManager.ActiveWeapon : null;
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
         weaponManager = GetComponent<WeaponManager>();
+        perks = GetComponent<PlayerPerks>();
         stamina = maxStamina;
     }
 
@@ -120,6 +124,8 @@ public class PlayerMovement : NetworkBehaviour
 
     private void HandleLook()
     {
+        if (PerkMenu.IsOpen) return; // menu de perks aberto: a camara fica quieta
+
         float mouseX = lookInput.x * mouseSensitivity;
         float mouseY = lookInput.y * mouseSensitivity;
 
@@ -160,14 +166,14 @@ public class PlayerMovement : NetworkBehaviour
             if (regenTimer > 0f)
                 regenTimer -= Time.deltaTime;
             else
-                stamina = Mathf.Min(maxStamina, stamina + staminaRegenPerSecond * Time.deltaTime);
+                stamina = Mathf.Min(MaxStamina, stamina + StaminaRegen * Time.deltaTime);
         }
 
         // A barra fica visível enquanto corres ou a recuperar, e só desaparece quando está cheia
         if (staminaHUD != null)
         {
-            staminaHUD.SetValue(stamina / maxStamina);
-            staminaHUD.Show(isSprinting || stamina < maxStamina);
+            staminaHUD.SetValue(stamina / MaxStamina);
+            staminaHUD.Show(isSprinting || stamina < MaxStamina);
         }
     }
 

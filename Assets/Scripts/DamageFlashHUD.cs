@@ -122,8 +122,8 @@ public class DamageFlashHUD : MonoBehaviour
     {
         // Fração de vida atual (0 a 1). Sem jogador ligado, considera-se vida cheia.
         float fraction = 1f;
-        if (health != null && health.maxHealth > 0f)
-            fraction = Mathf.Clamp01(health.currentHealth.Value / health.maxHealth);
+        if (health != null && health.MaxHealth > 0f)
+            fraction = Mathf.Clamp01(health.currentHealth.Value / health.MaxHealth);
         if (previewLowHealth) fraction = lowHealthThreshold * 0.5f;
 
         bool isLow = fraction <= lowHealthThreshold;

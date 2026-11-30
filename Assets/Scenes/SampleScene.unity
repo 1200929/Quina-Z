@@ -1173,6 +1173,86 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &432940125
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 432940128}
+  - component: {fileID: 432940126}
+  - component: {fileID: 432940127}
+  m_Layer: 0
+  m_Name: PerkManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &432940126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 432940125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 2713709391
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
+--- !u!114 &432940127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 432940125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c020f75f62d11e469d1916e7afb777f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PerkManager
+  ShowTopMostFoldoutHeaderGroup: 1
+  catalog:
+  - {fileID: 11400000, guid: 323fc6d526f48c54eb042981864f9505, type: 2}
+  - {fileID: 11400000, guid: 44ce11407e9d1a34bbe5189b40410462, type: 2}
+  - {fileID: 11400000, guid: b8a1bf6088ecdca45b3510bec3ce8f66, type: 2}
+  - {fileID: 11400000, guid: 39ae1112c78d33040b21f01012539094, type: 2}
+  - {fileID: 11400000, guid: 114fa83853a121d47861db23c3c998d9, type: 2}
+  choicesPerRound: 3
+--- !u!4 &432940128
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 432940125}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.60384, y: 0, z: -8.64576}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &433316851
 GameObject:
   m_ObjectHideFlags: 0
@@ -3437,6 +3517,7 @@ GameObject:
   - component: {fileID: 1344343110}
   - component: {fileID: 1344343111}
   - component: {fileID: 1344343112}
+  - component: {fileID: 1344343113}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -3605,6 +3686,24 @@ MonoBehaviour:
   ammoFontSize: 16
   labelColor: {r: 1, g: 1, b: 1, a: 1}
   labelPadding: {x: 4, y: 4}
+--- !u!114 &1344343113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1344343105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f64e8a6619658894e951717042d04b36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PerkMenu
+  dimColor: {r: 0, g: 0, b: 0, a: 0.65}
+  cardColor: {r: 0.16, g: 0.11, b: 0.08, a: 0.96}
+  cardHoverColor: {r: 0.3, g: 0.2, b: 0.12, a: 1}
+  accentColor: {r: 1, g: 0.78, b: 0.3, a: 1}
+  cardSize: {x: 280, y: 400}
+  iconSize: 150
 --- !u!1 &1348796893
 GameObject:
   m_ObjectHideFlags: 0
@@ -4591,6 +4690,7 @@ MonoBehaviour:
   zombiePrefab: {fileID: 2607550574637162052, guid: 8c493b76c10affc448c52a52acb46408, type: 3}
   maxZombiesOnMap: 30
   timeBetweenWaves: 8
+  perkSelectionTime: 15
   spawnDelay: 1
   spawnPoints:
   - {fileID: 1967082753}
@@ -4982,3 +5082,4 @@ SceneRoots:
   - {fileID: 758668343}
   - {fileID: 1210988263}
   - {fileID: 992706059}
+  - {fileID: 432940128}
