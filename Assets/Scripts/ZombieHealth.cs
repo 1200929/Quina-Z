@@ -60,6 +60,7 @@ public class ZombieHealth : NetworkBehaviour, IDamageable
     public bool IsDead { get; private set; }
 
     private Rigidbody[] ragdollBodies;
+    private float nextBloodTime;
 
     private void Awake()
     {
@@ -136,6 +137,17 @@ public class ZombieHealth : NetworkBehaviour, IDamageable
 
     if (kill) pointsEarned += killBonus;
 
+    // Sangue em todas as máquinas. Caçadeiras acertam com muitos pellets no mesmo frame:
+    // limita a ~16 efeitos por segundo por zombie (a morte passa sempre)
+    if (kill || Time.time >= nextBloodTime)
+    {
+        nextBloodTime = Time.time + 0.06f;
+        Vector3 bloodPoint = info.point;
+        // Sem ponto de impacto (ex.: dano de outra fonte): usa o centro do collider atingido
+        if (bloodPoint == Vector3.zero && info.collider != null) bloodPoint = info.collider.bounds.center;
+        BloodFxRpc(bloodPoint, info.direction, headshot, kill);
+    }
+
     if (info.source != null)
     {
         PlayerPoints player = info.source.GetComponentInParent<PlayerPoints>();
@@ -147,6 +159,13 @@ public class ZombieHealth : NetworkBehaviour, IDamageable
     }
 
     if (kill) Die(info);
+    }
+
+// Corre em TODAS as máquinas: salpicos de sangue + manchas nas paredes
+    [Rpc(SendTo.ClientsAndHost)]
+    private void BloodFxRpc(Vector3 point, Vector3 direction, bool headshot, bool kill)
+    {
+        BloodEffect.Spawn(point, direction, headshot, kill);
     }
 
 // Corre só na máquina de quem disparou
