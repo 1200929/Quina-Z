@@ -24,7 +24,6 @@ MonoBehaviour:
   gravityScale: 1
   launchUpAngle: 0
   spread: 0
-  projectileRadius: 0.05
   lifetime: 20
   alignToVelocity: 0
   stickInSurfaces: 0
@@ -33,6 +32,16 @@ MonoBehaviour:
   surfaceFriction: 0.6
   restSpeed: 0.01
   pierceTargets: 0
+  stickInTargets: 1
+  initialRotation: {x: -90, y: 90, z: 0}
+  initialSpin: {x: -100, y: -400, z: -150}
+  spinRandomness: 120
+  bounceSpinTransfer: 0.8
+  bounceSpinKick: 90
+  spinDrag: 0.2
+  maxSpinSpeed: 900
+  retrieveProjectiles: 0
+  ammoType: 
   explosionTrigger: 1
   fuseTime: 4
   explosionRadius: 5
@@ -46,3 +55,6 @@ MonoBehaviour:
   redrawAfterThrow: 1
   releaseDelay: 0.89
   cooldown: 1
+  requiresReload: 0
+  reloadTime: 1.2
+  reloadSound: {fileID: 0}

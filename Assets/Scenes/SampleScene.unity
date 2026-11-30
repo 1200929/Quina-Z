@@ -1912,7 +1912,7 @@ MonoBehaviour:
   NetworkConfig:
     ProtocolVersion: 0
     NetworkTransport: {fileID: 705147174}
-    PlayerPrefab: {fileID: 8954746833129996662, guid: 33b3db47e613a1a4ea8105e403f442bd, type: 3}
+    PlayerPrefab: {fileID: 26941056054781758, guid: d3f0d3b9d3c0873469bd40237510ea90, type: 3}
     Prefabs:
       NetworkPrefabsLists:
       - {fileID: 0}
@@ -4460,10 +4460,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawner
   ShowTopMostFoldoutHeaderGroup: 1
   zombiesPerWave: 060000000a0000000f00000014000000180000001e000000i
-  zombiePrefab: {fileID: 4559668279591376524, guid: 63f461503c96bd648a00ce68d814c6f4, type: 3}
-  maxZombiesOnMap: 15
-  timeBetweenWaves: 5
-  spawnDelay: 1.5
+  zombiePrefab: {fileID: 2607550574637162052, guid: 8c493b76c10affc448c52a52acb46408, type: 3}
+  maxZombiesOnMap: 30
+  timeBetweenWaves: 8
+  spawnDelay: 1
   spawnPoints:
   - {fileID: 1967082753}
   waveText: {fileID: 2022208428}

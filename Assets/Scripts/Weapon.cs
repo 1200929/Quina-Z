@@ -45,12 +45,19 @@ public abstract class Weapon : NetworkBehaviour
              "so it restarts every time (even if the Animator has no Any State > Draw transition). " +
              "Leave empty to use the trigger only.")]
     public string drawStateName = "Draw";
+    [Tooltip("Optional Animator Bool, true while the weapon has nothing loaded (empty magazine, no arrow nocked). " +
+             "Use it to pick the empty version of the Fire / Idle animation. Ignored if the Animator has no such parameter.")]
+    public string emptyBool = "Empty";
+    [Tooltip("Optional. Draw state played instead of 'Draw State Name' when the weapon is empty (no arrow, empty chamber). " +
+             "Leave empty to always use the normal draw.")]
+    public string drawEmptyStateName = "";
     public string reloadTrigger = "Reload";
     [Tooltip("Played on every shot / swing / throw.")]
     public string fireTrigger = "Fire";
     [Tooltip("State TAGS set on the Draw and Reload states in the Animator. " +
              "The weapon is busy (can't fire) while the animator is in a state with these tags.")]
     public string drawTag = "Draw";
+    public string drawEmptyTag = "Draw_Empty";
     public string reloadTag = "Reload";
 
     /// <summary>The stats asset of this weapon (each subclass has its own typed 'data' field).</summary>
@@ -147,7 +154,27 @@ public abstract class Weapon : NetworkBehaviour
     {
         if (BaseData == null || aimOrigin == null) return;
         if (IsSpawned && !IsOwner) return; // only the owning player controls this weapon
+        SyncEmptyParameter();
         Tick();
+    }
+
+    /// <summary>True while nothing is loaded. Drives the Animator's Empty bool and the empty draw animation.</summary>
+    protected virtual bool IsEmptyForAnimation => false;
+
+    private bool emptyParamChecked, hasEmptyParam;
+
+    private void SyncEmptyParameter()
+    {
+        if (animator == null || string.IsNullOrEmpty(emptyBool)) return;
+
+        if (!emptyParamChecked)
+        {
+            emptyParamChecked = true;
+            foreach (AnimatorControllerParameter p in animator.parameters)
+                if (p.name == emptyBool && p.type == AnimatorControllerParameterType.Bool) { hasEmptyParam = true; break; }
+        }
+
+        if (hasEmptyParam) animator.SetBool(emptyBool, IsEmptyForAnimation);
     }
 
     /// <summary>Per-frame logic (input, spread, recoil...) implemented by each weapon type.</summary>
@@ -252,16 +279,23 @@ public abstract class Weapon : NetworkBehaviour
     {
         if (animator == null) return;
 
+        SyncEmptyParameter(); // make sure the Empty bool is right before the draw starts
+
+        // An empty weapon (no arrow, empty chamber) uses its own draw animation if one is set
+        string stateName = IsEmptyForAnimation && !string.IsNullOrEmpty(drawEmptyStateName)
+            ? drawEmptyStateName
+            : drawStateName;
+
         // Jumping straight to the Draw state always restarts it, whatever state the animator is in
-        if (!string.IsNullOrEmpty(drawStateName))
+        if (!string.IsNullOrEmpty(stateName))
         {
-            int stateHash = Animator.StringToHash(drawStateName);
+            int stateHash = Animator.StringToHash(stateName);
             if (animator.HasState(0, stateHash))
             {
                 animator.Play(stateHash, 0, 0f);
                 return;
             }
-            Debug.LogWarning($"{name}: the Animator has no state called '{drawStateName}'. Using the '{drawTrigger}' trigger instead.", this);
+            Debug.LogWarning($"{name}: the Animator has no state called '{stateName}'. Using the '{drawTrigger}' trigger instead.", this);
         }
 
         SetTrigger(drawTrigger);
@@ -279,7 +313,11 @@ public abstract class Weapon : NetworkBehaviour
         {
             ResetAnimatorTriggers();
             PlayDrawAnimation();
-            yield return WaitForAnimation(drawTag, 0f);
+
+            if (IsEmptyForAnimation && !string.IsNullOrEmpty(drawEmptyStateName))
+                yield return WaitForAnimation(drawEmptyTag, 0f);
+            else
+                yield return WaitForAnimation(drawTag, 0f);
         }
         IsDrawing = false;
     }

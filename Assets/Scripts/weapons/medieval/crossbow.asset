@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 551c7f46ce97eb24cab648efb3bdf7b0, type: 3}
+  m_Name: crossbow
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileData
+  weaponName: Crossbow
+  icon: {fileID: 21300000, guid: 43918485616e5f647b5f0d034556a3e8, type: 3}
+  damage: 70
+  impactForce: 600
+  movementSpeedMultiplier: 1
+  attackSound: {fileID: 0}
+  drawSound: {fileID: 0}
+  projectilePrefab: {fileID: 6907981159327520475, guid: 483b76f90b6c3cc4bb1c6db82de40563, type: 3}
+  projectileSpeed: 100
+  gravityScale: 1
+  launchUpAngle: 0
+  spread: 0.05
+  lifetime: 25
+  alignToVelocity: 1
+  stickInSurfaces: 1
+  stuckLifetime: 25
+  bounciness: 0
+  surfaceFriction: 0.3
+  restSpeed: 0.6
+  pierceTargets: 0
+  stickInTargets: 1
+  initialRotation: {x: 0, y: 0, z: 0}
+  initialSpin: {x: 0, y: 0, z: 0}
+  spinRandomness: 120
+  bounceSpinTransfer: 0.8
+  bounceSpinKick: 90
+  spinDrag: 0.3
+  maxSpinSpeed: 1080
+  retrieveProjectiles: 1
+  ammoType: Crossbolt
+  explosionTrigger: 0
+  fuseTime: 3
+  explosionRadius: 5
+  explosionDamage: 150
+  explosionDamageAtEdge: 0.2
+  explosionForce: 20
+  explosionNeedsLineOfSight: 1
+  startingAmmo: 15
+  maxAmmo: 20
+  canEquipWhenEmpty: 1
+  redrawAfterThrow: 0
+  releaseDelay: 0.13
+  cooldown: 0.05
+  requiresReload: 1
+  reloadTime: 3.83
+  reloadSound: {fileID: 0}

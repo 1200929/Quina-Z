@@ -17,6 +17,19 @@ public class Projectile : NetworkBehaviour
     public GameObject explosionEffect;
     public float explosionEffectLifetime = 5f;
 
+    [Header("Collision")]
+    [Tooltip("Radius (world units) of the sphere that sweeps along the flight path and bounces off things. " +
+             "Shown as a magenta wire sphere while Debug is on. Right-click this component > 'Fit collision sphere to model' to set it automatically.")]
+    public float collisionRadius = 0.1f;
+    [Tooltip("Center of the collision sphere relative to this object. Move it if the model's pivot isn't in the middle.")]
+    public Vector3 collisionCenter = Vector3.zero;
+
+    [Header("Sticking & pickup")]
+    [Tooltip("How far a stuck arrow / spear sinks into the surface or enemy, in meters.")]
+    public float embedDepth = 0.1f;
+    [Tooltip("Players this close can pick the projectile up (only if the weapon's ProjectileData allows retrieving).")]
+    public float retrieveRadius = 1.75f;
+
     [Header("Debug")]
     [Tooltip("Draw the flight path (cyan), impact points (yellow) and the explosion (red sphere, green lines to targets hit, " +
              "gray lines to targets shielded by a wall). Drawn on the host. Visible in the Scene view, " +
@@ -24,6 +37,10 @@ public class Projectile : NetworkBehaviour
     public bool drawDebug = true;
     [Tooltip("Seconds the debug lines stay on screen.")]
     public float debugDuration = 5f;
+
+    private const float SkinWidth = 0.01f; // gap kept between the sphere and a surface, so it never starts a sweep inside it
+
+    private Vector3 CenterWorld => transform.TransformPoint(collisionCenter);
 
     private ProjectileData data;
     private Vector3 velocity;
@@ -36,8 +53,67 @@ public class Projectile : NetworkBehaviour
     private int pierced;
     private readonly HashSet<IDamageable> damaged = new HashSet<IDamageable>();
 
+    private Vector3 angularVelocity; // world space, degrees per second
+
+    // Stuck in a moving target (zombie bone): the pose is kept relative to it
+    private bool following;
+    private Transform followTarget;
+    private Vector3 followLocalPos;
+    private Quaternion followLocalRot;
+
+    // Pickup state, written by the server and read by every client's ProjectileCollector
+    private readonly NetworkVariable<bool> isRetrievable = new NetworkVariable<bool>(false);
+    private readonly NetworkVariable<int> ammoKey = new NetworkVariable<int>(0);
+    private bool retrieved;
+
+    /// <summary>Every spawned projectile (the collector looks through this for ones to pick up).</summary>
+    public static readonly List<Projectile> All = new List<Projectile>();
+    public bool IsRetrievable => isRetrievable.Value;
+    public int AmmoKey => ammoKey.Value;
+    public Vector3 Center => CenterWorld;
+
     private static readonly RaycastHit[] sweepBuffer = new RaycastHit[16];
     private static readonly Collider[] overlapBuffer = new Collider[64];
+
+    // ---------------------------------------------------------------- Network / pickup
+    public override void OnNetworkSpawn()
+    {
+        All.Add(this);
+        if (IsServer && data != null) ammoKey.Value = data.AmmoKey; // Launch() ran just before the spawn
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        All.Remove(this);
+    }
+
+    private void SetRetrievable(bool value)
+    {
+        if (data == null || !data.retrieveProjectiles) return;
+        if (IsSpawned && IsServer) isRetrievable.Value = value;
+    }
+
+    /// <summary>A player walked over it. The server checks, gives the ammo to that player and removes the projectile.</summary>
+    [Rpc(SendTo.Server, RequireOwnership = false)]
+    public void RequestRetrieveRpc(RpcParams rpcParams = default)
+    {
+        if (retrieved || finished || !isRetrievable.Value) return;
+
+        ulong sender = rpcParams.Receive.SenderClientId;
+        var manager = NetworkManager;
+        if (!manager.ConnectedClients.TryGetValue(sender, out var client) || client.PlayerObject == null) return;
+
+        var collector = client.PlayerObject.GetComponentInChildren<ProjectileCollector>();
+        if (collector == null) return;
+
+        // A bit of slack for lag, but not from across the map
+        if (Vector3.Distance(client.PlayerObject.transform.position, CenterWorld) > retrieveRadius + 2f) return;
+
+        retrieved = true;
+        isRetrievable.Value = false;
+        collector.GrantAmmoRpc(ammoKey.Value);
+        Finish();
+    }
 
     /// <summary>Called by the weapon, on the server, right after spawning.</summary>
     public void Launch(ProjectileData projectileData, Vector3 startVelocity, Transform ignore, Weapon fromWeapon, LayerMask hitMask)
@@ -52,6 +128,15 @@ public class Projectile : NetworkBehaviour
         dieAt = data.lifetime;
         if (velocity.sqrMagnitude > 0.0001f)
             transform.rotation = Quaternion.LookRotation(velocity);
+
+        // Grenade-style projectiles: start rotated and spinning (arrows / spears just point along their flight)
+        if (!data.alignToVelocity)
+        {
+            transform.rotation *= Quaternion.Euler(data.initialRotation);
+            Vector3 random = new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), Random.Range(-1f, 1f))
+                             * data.spinRandomness;
+            angularVelocity = transform.rotation * (data.initialSpin + random); // spin axes are the projectile's own
+        }
 
         launched = true;
     }
@@ -69,7 +154,7 @@ public class Projectile : NetworkBehaviour
             fuseLeft -= dt;
             if (fuseLeft <= 0f)
             {
-                Explode(transform.position);
+                Explode(CenterWorld);
                 return;
             }
         }
@@ -78,6 +163,24 @@ public class Projectile : NetworkBehaviour
         {
             Finish();
             return;
+        }
+
+        // Stuck in an enemy: follow the bone it hit. If the enemy is gone, the projectile falls to the floor.
+        if (following)
+        {
+            if (followTarget == null)
+            {
+                following = false;
+                stuck = false;
+                SetRetrievable(false);
+                dieAt = age + data.stuckLifetime;
+            }
+            else
+            {
+                transform.SetPositionAndRotation(followTarget.TransformPoint(followLocalPos),
+                                                 followTarget.rotation * followLocalRot);
+                return;
+            }
         }
 
         if (stuck || resting) return;
@@ -94,11 +197,11 @@ public class Projectile : NetworkBehaviour
         if (length < 0.00001f) return;
         Vector3 dir = step / length;
 
-        Vector3 start = transform.position;
+        Vector3 start = CenterWorld;
 
         if (Sweep(dir, length, out RaycastHit hit))
         {
-            transform.position += dir * hit.distance; // move to the point of contact
+            transform.position += dir * Mathf.Max(0f, hit.distance - SkinWidth); // up to the surface, minus the skin
             HandleHit(hit, dir);
         }
         else
@@ -106,15 +209,45 @@ public class Projectile : NetworkBehaviour
             transform.position += step;
         }
 
-        DebugLine(start, transform.position, Color.cyan); // the path it takes
+        DebugLine(start, CenterWorld, Color.cyan); // the path it takes
 
-        if (!stuck && !resting && !finished && data.alignToVelocity && velocity.sqrMagnitude > 0.01f)
-            transform.rotation = Quaternion.LookRotation(velocity);
+        if (!stuck && !resting && !finished)
+        {
+            if (data.alignToVelocity)
+            {
+                if (velocity.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(velocity);
+            }
+            else
+            {
+                ApplySpin(dt);
+            }
+        }
+    }
+
+    private void ApplySpin(float dt)
+    {
+        if (angularVelocity.sqrMagnitude < 0.01f) return;
+
+        angularVelocity *= Mathf.Max(0f, 1f - data.spinDrag * dt);
+        // Rotate around the middle of the collision sphere, so a grenade spins in place instead of orbiting its pivot
+        transform.RotateAround(CenterWorld, angularVelocity.normalized, angularVelocity.magnitude * dt);
+    }
+
+    /// <summary>A bounce makes it roll along the surface it hit, plus a random kick.</summary>
+    private void BounceSpin(Vector3 normal, Vector3 sideways)
+    {
+        if (data.alignToVelocity) return;
+
+        // Rolling without slipping: angular speed = (normal x sliding velocity) / radius
+        Vector3 rolling = Vector3.Cross(normal, sideways) / Mathf.Max(0.05f, collisionRadius) * Mathf.Rad2Deg;
+        angularVelocity = Vector3.Lerp(angularVelocity, rolling, data.bounceSpinTransfer)
+                          + Random.onUnitSphere * data.bounceSpinKick;
+        angularVelocity = Vector3.ClampMagnitude(angularVelocity, data.maxSpinSpeed);
     }
 
     private bool Sweep(Vector3 dir, float length, out RaycastHit best)
     {
-        int count = Physics.SphereCastNonAlloc(transform.position, Mathf.Max(0.01f, data.projectileRadius), dir,
+        int count = Physics.SphereCastNonAlloc(CenterWorld, Mathf.Max(0.01f, collisionRadius), dir,
             sweepBuffer, length, mask, QueryTriggerInteraction.Ignore);
 
         best = default;
@@ -177,8 +310,9 @@ public class Projectile : NetworkBehaviour
                 return;
             }
 
-            // A bouncing grenade just bounces off the zombie, anything else is used up
+            // A bouncing grenade just bounces off the zombie. Arrows / spears stick in it and move with it.
             if (data.bounciness > 0f) Bounce(normal);
+            else if (data.stickInTargets) StickToTarget(hit, dir);
             else Finish();
             return;
         }
@@ -194,7 +328,7 @@ public class Projectile : NetworkBehaviour
         }
         else if (data.stickInSurfaces)
         {
-            Stick();
+            Stick(dir);
         }
         else
         {
@@ -206,23 +340,40 @@ public class Projectile : NetworkBehaviour
     {
         Vector3 along = Vector3.Project(velocity, normal);   // part going into the surface
         Vector3 sideways = velocity - along;                  // part sliding along it
+        BounceSpin(normal, sideways);
         velocity = -along * data.bounciness + sideways * (1f - data.surfaceFriction);
 
-        transform.position += normal * 0.002f; // keep off the surface
+        transform.position += normal * SkinWidth; // keep off the surface
 
         // Come to rest on floors once slow enough
         if (velocity.magnitude < data.restSpeed && normal.y > 0.5f)
         {
             velocity = Vector3.zero;
+            angularVelocity = Vector3.zero;
             resting = true;
+            SetRetrievable(true);
         }
     }
 
-    private void Stick()
+    private void Stick(Vector3 dir)
     {
+        transform.position += dir * embedDepth; // sink in a little
         stuck = true;
         velocity = Vector3.zero;
+        angularVelocity = Vector3.zero;
         dieAt = age + data.stuckLifetime;
+        SetRetrievable(true);
+    }
+
+    private void StickToTarget(RaycastHit hit, Vector3 dir)
+    {
+        Stick(dir);
+
+        // Remember where on the bone it sits, and follow that bone from now on
+        followTarget = hit.collider.transform;
+        followLocalPos = followTarget.InverseTransformPoint(transform.position);
+        followLocalRot = Quaternion.Inverse(followTarget.rotation) * transform.rotation;
+        following = true;
     }
 
     // ---------------------------------------------------------------- Explosion
@@ -328,15 +479,79 @@ public class Projectile : NetworkBehaviour
     }
 
     // ---------------------------------------------------------------- Debug drawing
-    // Wire sphere around a live projectile that will explode (Scene view, or Game view with Gizmos on)
+    // Scene view, or Game view with Gizmos on. Also drawn while editing the prefab, so you can size the sphere to the model.
     private void OnDrawGizmos()
     {
-        if (!drawDebug || !launched || finished || data == null) return;
+        if (!drawDebug) return;
+
+        // The sphere the projectile actually collides with
+        Gizmos.color = Color.magenta;
+        Gizmos.DrawWireSphere(CenterWorld, collisionRadius);
+
+        // Pickup range, shown while the projectile can be picked up (select the prefab to see it while editing)
+        if (IsSpawned && isRetrievable.Value)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireSphere(CenterWorld, retrieveRadius);
+        }
+
+#if UNITY_EDITOR
+        // Says what each sphere belongs to: name, network id and state. Handy to tell two projectiles apart.
+        if (Application.isPlaying)
+        {
+            string state = finished ? "finished" : following ? "stuck in enemy" : stuck ? "stuck" : resting ? "resting"
+                         : launched ? "flying" : "not launched (copy on a client)";
+            UnityEditor.Handles.Label(CenterWorld + Vector3.up * (collisionRadius + 0.1f),
+                $"{name} [{(IsSpawned ? "net id " + NetworkObjectId : "not spawned")}]\n{state}" +
+                (IsSpawned && isRetrievable.Value ? ", can be picked up" : ""));
+        }
+#endif
+
+        // Wire sphere around a live projectile that will explode
+        if (!launched || finished || data == null) return;
         if (data.explosionTrigger == ExplosionTrigger.None || data.explosionRadius <= 0f) return;
 
         Gizmos.color = new Color(1f, 0.2f, 0.2f, 0.4f);
-        Gizmos.DrawWireSphere(transform.position, data.explosionRadius);
+        Gizmos.DrawWireSphere(CenterWorld, data.explosionRadius);
     }
+
+    // Pickup radius while the projectile (or its prefab) is selected
+    private void OnDrawGizmosSelected()
+    {
+        if (!drawDebug) return;
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(CenterWorld, retrieveRadius);
+    }
+
+#if UNITY_EDITOR
+    /// <summary>Right-click the component header to use this: sizes the collision sphere to the model's renderers.</summary>
+    [ContextMenu("Fit collision sphere to model")]
+    private void FitCollisionToModel()
+    {
+        Renderer[] renderers = GetComponentsInChildren<Renderer>();
+        Bounds bounds = default;
+        bool any = false;
+
+        foreach (Renderer r in renderers)
+        {
+            if (r is ParticleSystemRenderer || r is TrailRenderer || r is LineRenderer) continue; // effects aren't the model
+            if (!any) { bounds = r.bounds; any = true; }
+            else bounds.Encapsulate(r.bounds);
+        }
+
+        if (!any)
+        {
+            Debug.LogWarning($"{name}: no model renderers found to fit the collision sphere to.", this);
+            return;
+        }
+
+        UnityEditor.Undo.RecordObject(this, "Fit collision sphere");
+        collisionCenter = transform.InverseTransformPoint(bounds.center);
+        // Smallest half-size: a spear gets its thickness, a grenade its radius (a longer sphere would snag on walls)
+        collisionRadius = Mathf.Min(bounds.extents.x, Mathf.Min(bounds.extents.y, bounds.extents.z));
+        UnityEditor.EditorUtility.SetDirty(this);
+    }
+#endif
 
     private void DebugLine(Vector3 from, Vector3 to, Color color)
     {

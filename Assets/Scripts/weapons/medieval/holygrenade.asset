@@ -20,11 +20,10 @@ MonoBehaviour:
   attackSound: {fileID: 8300000, guid: c6ee7965fb31b0944a2f06e5a99bb3a1, type: 3}
   drawSound: {fileID: 8300000, guid: badccf0d3b7a00d49a623403c8747752, type: 3}
   projectilePrefab: {fileID: 1282159853098910772, guid: 9e4fcbf33ccc2734481401e69a71e4cd, type: 3}
-  projectileSpeed: 20
+  projectileSpeed: 13
   gravityScale: 1
   launchUpAngle: 15
   spread: 0
-  projectileRadius: 0.05
   lifetime: 5
   alignToVelocity: 0
   stickInSurfaces: 0
@@ -33,6 +32,16 @@ MonoBehaviour:
   surfaceFriction: 0.6
   restSpeed: 0.01
   pierceTargets: 0
+  stickInTargets: 1
+  initialRotation: {x: -90, y: 90, z: 0}
+  initialSpin: {x: -100, y: -400, z: -150}
+  spinRandomness: 60
+  bounceSpinTransfer: 0.6
+  bounceSpinKick: 60
+  spinDrag: 0.2
+  maxSpinSpeed: 900
+  retrieveProjectiles: 0
+  ammoType: 
   explosionTrigger: 2
   fuseTime: 4
   explosionRadius: 7.5
@@ -46,3 +55,6 @@ MonoBehaviour:
   redrawAfterThrow: 1
   releaseDelay: 0.89
   cooldown: 1
+  requiresReload: 0
+  reloadTime: 1.2
+  reloadSound: {fileID: 0}

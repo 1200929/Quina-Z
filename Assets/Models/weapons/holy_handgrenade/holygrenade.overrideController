@@ -7,7 +7,7 @@ AnimatorOverrideController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: holygrenade
-  m_Controller: {fileID: 9100000, guid: a1c79e9d24e23d94f85d9b9b0c74aa1e, type: 2}
+  m_Controller: {fileID: 9100000, guid: dcdc5d7ad75bc454c9558391048849d3, type: 2}
   m_Clips:
   - m_OriginalClip: {fileID: 7938240972165738856, guid: e3e847fd892759044919c983a0084634, type: 3}
     m_OverrideClip: {fileID: 7938240972165738856, guid: 80f21316c3fc7f542bf2222d1c149670, type: 3}

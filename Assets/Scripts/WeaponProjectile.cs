@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -29,27 +28,49 @@ public class WeaponProjectile : Weapon
         isThrowing = false;
     }
 
+    // With 'Requires Reload' one item is "loaded" (AmmoInMagazine, 0 or 1) and the rest are in ReserveAmmo.
+    // Without it (grenades, spears) everything is in ReserveAmmo.
+    private int TotalAmmo => ReserveAmmo + AmmoInMagazine;
+    private bool HasShot => data.requiresReload ? AmmoInMagazine > 0 : ReserveAmmo > 0;
+
+    protected override bool IsEmptyForAnimation => data != null && !HasShot;
+
     public override void ResetAmmo()
     {
         if (data == null) return;
-        AmmoInMagazine = 0;
-        ReserveAmmo = data.startingAmmo;
+
+        if (data.requiresReload)
+        {
+            AmmoInMagazine = Mathf.Min(1, data.startingAmmo); // starts with an arrow nocked
+            ReserveAmmo = data.startingAmmo - AmmoInMagazine;
+        }
+        else
+        {
+            AmmoInMagazine = 0;
+            ReserveAmmo = data.startingAmmo;
+        }
         RaiseAmmoChanged();
     }
 
     /// <summary>Adds items (arrows, grenades...). Returns true if any was added.</summary>
     public override bool AddAmmo(int amount)
     {
-        if (ReserveAmmo >= data.maxAmmo) return false;
-        ReserveAmmo = Mathf.Min(data.maxAmmo, ReserveAmmo + amount);
+        if (TotalAmmo >= data.maxAmmo) return false;
+        ReserveAmmo = Mathf.Min(data.maxAmmo - AmmoInMagazine, ReserveAmmo + amount);
         RaiseAmmoChanged();
         return true;
     }
 
-    public override string GetAmmoText() => ReserveAmmo.ToString();
+    /// <summary>True if this weapon takes projectiles with this ammo key and has room for another one.</summary>
+    public bool AcceptsAmmo(int ammoKey) =>
+        data != null && data.retrieveProjectiles && data.AmmoKey == ammoKey && TotalAmmo < data.maxAmmo;
+
+    public override string GetAmmoText() => data != null && data.requiresReload
+        ? AmmoInMagazine + " / " + ReserveAmmo
+        : ReserveAmmo.ToString();
 
     /// <summary>With 'Can Equip When Empty' unticked (grenades, spears) you can't pull the weapon out with 0 left.</summary>
-    public override bool CanEquip => data == null || data.canEquipWhenEmpty || ReserveAmmo > 0;
+    public override bool CanEquip => data == null || data.canEquipWhenEmpty || TotalAmmo > 0;
 
     // A used-up grenade/spear is put away, but not in the middle of the throw
     public override bool WantsToUnequip => !CanEquip && !isThrowing && Time.time >= nextFireTime;
@@ -59,11 +80,40 @@ public class WeaponProjectile : Weapon
         var mouse = Mouse.current;
         if (mouse == null) return;
 
+        // Nock the next arrow automatically: after a shot, after equipping an empty weapon, or after picking up ammo
+        if (data.requiresReload && !IsBusy && !isThrowing && AmmoInMagazine <= 0
+            && ReserveAmmo > 0 && Time.time >= nextFireTime)
+        {
+            StartCoroutine(ReloadRoutine());
+            return;
+        }
+
         if (IsBusy || isThrowing) return;
         if (!mouse.leftButton.wasPressedThisFrame) return;
-        if (Time.time < nextFireTime || ReserveAmmo <= 0) return;
+        if (Time.time < nextFireTime || !HasShot) return;
 
         StartCoroutine(ThrowRoutine());
+    }
+
+    private IEnumerator ReloadRoutine()
+    {
+        IsReloading = true;
+        RaiseReloadStarted();
+
+        SetTrigger(reloadTrigger);
+        yield return WaitForAnimation(reloadTag, data.reloadTime, () => PlaySound(data.reloadSound));
+
+        // The arrow only counts as loaded once the animation has finished. Putting the weapon away mid-reload
+        // stops this routine, so you come back to an empty weapon that reloads again: no skipping the reload.
+        if (ReserveAmmo > 0)
+        {
+            ReserveAmmo--;
+            AmmoInMagazine = 1;
+            RaiseAmmoChanged();
+        }
+
+        IsReloading = false;
+        RaiseReloadFinished();
     }
 
     private IEnumerator ThrowRoutine()
@@ -78,9 +128,10 @@ public class WeaponProjectile : Weapon
         if (data.releaseDelay > 0f)
             yield return new WaitForSeconds(data.releaseDelay);
 
-        if (ReserveAmmo > 0)
+        if (HasShot)
         {
-            ReserveAmmo--;
+            if (data.requiresReload) AmmoInMagazine--;
+            else ReserveAmmo--;
             Launch();
             RaiseFired();
             RaiseAmmoChanged();
@@ -92,7 +143,7 @@ public class WeaponProjectile : Weapon
             yield return new WaitForSeconds(remaining);
 
         // Grab a new grenade/spear: play the draw animation again (blocks throwing until it finishes)
-        if (data.redrawAfterThrow && ReserveAmmo > 0)
+        if (data.redrawAfterThrow && !data.requiresReload && ReserveAmmo > 0)
             PlayDraw();
 
         isThrowing = false;

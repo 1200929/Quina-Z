@@ -26,8 +26,6 @@ public class ProjectileData : WeaponData
     public float launchUpAngle = 0f;
     [Tooltip("Random spread in degrees.")]
     public float spread = 0f;
-    [Tooltip("Size of the collision sphere that sweeps along the flight path.")]
-    public float projectileRadius = 0.05f;
     [Tooltip("Seconds before the projectile removes itself.")]
     public float lifetime = 15f;
     [Tooltip("Point the model along its velocity (arrows, spears).")]
@@ -47,6 +45,34 @@ public class ProjectileData : WeaponData
     [Tooltip("Targets (zombies) the projectile can pass through after the first. 0 = stops at the first.")]
     public int pierceTargets = 0;
 
+    [Tooltip("Arrows / spears that hit an enemy stay stuck in it and move with it (and drop to the floor if it disappears). " +
+             "Untick to remove the projectile on hit. Ignored if bounciness is above 0 or it pierces.")]
+    public bool stickInTargets = true;
+
+    [Header("Rotation (projectiles that don't point along their flight, e.g. grenades)")]
+    [Tooltip("Rotation added when thrown, in degrees (x, y, z relative to the throw direction).")]
+    public Vector3 initialRotation = Vector3.zero;
+    [Tooltip("Spin when thrown, in degrees per second around the projectile's own x, y, z axes.")]
+    public Vector3 initialSpin = new Vector3(360f, 0f, 0f);
+    [Tooltip("Random extra spin (+/-) added to each axis of the initial spin.")]
+    public float spinRandomness = 120f;
+    [Tooltip("How much a bounce makes it roll with the surface (0 = keeps its spin, 1 = spin matches the sliding speed).")]
+    [Range(0f, 1f)] public float bounceSpinTransfer = 0.8f;
+    [Tooltip("Random spin added on every bounce, in degrees per second.")]
+    public float bounceSpinKick = 90f;
+    [Tooltip("Fraction of spin lost per second in the air.")]
+    public float spinDrag = 0.3f;
+    public float maxSpinSpeed = 1080f;
+
+    [Header("Retrieving (pick resting projectiles back up)")]
+    [Tooltip("Resting projectiles of this weapon can be picked up by walking over them, if the player holds a weapon " +
+             "that takes them as ammo (a weapon with this ticked and the same Ammo Type).")]
+    public bool retrieveProjectiles = false;
+    [Tooltip("Weapons with the same Ammo Type share projectiles (a bow and a crossbow both using 'Arrow'). " +
+             "Leave empty to only pick up this asset's own projectiles.")]
+    public string ammoType = "";
+    public int AmmoKey => Animator.StringToHash(string.IsNullOrEmpty(ammoType) ? name : ammoType);
+
     [Header("Explosion")]
     [Tooltip("None: no explosion. OnImpact: explodes on first contact. Fuse: explodes after 'fuseTime' seconds.")]
     public ExplosionTrigger explosionTrigger = ExplosionTrigger.None;
@@ -63,12 +89,23 @@ public class ProjectileData : WeaponData
     [Header("Ammo & timing")]
     public int startingAmmo = 2;
     public int maxAmmo = 4;
-    [Tooltip("Can this weapon be pulled out with 0 ammo? Tick for a bow, untick for grenades and spears.")]
+    [Tooltip("Can this weapon be pulled out with 0 ammo? Tick for a bow (you still hold it with no arrows). " +
+             "Untick for grenades: you can't equip one with none left, and it's put away after the last throw.")]
     public bool canEquipWhenEmpty = true;
-    [Tooltip("Play the draw animation again after each throw. Untick for a bow that stays drawn.")]
+    [Tooltip("Play the draw animation again after each throw, as if grabbing a new grenade/spear. " +
+             "Untick for a bow that stays drawn.")]
     public bool redrawAfterThrow = true;
     [Tooltip("Delay between pressing attack and the projectile leaving (match your throw/release animation).")]
     public float releaseDelay = 0.25f;
     [Tooltip("Time after pressing attack before you can use it again (nocking an arrow, drawing a new grenade).")]
     public float cooldown = 1f;
+
+    [Header("Reload between shots (crossbow, bow...)")]
+    [Tooltip("After each shot the weapon is empty and nocks the next arrow with a Reload animation. Switching away " +
+             "mid-reload cancels it: you come back to the empty weapon, which reloads again. " +
+             "Replaces 'Redraw After Throw'. Leave off for grenades and spears.")]
+    public bool requiresReload = false;
+    [Tooltip("Reload duration, used when there's no Animator (with an Animator the animation length is used).")]
+    public float reloadTime = 1.2f;
+    public AudioClip reloadSound;
 }
