@@ -39,7 +39,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 855007629460051368}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
@@ -279,7 +279,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4591816714986190244}
   - component: {fileID: 60505487588656063}
-  - component: {fileID: 7684634323343788054}
   - component: {fileID: 604765643047225197}
   m_Layer: 0
   m_Name: ViewmodelCamera
@@ -354,14 +353,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!81 &7684634323343788054
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3178659974497298911}
-  m_Enabled: 1
 --- !u!114 &604765643047225197
 MonoBehaviour:
   m_ObjectHideFlags: 0
