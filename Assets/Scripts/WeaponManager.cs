@@ -50,16 +50,9 @@ public class WeaponManager : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        if (IsServer)
-        {
-            for (int i = 0; i < startingWeapons.Length && i < 3; i++)
-            {
-                if (startingWeapons[i] != null)
-                {
-                    GiveWeapon(startingWeapons[i], i);
-                }
-            }
-        }
+        // Não cria as armas já aqui: se forem criadas durante o spawn do jogador, o cliente que está a entrar
+        // recebe-as duas vezes ("object with that NetworkObjectId is already in the spawned list").
+        if (IsServer) StartCoroutine(GiveStartingWeaponsRoutine());
 
         if (IsOwner)
         {
@@ -67,6 +60,19 @@ public class WeaponManager : NetworkBehaviour
         }
 
         UpdateVisuals(activeSlotIndex.Value);
+    }
+
+    private System.Collections.IEnumerator GiveStartingWeaponsRoutine()
+    {
+        // Espera que o jogador (e o cliente que o recebe) acabem de ser criados
+        yield return null;
+        yield return null;
+
+        for (int i = 0; i < startingWeapons.Length && i < 3; i++)
+        {
+            if (startingWeapons[i] != null)
+                GiveWeapon(startingWeapons[i], i);
+        }
     }
 
     private void Update()

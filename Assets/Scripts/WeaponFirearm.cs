@@ -64,8 +64,8 @@ public class WeaponFirearm : Weapon
     {
         base.ResetAnimatorTriggers();
         if (animator == null) return;
-        if (!string.IsNullOrEmpty(reloadShellTrigger)) animator.ResetTrigger(reloadShellTrigger);
-        if (!string.IsNullOrEmpty(reloadEndTrigger)) animator.ResetTrigger(reloadEndTrigger);
+        ResetTriggerIfExists(reloadShellTrigger);
+        ResetTriggerIfExists(reloadEndTrigger);
     }
 
     public override void ResetAmmo()

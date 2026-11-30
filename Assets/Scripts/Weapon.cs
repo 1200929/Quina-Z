@@ -223,9 +223,25 @@ public abstract class Weapon : NetworkBehaviour
     protected virtual void ResetAnimatorTriggers()
     {
         if (animator == null) return;
-        if (!string.IsNullOrEmpty(drawTrigger)) animator.ResetTrigger(drawTrigger);
-        if (!string.IsNullOrEmpty(reloadTrigger)) animator.ResetTrigger(reloadTrigger);
-        if (!string.IsNullOrEmpty(fireTrigger)) animator.ResetTrigger(fireTrigger);
+        ResetTriggerIfExists(drawTrigger);
+        ResetTriggerIfExists(reloadTrigger);
+        ResetTriggerIfExists(fireTrigger);
+    }
+
+    private System.Collections.Generic.HashSet<string> animatorParameters;
+
+    /// <summary>ResetTrigger sem o aviso "Parameter does not exist" quando o Animator não tem esse parametro.</summary>
+    protected void ResetTriggerIfExists(string trigger)
+    {
+        if (animator == null || string.IsNullOrEmpty(trigger)) return;
+
+        if (animatorParameters == null)
+        {
+            animatorParameters = new System.Collections.Generic.HashSet<string>();
+            foreach (var p in animator.parameters) animatorParameters.Add(p.name);
+        }
+
+        if (animatorParameters.Contains(trigger)) animator.ResetTrigger(trigger);
     }
 
     /// <summary>True if the animator is in (or transitioning into) a state with this tag.</summary>
