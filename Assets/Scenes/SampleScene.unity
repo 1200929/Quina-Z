@@ -2308,6 +2308,73 @@ MonoBehaviour:
   outline: 1
   showDot: 0
   dotSize: 2
+--- !u!1 &992706057
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 992706059}
+  - component: {fileID: 992706058}
+  m_Layer: 0
+  m_Name: BloodStains
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &992706058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992706057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da1033f2f6d442643969a0b44f0c684e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloodStains
+  hitStains: 4
+  headshotStains: 8
+  killStains: 14
+  poolOnKill: 1
+  maxDistance: 3
+  surfaceLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  sizeRange: {x: 0.25, y: 0.6}
+  customSpriteSizeRange: {x: 1.2, y: 2.2}
+  poolSize: 1.1
+  customPoolSize: 3.5
+  darkBlood: {r: 0.3, g: 0, b: 0, a: 0.9}
+  brightBlood: {r: 0.6, g: 0.02, b: 0.02, a: 0.9}
+  surfaceOffset: 0.012
+  stainSprites:
+  - {fileID: -802373296332144704, guid: b80af626c78fd014c9245f2a0ab8c029, type: 3}
+  - {fileID: 6557601180023360309, guid: 62ae239f801ccf44ea488b22ee5a3aaa, type: 3}
+  - {fileID: -9064171782786313346, guid: d5cdfc45861d9b54d924858f3476c47d, type: 3}
+  - {fileID: -4477165540952680840, guid: 092a87f82c4cef64fbb49a06ff7dfde7, type: 3}
+  - {fileID: -5026696354519800537, guid: 0f6c06abdc077e948b8f28119250a00b, type: 3}
+  stainMaterial: {fileID: 0}
+  maxStains: 250
+--- !u!4 &992706059
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992706057}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: 0, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &996595737
 GameObject:
   m_ObjectHideFlags: 0
@@ -2998,6 +3065,67 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &1210988261
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1210988263}
+  - component: {fileID: 1210988262}
+  m_Layer: 0
+  m_Name: BloodEffect
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1210988262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210988261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5d8334efebcd424b82565194e0c5abe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloodEffect
+  hitCount: 8
+  headshotCount: 16
+  killCount: 28
+  speedRange: {x: 1.5, y: 4.5}
+  spread: 0.55
+  forwardFraction: 0.3
+  gravity: 1.2
+  sizeRange: {x: 0.015, y: 0.04}
+  lifetimeRange: {x: 0.4, y: 0.9}
+  darkBlood: {r: 0.35, g: 0, b: 0, a: 1}
+  brightBlood: {r: 0.75, g: 0.02, b: 0.02, a: 1}
+  bloodMaterial: {fileID: 0}
+  collideWithWorld: 1
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  maxParticles: 600
+--- !u!4 &1210988263
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210988261}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: 0, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1233382629
 GameObject:
   m_ObjectHideFlags: 0
@@ -4852,3 +4980,5 @@ SceneRoots:
   - {fileID: 312038636}
   - {fileID: 1652870407}
   - {fileID: 758668343}
+  - {fileID: 1210988263}
+  - {fileID: 992706059}
