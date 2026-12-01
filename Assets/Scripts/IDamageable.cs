@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum DamageType { Bullet, Melee, Projectile, Explosion }
+public enum DamageType { Bullet, Melee, Projectile, Explosion, Fall }
 
 /// <summary>
 /// Information about one hit, sent by a Weapon (or Projectile) to whatever it hit.

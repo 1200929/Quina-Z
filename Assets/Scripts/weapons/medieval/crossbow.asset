@@ -17,8 +17,8 @@ MonoBehaviour:
   damage: 70
   impactForce: 600
   movementSpeedMultiplier: 1
-  attackSound: {fileID: 0}
-  drawSound: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: 6af252f7eea1a78458dc60da0c7bacd6, type: 3}
+  drawSound: {fileID: 8300000, guid: bacbe341744ea7d4887db58c711d466f, type: 3}
   projectilePrefab: {fileID: 6907981159327520475, guid: 483b76f90b6c3cc4bb1c6db82de40563, type: 3}
   projectileSpeed: 100
   gravityScale: 1
@@ -27,7 +27,7 @@ MonoBehaviour:
   lifetime: 25
   alignToVelocity: 1
   stickInSurfaces: 1
-  stuckLifetime: 25
+  stuckLifetime: 45
   bounciness: 0
   surfaceFriction: 0.3
   restSpeed: 0.6
@@ -57,4 +57,4 @@ MonoBehaviour:
   cooldown: 0.05
   requiresReload: 1
   reloadTime: 3.83
-  reloadSound: {fileID: 0}
+  reloadSound: {fileID: 8300000, guid: 3af7309825ebe2c419c78768e4f4b019, type: 3}

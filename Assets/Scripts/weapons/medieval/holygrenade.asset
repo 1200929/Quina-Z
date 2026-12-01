@@ -44,10 +44,10 @@ MonoBehaviour:
   ammoType: 
   explosionTrigger: 2
   fuseTime: 4
-  explosionRadius: 7.5
+  explosionRadius: 8.5
   explosionDamage: 200
   explosionDamageAtEdge: 0.3
-  explosionForce: 1000
+  explosionForce: 2000
   explosionNeedsLineOfSight: 1
   startingAmmo: 3
   maxAmmo: 5

@@ -15,6 +15,24 @@ public class PlayerMovement : NetworkBehaviour
     private Vector2 moveInput;
     private Vector3 velocity;
 
+    [Header("Jump (Space)")]
+    [Tooltip("How high a jump goes, in meters.")]
+    public float jumpHeight = 1.1f;
+    [Tooltip("Seconds after walking off an edge during which you can still jump.")]
+    public float coyoteTime = 0.1f;
+
+    [Header("Fall damage")]
+    public bool fallDamageEnabled = true;
+    [Tooltip("Falls up to this many meters do no damage (a jump is about 1 m).")]
+    public float safeFallDistance = 3f;
+    [Tooltip("A fall of this many meters or more kills from full health. Between the two, damage grows evenly.")]
+    public float lethalFallDistance = 12f;
+
+    private PlayerHealth health;
+    private bool wasGrounded = true;
+    private float peakY;
+    private float coyoteTimer;
+
     [Header("Sprint (Shift esquerdo)")]
     [Tooltip("Multiplicador da velocidade a correr (4.5 x 1.6 = 7.2).")]
     public float sprintMultiplier = 1.6f;
@@ -51,6 +69,7 @@ public class PlayerMovement : NetworkBehaviour
         controller = GetComponent<CharacterController>();
         weaponManager = GetComponent<WeaponManager>();
         perks = GetComponent<PlayerPerks>();
+        health = GetComponent<PlayerHealth>();
         stamina = maxStamina;
     }
 
@@ -179,19 +198,87 @@ public class PlayerMovement : NetworkBehaviour
 
     private void HandleMovement()
     {
+        // Read before the horizontal Move below: this is the result of last frame's downward move
+        bool grounded = controller.isGrounded;
+
         Vector3 move = transform.right * moveInput.x + transform.forward * moveInput.y;
         Weapon weapon = ActiveWeapon;
         float weaponSpeed = weapon != null ? weapon.MovementSpeedMultiplier : 1f; // heavier weapons slow you down
         float currentSpeed = walkSpeed * (isSprinting ? sprintMultiplier : 1f);
         controller.Move(move * currentSpeed * weaponSpeed * Time.deltaTime);
 
+        HandleLanding(grounded);
+
         //GRAVIDADE
-        if (controller.isGrounded && velocity.y < 0)
+        if (grounded && velocity.y < 0)
         {
             velocity.y = -2f;
         }
 
+        // SALTO
+        coyoteTimer = grounded ? coyoteTime : coyoteTimer - Time.deltaTime;
+        var kb = Keyboard.current;
+        if (kb != null && kb.spaceKey.wasPressedThisFrame && coyoteTimer > 0f && !PerkMenu.IsOpen)
+        {
+            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            coyoteTimer = 0f; // no double jump
+        }
+
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
+    }
+
+    // ---------------------------------------------------------------- Fall damage
+    /// <summary>Tracks the highest point of the current fall and applies damage when touching the ground again.</summary>
+    private void HandleLanding(bool grounded)
+    {
+        if (grounded)
+        {
+            if (!wasGrounded)
+            {
+                float fallDistance = peakY - transform.position.y;
+                if (fallDistance > safeFallDistance) ApplyFallDamage(fallDistance);
+            }
+            peakY = transform.position.y;
+        }
+        else
+        {
+            if (wasGrounded) peakY = transform.position.y; // just left the ground
+            peakY = Mathf.Max(peakY, transform.position.y);
+        }
+
+        wasGrounded = grounded;
+    }
+
+    private void ApplyFallDamage(float fallDistance)
+    {
+        if (!fallDamageEnabled || health == null) return;
+
+        float t = Mathf.InverseLerp(safeFallDistance, lethalFallDistance, fallDistance);
+        float damage = t * health.maxHealth;
+        if (damage <= 0f) return;
+
+        // Movement is controlled by the owner, so the owner reports the fall and the server applies the damage
+        if (IsServer) DealFallDamage(damage);
+        else FallDamageServerRpc(damage);
+    }
+
+    [Rpc(SendTo.Server)]
+    private void FallDamageServerRpc(float damage)
+    {
+        DealFallDamage(damage);
+    }
+
+    private void DealFallDamage(float damage)
+    {
+        if (health == null || float.IsNaN(damage)) return;
+
+        health.TakeDamage(new DamageInfo
+        {
+            damage = Mathf.Clamp(damage, 0f, health.maxHealth),
+            point = transform.position,
+            direction = Vector3.down,
+            type = DamageType.Fall
+        });
     }
 }
