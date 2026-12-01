@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3307da69b2220484883eb2787d41eb74, type: 3}
+  m_Name: kar98k
+  m_EditorClassIdentifier: Assembly-CSharp::FirearmData
+  weaponName: Kar98k
+  icon: {fileID: 21300000, guid: a09826ef65e06ff46bcd665407a86461, type: 3}
+  damage: 110
+  impactForce: 920
+  movementSpeedMultiplier: 0.9
+  attackSound: {fileID: 0}
+  drawSound: {fileID: 0}
+  pellets: 1
+  range: 1000
+  damageAtMaxRange: 0.95
+  falloffStartDistance: 250
+  penetrableLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  maxWallThickness: 5
+  wallDamageRetained: 0.9
+  maxTargetPenetrations: 5
+  targetDamageRetained: 0.85
+  fireMode: 0
+  fireRate: 600
+  burstCount: 3
+  burstCooldown: 0.25
+  autoReload: 1
+  lastShotReloadDelay: 0.35
+  magazineSize: 5
+  spareMagazines: 10
+  maxSpareMagazines: 15
+  reloadMode: 1
+  reloadTime: -1
+  shellReloadStartTime: 1.8
+  shellInsertTime: 0.9
+  shellReloadEndTime: 0.8
+  canFireInterruptReload: 1
+  requiresCycling: 1
+  cycleTime: 1
+  autoCycleAfterShot: 1
+  cycleDelayAfterShot: 0.35
+  cycleSound: {fileID: 0}
+  spreadStationary: 0.25
+  spreadMoving: 6
+  spreadWorsenTime: 0.4
+  spreadRecoverTime: 1.3
+  bloomPerShot: 3
+  maxBloom: 9
+  bloomRecovery: 5
+  recoilPitchMin: 5
+  recoilPitchMax: 5.3
+  recoilYawMin: -1.3
+  recoilYawMax: 1.3
+  recoilRecoverySpeed: 9
+  recoilRecoveryDelay: 0.15
+  useFireDelay: 0
+  fireDelay: 0.1
+  reloadSound: {fileID: 0}
+  emptySound: {fileID: 0}

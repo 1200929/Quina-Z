@@ -60,6 +60,19 @@ public class FirearmData : WeaponData
     [Tooltip("Single shell mode: pressing fire cancels the reload (needs at least one round loaded).")]
     public bool canFireInterruptReload = true;
 
+    [Header("Bolt action (cycling a round into the chamber between shots)")]
+    [Tooltip("Tick for bolt-action rifles: after each shot the bolt has to be cycled before you can fire again. " +
+             "Use Fire Mode SemiAuto. Works with both magazine and single shell reloading.")]
+    public bool requiresCycling = false;
+    [Tooltip("Cycle duration, used when the Animator never enters the Cycle state (with an Animator the animation length is used).")]
+    public float cycleTime = 1f;
+    [Tooltip("Cycle the bolt by itself after each shot (if there are rounds left). It never cycles by itself after a draw: " +
+             "you press fire to cycle then.")]
+    public bool autoCycleAfterShot = true;
+    [Tooltip("Seconds between the shot and the automatic cycle, so the fire animation can play first. Set it to about the length of your fire animation.")]
+    public float cycleDelayAfterShot = 0.35f;
+    public AudioClip cycleSound;
+
     [Header("Accuracy (spread in degrees, half-angle of the cone)")]
     public float spreadStationary = 0.5f;
     public float spreadMoving = 3.5f;

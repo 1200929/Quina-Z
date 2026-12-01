@@ -28,7 +28,7 @@ MonoBehaviour:
     m_Bits: 4294967295
   maxWallThickness: 2.5
   wallDamageRetained: 0.85
-  maxTargetPenetrations: 6
+  maxTargetPenetrations: 4
   targetDamageRetained: 0.8
   fireMode: 1
   fireRate: 700
@@ -45,6 +45,12 @@ MonoBehaviour:
   shellInsertTime: 0.5
   shellReloadEndTime: 0.4
   canFireInterruptReload: 1
+  requiresCycling: 0
+  cycleTime: 1
+  autoCycleAfterShot: 1
+  cycleDelayAfterShot: 0.35
+  autoCycleAfterReload: 1
+  cycleSound: {fileID: 0}
   spreadStationary: 0.42
   spreadMoving: 2.35
   spreadWorsenTime: 0.22
