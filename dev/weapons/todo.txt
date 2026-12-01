@@ -10,29 +10,30 @@ g3a3_upgraded
 ar10
 sten
 glock17
+crossbow
 
 //missing sound
 
 //RIGGED
+kar98k
 
 //MODELS
 scarl (ar10 anims)
 bow
-crossbow
-crossbow_pistol
-crossbow_spin
-kar98k
-
-//UP NEXT
-axe (pa anims)
-dagger
-greatsword (puzzle sword anims)
-p08
+crossbow_pistol (crossbow anims)
+p08 (glock anims)
 pá de padeiro
+axe (pa anims)
+mace (pa anims)
+dagger
 spear
+sword (sword_puzzle anims)
 fabarm stf 12
 lewis gun
 m79 gl
+
+//UP NEXT
+greatsword (puzzle sword anims)
 
 //no
 polearm
