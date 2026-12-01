@@ -1237,6 +1237,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b8a1bf6088ecdca45b3510bec3ce8f66, type: 2}
   - {fileID: 11400000, guid: 39ae1112c78d33040b21f01012539094, type: 2}
   - {fileID: 11400000, guid: 114fa83853a121d47861db23c3c998d9, type: 2}
+  - {fileID: 11400000, guid: eeb9c0789956ddf469c37074e0f2f462, type: 2}
+  - {fileID: 11400000, guid: dc13a6263bf31bf4d91364c8dbb526f7, type: 2}
+  - {fileID: 11400000, guid: 29b30e4809e7582478d1b78510333be7, type: 2}
+  - {fileID: 11400000, guid: b26dd697e11f44d429e79bb5408d6d18, type: 2}
+  - {fileID: 11400000, guid: 1bb9cfec95ba10d43b2b5e7cffdd3a73, type: 2}
+  - {fileID: 11400000, guid: 43e437ca9ef7d1d4baf70e9f3aa97d18, type: 2}
+  - {fileID: 11400000, guid: a68b83c06273a5b4f9deee0702fb9218, type: 2}
   choicesPerRound: 3
 --- !u!4 &432940128
 Transform:

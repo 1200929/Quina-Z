@@ -127,7 +127,13 @@ public class ZombieHealth : NetworkBehaviour, IDamageable
     bool bodyPartHit = info.type != DamageType.Explosion;
     bool headshot = bodyPartHit && IsHead(info.collider);
 
-    float multiplier = headshot ? headMultiplier : 1f;
+    // Headshot: multiplicador base da zombie x bónus do perk Bolo Rei de quem disparou
+    float multiplier = 1f;
+    if (headshot)
+    {
+        PlayerPerks shooterPerks = info.source != null ? info.source.GetComponentInParent<PlayerPerks>() : null;
+        multiplier = headMultiplier * (shooterPerks != null ? shooterPerks.HeadshotDamageMultiplier : 1f);
+    }
     CurrentHealth -= info.damage * multiplier;
     bool kill = CurrentHealth <= 0f;
 

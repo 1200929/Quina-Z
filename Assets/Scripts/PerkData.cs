@@ -6,7 +6,14 @@ public enum PerkType
     HealthRegen,
     MaxStamina,
     StaminaRegen,
-    MeleeDamage
+    MeleeDamage,
+    MovementSpeed,   // novos perks: sempre no fim do enum
+    SprintSpeed,
+    MagazineSize,
+    MaxReserveAmmo,
+    RoundEndHeal,
+    HeadshotDamage,
+    RoundEndAmmo
 }
 
 /// <summary>

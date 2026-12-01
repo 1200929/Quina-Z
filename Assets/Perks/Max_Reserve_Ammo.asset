@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6369f9844ddaa904f81150ed7d26602d, type: 3}
-  m_Name: Pastel_de_Nata
+  m_Name: Max_Reserve_Ammo
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
-  type: 0
-  perkName: Pastel de Nata
-  statLabel: Max HP
-  icon: {fileID: 3928238642314180002, guid: 1421c229099196843b25a59759e02587, type: 3}
-  bonusPerLevel: 0.05
+  type: 8
+  perkName: Ovos Moles
+  statLabel: Max Reserve Ammo
+  icon: {fileID: -8598994947887913750, guid: 2e7afb8ce6141444eb3daf54adb1f7fe, type: 3}
+  bonusPerLevel: 0.1

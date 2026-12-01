@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6369f9844ddaa904f81150ed7d26602d, type: 3}
-  m_Name: Vinho_do_Porto
+  m_Name: Max_Stamina
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
-  type: 3
-  perkName: Vinho do Porto
-  statLabel: Stamina Regen Speed
-  icon: {fileID: -3463278460721739645, guid: b8c46eaca946b744b8aebbf5c00caaf6, type: 3}
-  bonusPerLevel: 0.08
+  type: 2
+  perkName: Broa de Milho
+  statLabel: Max Stamina
+  icon: {fileID: -5244426481807100879, guid: 6ac10c4687f2ac24d9dad4fdd9a577f5, type: 3}
+  bonusPerLevel: 0.05

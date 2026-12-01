@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6369f9844ddaa904f81150ed7d26602d, type: 3}
-  m_Name: Francesinha
+  m_Name: Stamina_Regen
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
-  type: 4
-  perkName: Francesinha
-  statLabel: Melee Damage Bonus
-  icon: {fileID: 21300000, guid: 24fd1533f6e3b9c40a143f9e76a861b6, type: 3}
-  bonusPerLevel: 0.05
+  type: 3
+  perkName: Vinho do Porto
+  statLabel: Stamina Regen Speed
+  icon: {fileID: -3463278460721739645, guid: b8c46eaca946b744b8aebbf5c00caaf6, type: 3}
+  bonusPerLevel: 0.08

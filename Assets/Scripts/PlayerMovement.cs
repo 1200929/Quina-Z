@@ -204,7 +204,11 @@ public class PlayerMovement : NetworkBehaviour
         Vector3 move = transform.right * moveInput.x + transform.forward * moveInput.y;
         Weapon weapon = ActiveWeapon;
         float weaponSpeed = weapon != null ? weapon.MovementSpeedMultiplier : 1f; // heavier weapons slow you down
-        float currentSpeed = walkSpeed * (isSprinting ? sprintMultiplier : 1f);
+        float moveMult = perks != null ? perks.MoveSpeedMultiplier : 1f;
+        float sprintMult = isSprinting
+            ? sprintMultiplier * (perks != null ? perks.SprintSpeedMultiplier : 1f)
+            : 1f;
+        float currentSpeed = walkSpeed * moveMult * sprintMult;
         controller.Move(move * currentSpeed * weaponSpeed * Time.deltaTime);
 
         HandleLanding(grounded);

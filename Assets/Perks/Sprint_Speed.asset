@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6369f9844ddaa904f81150ed7d26602d, type: 3}
-  m_Name: Broa_de_Milho
+  m_Name: Sprint_Speed
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
-  type: 2
-  perkName: Broa de Milho
-  statLabel: Max Stamina
-  icon: {fileID: -5244426481807100879, guid: 6ac10c4687f2ac24d9dad4fdd9a577f5, type: 3}
+  type: 6
+  perkName: Moscatel de Setubal
+  statLabel: Sprint Speed
+  icon: {fileID: -4279561213275939159, guid: 417f698e512aaaf4a9e0ec87f4625997, type: 3}
   bonusPerLevel: 0.05

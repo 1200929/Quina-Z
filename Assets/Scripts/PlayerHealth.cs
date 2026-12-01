@@ -10,8 +10,10 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
     public float maxHealth = 100f;
 
     [Header("Regeneração")]
-    [Tooltip("A regeneração durante a ronda só sobe a vida até esta fração da vida máxima (0.25 = 25%).")]
-    [Range(0f, 1f)] public float regenCapPercent = 0.25f;
+    [Tooltip("A regeneração durante a ronda só sobe a vida até esta fração da vida máxima (0.30 = 30%), sem perks.")]
+    [Range(0f, 1f)] public float regenCapPercent = 0.30f;
+    [Tooltip("Quanto o limite sobe por cada nível do perk Bolinho de Bacalhau (0.05 = +5 pontos percentuais).")]
+    [Range(0f, 1f)] public float regenCapPerLevel = 0.05f;
     [Tooltip("Vida por segundo (base). O perk Bolinho de Bacalhau aumenta isto.")]
     public float regenPerSecond = 1f;
     [Tooltip("Segundos sem levar dano antes de começar a regenerar.")]
@@ -32,6 +34,13 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
 
     /// <summary>Vida máxima real: a base mais o bonus do perk.</summary>
     public float MaxHealth => maxHealth * (perks != null ? perks.MaxHealthMultiplier : 1f);
+
+    /// <summary>
+    /// Até que fração da vida máxima a regeneração sobe: 30% de base, mais 5% por cada nível
+    /// do perk Bolinho de Bacalhau. Nunca passa de 100%.
+    /// </summary>
+    public float RegenCapPercent =>
+        Mathf.Clamp01(regenCapPercent + regenCapPerLevel * (perks != null ? perks.GetLevel(PerkType.HealthRegen) : 0));
 
     // Event for the HUD to update the health bar when the health changes
     public event Action OnHealthChanged;
@@ -74,7 +83,7 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
 
         if (Time.time - lastDamageTime < regenDelay) return;
 
-        float cap = MaxHealth * regenCapPercent;
+        float cap = MaxHealth * RegenCapPercent;
         if (currentHealth.Value >= cap) return;                // só regenera até ao limite
 
         float rate = regenPerSecond * (perks != null ? perks.HealthRegenMultiplier : 1f);
@@ -88,8 +97,9 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
         currentHealth.Value = Mathf.Min(MaxHealth, currentHealth.Value + amount);
     }
 
-    /// <summary>Chamado no fim de cada ronda: dá 25% da vida máxima.</summary>
-    public void HealRoundEnd() => Heal(MaxHealth * roundEndHealPercent);
+    /// <summary>Chamado no fim de cada ronda: dá 25% da vida máxima, mais o bónus do perk Caldo Verde.</summary>
+    public void HealRoundEnd() =>
+        Heal(MaxHealth * roundEndHealPercent * (perks != null ? perks.RoundEndHealMultiplier : 1f));
 
     private void Die()
     {

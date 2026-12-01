@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6369f9844ddaa904f81150ed7d26602d, type: 3}
-  m_Name: Bolinho_de_Bacalhau
+  m_Name: Round_End_Heal
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
-  type: 1
-  perkName: Bolinho de Bacalhau
-  statLabel: HP Regen Speed
-  icon: {fileID: -9054971596875320640, guid: 1d3354fa3178dec49be4c329defbd203, type: 3}
-  bonusPerLevel: 0.1
+  type: 9
+  perkName: Caldo Verde
+  statLabel: Round End Heal
+  icon: {fileID: -5323446317861552095, guid: 0fae43cfa99d77043909d6e7a31ede1f, type: 3}
+  bonusPerLevel: 0.05
