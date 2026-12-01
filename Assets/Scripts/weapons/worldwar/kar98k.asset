@@ -43,7 +43,7 @@ MonoBehaviour:
   reloadTime: -1
   shellReloadStartTime: 1.8
   shellInsertTime: 0.9
-  shellReloadEndTime: 0.8
+  shellReloadEndTime: 1
   canFireInterruptReload: 1
   requiresCycling: 1
   cycleTime: 1
