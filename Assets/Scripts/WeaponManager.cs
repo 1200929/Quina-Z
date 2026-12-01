@@ -10,6 +10,10 @@ public class WeaponManager : NetworkBehaviour
     public Transform weaponHolder;
     public Weapon[] startingWeapons;
 
+    [Header("Munição de fim de ronda")]
+    [Tooltip("Fração do máximo de reserva que cada arma recebe no fim de cada ronda (0.20 = 20%). O perk Alheira aumenta isto.")]
+    [Range(0f, 1f)] public float roundEndAmmoPercent = 0.20f;
+
     [Header("Player References")]
     [SerializeField] private AudioSource playerAudioSource;
     [SerializeField] private Camera playerCamera;
@@ -203,6 +207,10 @@ public class WeaponManager : NetworkBehaviour
             newWeapon.ignoreRoot = transform.root;
             newWeapon.audioSource = playerAudioSource;
 
+            // Perks do jogador (carregador / munição de reserva) e munição inicial já com o bónus
+            newWeapon.SetOwnerPerks(GetComponent<PlayerPerks>());
+            newWeapon.ResetAmmo();
+
             // Own weapon goes on the viewmodel layer
             if (IsOwner && !string.IsNullOrEmpty(viewmodelLayerName))
             {
@@ -219,6 +227,25 @@ public class WeaponManager : NetworkBehaviour
             inventory[slotIndex] = newWeapon;
             UpdateVisuals(activeSlotIndex.Value);
         }
+    }
+
+    // ---------------------------------------------------------------- Munição de fim de ronda
+    /// <summary>Chamado pelo ZombieSpawner no fim de cada ronda. Só no servidor.</summary>
+    public void GiveRoundEndAmmo()
+    {
+        if (!IsServer) return;
+
+        var perks = GetComponent<PlayerPerks>();
+        float fraction = roundEndAmmoPercent * (perks != null ? perks.RoundEndAmmoMultiplier : 1f);
+        GiveRoundEndAmmoRpc(Mathf.Clamp01(fraction));
+    }
+
+    // A munição vive na cópia das armas do dono, por isso é ele que a recebe
+    [Rpc(SendTo.Owner)]
+    private void GiveRoundEndAmmoRpc(float fraction)
+    {
+        for (int i = 0; i < inventory.Length; i++)
+            if (inventory[i] != null) inventory[i].AddReserveAmmoFraction(fraction);
     }
 
     private static void SetLayerRecursive(Transform t, int layer)

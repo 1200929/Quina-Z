@@ -20,6 +20,10 @@ public class WeaponProjectile : Weapon
 
     public override WeaponData BaseData => data;
 
+    /// <summary>Máximo de itens com o bónus do perk Ovos Moles.</summary>
+    private int MaxAmmo => data == null ? 0 :
+        Mathf.RoundToInt(data.maxAmmo * (OwnerPerks != null ? OwnerPerks.MaxReserveAmmoMultiplier : 1f));
+
     private float nextFireTime;
     private bool isThrowing;
 
@@ -55,15 +59,22 @@ public class WeaponProjectile : Weapon
     /// <summary>Adds items (arrows, grenades...). Returns true if any was added.</summary>
     public override bool AddAmmo(int amount)
     {
-        if (TotalAmmo >= data.maxAmmo) return false;
-        ReserveAmmo = Mathf.Min(data.maxAmmo - AmmoInMagazine, ReserveAmmo + amount);
+        if (TotalAmmo >= MaxAmmo) return false;
+        ReserveAmmo = Mathf.Min(MaxAmmo - AmmoInMagazine, ReserveAmmo + amount);
         RaiseAmmoChanged();
         return true;
     }
 
+    /// <summary>Fim de ronda: dá esta fração do máximo de itens (pelo menos 1), sem passar do máximo.</summary>
+    public override bool AddReserveAmmoFraction(float fraction)
+    {
+        if (data == null) return false;
+        return AddAmmo(Mathf.Max(1, Mathf.CeilToInt(MaxAmmo * fraction)));
+    }
+
     /// <summary>True if this weapon takes projectiles with this ammo key and has room for another one.</summary>
     public bool AcceptsAmmo(int ammoKey) =>
-        data != null && data.retrieveProjectiles && data.AmmoKey == ammoKey && TotalAmmo < data.maxAmmo;
+        data != null && data.retrieveProjectiles && data.AmmoKey == ammoKey && TotalAmmo < MaxAmmo;
 
     public override string GetAmmoText() => data != null && data.requiresReload
         ? AmmoInMagazine + " / " + ReserveAmmo

@@ -99,6 +99,15 @@ public abstract class Weapon : NetworkBehaviour
     /// <summary>True on the host/server, and also when running without networking (e.g. testing a lone scene).</summary>
     protected bool RunsOnServer => !IsSpawned || IsServer;
 
+    // ---- Perks do dono da arma ----
+    // A arma só é ligada ao jogador depois de nascer, por isso o Awake ainda não os encontra:
+    // o WeaponManager chama SetOwnerPerks, e em último caso procura nos pais.
+    private PlayerPerks ownerPerks;
+    protected PlayerPerks OwnerPerks =>
+        ownerPerks != null ? ownerPerks : (ownerPerks = GetComponentInParent<PlayerPerks>(true));
+
+    public void SetOwnerPerks(PlayerPerks perks) => ownerPerks = perks;
+
     // ---------------------------------------------------------------- Lifecycle
     private int effectiveHitMask;
     /// <summary>hitMask without 'Ignore Raycast' and without the layers in alwaysIgnoreLayers. Use this for every cast.</summary>
@@ -200,6 +209,12 @@ public abstract class Weapon : NetworkBehaviour
 
     /// <summary>Call from ammo pickups / wall buys. Returns true if any ammo was added.</summary>
     public virtual bool AddAmmo(int amount) { return false; }
+
+    /// <summary>
+    /// Dá munição de reserva igual a esta fração do máximo de reserva (0.2 = 20%). Usado no fim de cada ronda.
+    /// Devolve true se alguma munição foi adicionada. Armas corpo-a-corpo não têm munição.
+    /// </summary>
+    public virtual bool AddReserveAmmoFraction(float fraction) { return false; }
 
     public virtual bool CanEquip => true;
     public virtual bool WantsToUnequip => false;

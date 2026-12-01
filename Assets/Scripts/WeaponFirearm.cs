@@ -37,8 +37,38 @@ public class WeaponFirearm : Weapon
     public override bool IsBusy => base.IsBusy || IsCycling;
 
     public float CurrentSpread { get; private set; }
-    public int SpareMagazines => data == null || data.magazineSize <= 0
-        ? 0 : Mathf.CeilToInt((float)ReserveAmmo / data.magazineSize);
+    /// <summary>
+    /// Tamanho do carregador com o bónus do perk Majerico de Viana.
+    /// Cada nível dá a percentagem do perk, mas nunca menos de +1 bala por nível
+    /// (senão as armas de carregador pequeno não ganhavam nada).
+    /// </summary>
+    public int MagazineSize
+    {
+        get
+        {
+            if (data == null) return 0;
+            if (OwnerPerks == null) return Mathf.Max(1, data.magazineSize);
+
+            int level = OwnerPerks.GetLevel(PerkType.MagazineSize);
+            float bonus = OwnerPerks.GetBonus(PerkType.MagazineSize);
+            int extra = Mathf.Max(level, Mathf.RoundToInt(data.magazineSize * bonus));
+            return Mathf.Max(1, data.magazineSize + extra);
+        }
+    }
+
+    /// <summary>Máximo de munição de reserva com o bónus do perk Ovos Moles.</summary>
+    public int MaxReserveAmmo
+    {
+        get
+        {
+            if (data == null) return 0;
+            float m = OwnerPerks != null ? OwnerPerks.MaxReserveAmmoMultiplier : 1f;
+            return Mathf.RoundToInt(data.maxSpareMagazines * data.magazineSize * m);
+        }
+    }
+
+    public int SpareMagazines => MagazineSize <= 0
+        ? 0 : Mathf.CeilToInt((float)ReserveAmmo / MagazineSize);
 
     private const int MaxWallPasses = 8;
 
@@ -97,17 +127,30 @@ public class WeaponFirearm : Weapon
     {
         if (data == null) return;
         Chambered = true; // starts loaded and ready
-        AmmoInMagazine = data.magazineSize;
-        ReserveAmmo = data.spareMagazines * data.magazineSize;
+        AmmoInMagazine = MagazineSize;
+        ReserveAmmo = data.spareMagazines * MagazineSize;
         RaiseAmmoChanged();
     }
 
     /// <summary>Adds full magazines of spare ammo. Returns true if any was added.</summary>
     public override bool AddAmmo(int magazines)
     {
-        int max = data.maxSpareMagazines * data.magazineSize;
+        int max = MaxReserveAmmo;
         if (ReserveAmmo >= max) return false;
-        ReserveAmmo = Mathf.Min(max, ReserveAmmo + magazines * data.magazineSize);
+        ReserveAmmo = Mathf.Min(max, ReserveAmmo + magazines * MagazineSize);
+        RaiseAmmoChanged();
+        return true;
+    }
+
+    /// <summary>Fim de ronda: dá esta fração do máximo de reserva (pelo menos 1 bala), sem passar do máximo.</summary>
+    public override bool AddReserveAmmoFraction(float fraction)
+    {
+        if (data == null) return false;
+        int max = MaxReserveAmmo;
+        if (ReserveAmmo >= max) return false;
+
+        int amount = Mathf.Max(1, Mathf.CeilToInt(max * fraction));
+        ReserveAmmo = Mathf.Min(max, ReserveAmmo + amount);
         RaiseAmmoChanged();
         return true;
     }
@@ -470,7 +513,7 @@ public class WeaponFirearm : Weapon
     {
         if (IsBusy || isBursting) return false;
 
-        if (AmmoInMagazine >= data.magazineSize || ReserveAmmo <= 0) return false;
+        if (AmmoInMagazine >= MagazineSize || ReserveAmmo <= 0) return false;
 
         reloadRoutine = StartCoroutine(data.reloadMode == ReloadMode.SingleShell
             ? ShellReloadRoutine()
@@ -491,7 +534,7 @@ public class WeaponFirearm : Weapon
         // With an Animator the animation decides the duration; otherwise reloadTime is used
         yield return WaitForAnimation(reloadTag, data.reloadTime, () => PlaySound(data.reloadSound));
 
-        int needed = data.magazineSize - AmmoInMagazine;
+        int needed = MagazineSize - AmmoInMagazine;
         int taken = Mathf.Min(needed, ReserveAmmo);
         AmmoInMagazine += taken;
         ReserveAmmo -= taken;
@@ -519,7 +562,7 @@ public class WeaponFirearm : Weapon
         yield return WaitStage(reloadStartTag, data.shellReloadStartTime);
 
         // One shell at a time, until full or out of spare ammo (or cancelled by firing)
-        while (AmmoInMagazine < data.magazineSize && ReserveAmmo > 0)
+        while (AmmoInMagazine < MagazineSize && ReserveAmmo > 0)
         {
             SetTrigger(reloadShellTrigger);
             yield return new WaitForSeconds(data.shellInsertTime);

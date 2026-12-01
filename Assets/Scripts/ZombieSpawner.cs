@@ -84,13 +84,20 @@ public class ZombieSpawner : NetworkBehaviour
             player.CommitPoints();
         }
 
-        // Fim de uma ronda (não na primeira): cura 25% e abre a escolha de perks
+        // Fim de uma ronda (não na primeira): cura 25%, dá munição e abre a escolha de perks
         bool roundJustEnded = currentWave.Value > 0;
         float wait = timeBetweenWaves;
         if (roundJustEnded)
         {
             foreach (PlayerHealth health in FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None))
+            {
                 health.HealRoundEnd();
+
+                // Munição de fim de ronda (só para quem está vivo)
+                WeaponManager weapons = health.GetComponent<WeaponManager>();
+                if (weapons != null && health.currentHealth.Value > 0f)
+                    weapons.GiveRoundEndAmmo();
+            }
 
             if (PerkManager.Instance != null)
             {

@@ -44,6 +44,13 @@ public class PlayerPerks : NetworkBehaviour
     public float MaxStaminaMultiplier => 1f + GetBonus(PerkType.MaxStamina);
     public float StaminaRegenMultiplier => 1f + GetBonus(PerkType.StaminaRegen);
     public float MeleeDamageMultiplier => 1f + GetBonus(PerkType.MeleeDamage);
+    public float MoveSpeedMultiplier => 1f + GetBonus(PerkType.MovementSpeed);
+    public float SprintSpeedMultiplier => 1f + GetBonus(PerkType.SprintSpeed);
+    public float MagazineSizeMultiplier => 1f + GetBonus(PerkType.MagazineSize);
+    public float MaxReserveAmmoMultiplier => 1f + GetBonus(PerkType.MaxReserveAmmo);
+    public float RoundEndHealMultiplier => 1f + GetBonus(PerkType.RoundEndHeal);
+    public float HeadshotDamageMultiplier => 1f + GetBonus(PerkType.HeadshotDamage);
+    public float RoundEndAmmoMultiplier => 1f + GetBonus(PerkType.RoundEndAmmo);
 
     /// <summary>Só no servidor.</summary>
     public void AddLevel(PerkType type)

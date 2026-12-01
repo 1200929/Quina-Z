@@ -84,9 +84,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   weaponHolder: {fileID: 3242033293110724168}
   startingWeapons:
-  - {fileID: 3990994299670532730, guid: 9302cd174d43b1444b9bf4569889922b, type: 3}
-  - {fileID: -2639498727539546751, guid: e5b5e3106301f034e8eff98cd90a7e10, type: 3}
-  - {fileID: 3264009425646641990, guid: 020b1c602fde0fb4f9cc600beb36b815, type: 3}
+  - {fileID: 5712255810809184627, guid: 17e7fa63f19c1ab488c429101edc55de, type: 3}
+  - {fileID: 6136893295068095737, guid: c79d99e0d8fbdef4a894a3e55a6818d1, type: 3}
+  - {fileID: 5685023107342810759, guid: 56143726dd5eb6748948ac07ae570db1, type: 3}
   playerAudioSource: {fileID: 4579064891515738}
   playerCamera: {fileID: 7382705827130587788}
   viewmodelLayerName: Viewmodel
