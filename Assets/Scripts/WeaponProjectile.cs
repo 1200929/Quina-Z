@@ -20,10 +20,6 @@ public class WeaponProjectile : Weapon
 
     public override WeaponData BaseData => data;
 
-    /// <summary>Máximo de itens com o bónus do perk Ovos Moles.</summary>
-    private int MaxAmmo => data == null ? 0 :
-        Mathf.RoundToInt(data.maxAmmo * (OwnerPerks != null ? OwnerPerks.MaxReserveAmmoMultiplier : 1f));
-
     private float nextFireTime;
     private bool isThrowing;
 
@@ -59,22 +55,15 @@ public class WeaponProjectile : Weapon
     /// <summary>Adds items (arrows, grenades...). Returns true if any was added.</summary>
     public override bool AddAmmo(int amount)
     {
-        if (TotalAmmo >= MaxAmmo) return false;
-        ReserveAmmo = Mathf.Min(MaxAmmo - AmmoInMagazine, ReserveAmmo + amount);
+        if (TotalAmmo >= data.maxAmmo) return false;
+        ReserveAmmo = Mathf.Min(data.maxAmmo - AmmoInMagazine, ReserveAmmo + amount);
         RaiseAmmoChanged();
         return true;
     }
 
-    /// <summary>Fim de ronda: dá esta fração do máximo de itens (pelo menos 1), sem passar do máximo.</summary>
-    public override bool AddReserveAmmoFraction(float fraction)
-    {
-        if (data == null) return false;
-        return AddAmmo(Mathf.Max(1, Mathf.CeilToInt(MaxAmmo * fraction)));
-    }
-
     /// <summary>True if this weapon takes projectiles with this ammo key and has room for another one.</summary>
     public bool AcceptsAmmo(int ammoKey) =>
-        data != null && data.retrieveProjectiles && data.AmmoKey == ammoKey && TotalAmmo < MaxAmmo;
+        data != null && data.retrieveProjectiles && data.AmmoKey == ammoKey && TotalAmmo < data.maxAmmo;
 
     public override string GetAmmoText() => data != null && data.requiresReload
         ? AmmoInMagazine + " / " + ReserveAmmo
@@ -158,6 +147,26 @@ public class WeaponProjectile : Weapon
             PlayDraw();
 
         isThrowing = false;
+    }
+
+    // ---------------------------------------------------------------- Impact sounds
+    /// <summary>Called by the projectile on the server. Plays the enemy / wall hit sound from the data on every machine.</summary>
+    public void PlayImpactSound(bool enemy, Vector3 point)
+    {
+        if (IsSpawned) ImpactSoundRpc(enemy, point);
+        else PlayImpactSoundLocal(enemy, point);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ImpactSoundRpc(bool enemy, Vector3 point)
+    {
+        PlayImpactSoundLocal(enemy, point);
+    }
+
+    private void PlayImpactSoundLocal(bool enemy, Vector3 point)
+    {
+        AudioClip clip = enemy ? data.hitEnemySound : data.hitWallSound;
+        if (clip != null) AudioSource.PlayClipAtPoint(clip, point);
     }
 
     private void Launch()

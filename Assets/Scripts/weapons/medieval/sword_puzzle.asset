@@ -19,7 +19,7 @@ MonoBehaviour:
   movementSpeedMultiplier: 1.1
   attackSound: {fileID: 8300000, guid: f0eb9a32f2498f94ebe0bf59a1b0b43e, type: 3}
   drawSound: {fileID: 8300000, guid: 84a51a14da590ad43b75570a81ded39d, type: 3}
-  range: 3
+  range: 2.75
   rayRadius: 0.15
   arcStartYaw: 50
   arcEndYaw: -50

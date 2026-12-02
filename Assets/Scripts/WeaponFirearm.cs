@@ -22,8 +22,8 @@ public class WeaponFirearm : Weapon
     public string cycleTrigger = "Cycle";
     public string cycleTag = "Cycle";
     [Tooltip("Single shell reload: optional State TAGS on the reload START and END states in the Animator. When set, the script waits " +
-             "for those animations to really finish instead of using the fixed times in the FirearmData (shellReloadStartTime / " +
-             "shellReloadEndTime). Leave empty to keep using the fixed times.")]
+             "for those animations to start and play through (the state doesn't need an exit transition of its own) instead of using " +
+             "the fixed times in the FirearmData (shellReloadStartTime / shellReloadEndTime). Leave empty to keep using the fixed times.")]
     public string reloadStartTag = "";
     public string reloadEndTag = "";
 
@@ -487,6 +487,23 @@ public class WeaponFirearm : Weapon
 
         float wait = data.cycleDelayAfterShot - (Time.time - lastShotTime);
         if (wait > 0f) yield return new WaitForSeconds(wait);
+
+        // The Fire animation can be longer than that delay (the automatic reload after the last round starts after
+        // 'lastShotReloadDelay'). If the reload trigger is sent while Fire is still playing, the reload start only begins
+        // once Fire ends, but its timer is already running. So also wait until the Animator has finished its current
+        // one-shot animation. Only right after a shot, and for at most a second.
+        if (animator == null || Time.time - lastShotTime > 1.5f) yield break;
+
+        float waited = 0f;
+        while (waited < 1f)
+        {
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+            bool playingOneShot = animator.IsInTransition(0) || (!state.loop && state.normalizedTime < 1f);
+            if (!playingOneShot) break;
+
+            waited += Time.deltaTime;
+            yield return null;
+        }
     }
 
     private IEnumerator AutoCycleAfterShotRoutine()
@@ -621,7 +638,63 @@ public class WeaponFirearm : Weapon
         }
         else
         {
-            yield return WaitForAnimation(tag, fixedSeconds, onStarted);
+            yield return WaitForStateFinished(tag, fixedSeconds, onStarted);
+        }
+    }
+
+    private bool InTaggedState(string tag)
+    {
+        if (animator.GetCurrentAnimatorStateInfo(0).IsTag(tag)) return true;
+        return animator.IsInTransition(0) && animator.GetNextAnimatorStateInfo(0).IsTag(tag);
+    }
+
+    /// <summary>
+    /// Waits for the Animator to enter the state with this tag, then until that state has played through once.
+    /// Unlike WaitForAnimation it does not wait for the state to be left: the reload start only leaves its state when the
+    /// script sends the next trigger, so waiting for it to exit would never end.
+    /// </summary>
+    private IEnumerator WaitForStateFinished(string tag, float fallbackSeconds, Action onStarted)
+    {
+        if (animator == null)
+        {
+            onStarted?.Invoke();
+            if (fallbackSeconds > 0f) yield return new WaitForSeconds(fallbackSeconds);
+            yield break;
+        }
+
+        // 1. The Animator may still be finishing another animation (e.g. Fire) before it enters this state
+        float waited = 0f;
+        while (!InTaggedState(tag))
+        {
+            waited += Time.deltaTime;
+            if (waited > 1.5f)
+            {
+                Debug.LogWarning($"{name}: animator never entered a state tagged '{tag}'. " +
+                                 "Check the trigger name, the transition and the state's Tag.", this);
+                onStarted?.Invoke();
+                if (fallbackSeconds > 0f) yield return new WaitForSeconds(fallbackSeconds);
+                yield break;
+            }
+            yield return null;
+        }
+
+        onStarted?.Invoke(); // the animation really started now
+
+        // 2. Until it has played to its end (or the Animator moved on by itself)
+        while (true)
+        {
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+
+            if (state.IsTag(tag))
+            {
+                if (state.normalizedTime >= 1f) yield break;
+            }
+            else if (!(animator.IsInTransition(0) && animator.GetNextAnimatorStateInfo(0).IsTag(tag)))
+            {
+                yield break;
+            }
+
+            yield return null;
         }
     }
 

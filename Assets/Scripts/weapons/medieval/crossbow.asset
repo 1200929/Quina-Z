@@ -24,7 +24,7 @@ MonoBehaviour:
   gravityScale: 1
   launchUpAngle: 0
   spread: 0.05
-  lifetime: 25
+  lifetime: 30
   alignToVelocity: 1
   stickInSurfaces: 1
   stuckLifetime: 45

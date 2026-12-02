@@ -73,6 +73,14 @@ public class ProjectileData : WeaponData
     public string ammoType = "";
     public int AmmoKey => Animator.StringToHash(string.IsNullOrEmpty(ammoType) ? name : ammoType);
 
+    [Header("Hit sounds (optional, played at the point of impact for everyone)")]
+    [Tooltip("Played when the projectile hits an enemy (every enemy, if it pierces).")]
+    public AudioClip hitEnemySound;
+    [Tooltip("Played when the projectile hits a wall, floor or prop. A bouncing grenade plays it on every bounce.")]
+    public AudioClip hitWallSound;
+    [Tooltip("Impacts slower than this (meters per second) are silent, so a grenade settling on the floor doesn't rattle.")]
+    public float minHitSoundSpeed = 1.5f;
+
     [Header("Explosion")]
     [Tooltip("None: no explosion. OnImpact: explodes on first contact. Fuse: explodes after 'fuseTime' seconds.")]
     public ExplosionTrigger explosionTrigger = ExplosionTrigger.None;

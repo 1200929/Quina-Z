@@ -280,6 +280,10 @@ public class Projectile : NetworkBehaviour
         DebugPoint(hit.point, Color.yellow); // every impact
         IDamageable target = Weapon.FindDamageable(hit.collider);
 
+        // Impact sound: one for enemies, one for everything else (the speed is still the one before any bounce)
+        if (velocity.magnitude >= data.minHitSoundSpeed)
+            PlayHitSound(target != null, hit.point);
+
         if (target != null)
         {
             damaged.Add(target);
@@ -465,6 +469,19 @@ public class Projectile : NetworkBehaviour
         return false;
     }
 
+    // ---------------------------------------------------------------- Hit sounds
+    // Only the server knows the ProjectileData (it launched the projectile). Every client has the weapon that threw it,
+    // with the same data asset, so the weapon plays the sound on everyone's machine.
+    private void PlayHitSound(bool enemy, Vector3 point)
+    {
+        if (data.hitEnemySound == null && data.hitWallSound == null) return;
+
+        if (source is WeaponProjectile weapon)
+            weapon.PlayImpactSound(enemy, point);
+        else
+            AudioSource.PlayClipAtPoint(enemy ? data.hitEnemySound : data.hitWallSound, point); // no weapon: local only
+    }
+
     [Rpc(SendTo.ClientsAndHost)]
     private void ExplosionEffectRpc(Vector3 position)
     {
@@ -524,6 +541,27 @@ public class Projectile : NetworkBehaviour
     }
 
 #if UNITY_EDITOR
+    // Warns in the Console when the prefab is set up in a way that breaks spawning or movement
+    private void OnValidate()
+    {
+        var networkObjects = GetComponentsInChildren<NetworkObject>(true);
+        if (networkObjects.Length > 1)
+        {
+            var names = new List<string>();
+            foreach (var n in networkObjects) if (n.gameObject != gameObject) names.Add(n.name);
+            Debug.LogWarning($"{name}: the prefab has NetworkObjects on child objects ({string.Join(", ", names)}). " +
+                             "Only the root may have one, or the projectile won't spawn properly. Remove the others.", this);
+        }
+
+        if (GetComponentsInChildren<Projectile>(true).Length > 1)
+            Debug.LogWarning($"{name}: there is more than one Projectile script in this prefab. Keep only the one on the root.", this);
+
+        Rigidbody body = GetComponentInChildren<Rigidbody>(true);
+        if (body != null && !body.isKinematic)
+            Debug.LogWarning($"{name}: the prefab has a non-kinematic Rigidbody on '{body.name}'. The projectile moves itself, " +
+                             "so remove it (or tick Is Kinematic).", this);
+    }
+
     /// <summary>Right-click the component header to use this: sizes the collision sphere to the model's renderers.</summary>
     [ContextMenu("Fit collision sphere to model")]
     private void FitCollisionToModel()

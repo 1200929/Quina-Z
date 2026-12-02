@@ -94,14 +94,14 @@ MonoBehaviour:
   fireTrigger: Fire
   drawTag: Draw
   drawEmptyTag: Draw_Empty
-  reloadTag: 
+  reloadTag: Reload_Mid
   data: {fileID: 11400000, guid: 1b501c77e54ea7340aae2b698eca74cb, type: 2}
   reloadShellTrigger: ReloadShell
   reloadEndTrigger: ReloadEnd
   cycleTrigger: Cycle
   cycleTag: Cycle
-  reloadStartTag: 
-  reloadEndTag: 
+  reloadStartTag: Reload_Start
+  reloadEndTag: Reload_End
 --- !u!95 &6092269893804802799
 Animator:
   serializedVersion: 7

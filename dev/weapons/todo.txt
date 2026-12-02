@@ -11,31 +11,31 @@ ar10
 sten
 glock17
 crossbow
+kar98k
+axe
+pá de padeiro
+mace
+spear
 
 //missing sound
 
 //RIGGED
-kar98k
 
 //MODELS
-scarl (ar10 anims)
 bow
-crossbow_pistol (crossbow anims)
 p08 (glock anims)
-pá de padeiro
-axe (pa anims)
-mace (pa anims)
-dagger
-spear
-sword (sword_puzzle anims)
+scarl (ar10 anims)
 fabarm stf 12
-lewis gun
 m79 gl
+crossbow_pistol (crossbow anims)
+dagger
+sword (sword_puzzle anims)
+lewis gun
 
 //UP NEXT
-greatsword (puzzle sword anims)
 
 //no
+greatsword (puzzle sword anims)
 polearm
 
 c96

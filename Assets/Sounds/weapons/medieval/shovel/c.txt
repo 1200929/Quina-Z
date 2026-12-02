@@ -1,2 +1,11 @@
+draw
+Combo shovels.wav by CGEffex -- https://freesound.org/s/96216/ -- License: Attribution 4.0
+
+fire
+Combo shovels.wav by CGEffex -- https://freesound.org/s/96216/ -- License: Attribution 4.0
+
 hit
 Crushing kick_1  x3(17lrs).wav by newlocknew -- https://freesound.org/s/593909/ -- License: Attribution 4.0
+
+miss
+Combo shovels.wav by CGEffex -- https://freesound.org/s/96216/ -- License: Attribution 4.0

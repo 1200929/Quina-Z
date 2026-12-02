@@ -84,9 +84,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   weaponHolder: {fileID: 3242033293110724168}
   startingWeapons:
-  - {fileID: -2639498727539546751, guid: 8340f1365a0715c4792256d9cbe3b26c, type: 3}
-  - {fileID: 8886863889923736824, guid: 294e596bc1e9be946a70917e0fdb0214, type: 3}
-  - {fileID: 3264009425646641990, guid: 020b1c602fde0fb4f9cc600beb36b815, type: 3}
+  - {fileID: -2639498727539546751, guid: e5b5e3106301f034e8eff98cd90a7e10, type: 3}
+  - {fileID: 8551582316687321658, guid: 72488d385afaf114e8c5df8981f88926, type: 3}
+  - {fileID: 1699595963234178282, guid: 34624edd00b3e784a944328bd4957a33, type: 3}
   roundEndAmmoPercent: 0.2
   playerAudioSource: {fileID: 4579064891515738}
   playerCamera: {fileID: 7382705827130587788}
