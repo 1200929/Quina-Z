@@ -104,6 +104,7 @@ public class PlayerMovement : NetworkBehaviour
     {
         if (IsOwner)
         {
+            MoveToSpawnPoint();
             // A barra de sprint é só do jogador local
             staminaHUD = FindAnyObjectByType<StaminaHUD>();
             return;
@@ -284,5 +285,20 @@ public class PlayerMovement : NetworkBehaviour
             direction = Vector3.down,
             type = DamageType.Fall
         });
+    }
+
+    private void MoveToSpawnPoint()
+    {
+        var points = FindObjectsByType<PlayerSpawnPoint>(FindObjectsSortMode.InstanceID);
+        if (points.Length == 0) return; 
+
+        Transform p = points[(int)(OwnerClientId % (ulong)points.Length)].transform;
+
+        var cc = GetComponent<CharacterController>();
+        cc.enabled = false;
+        transform.SetPositionAndRotation(p.position, p.rotation);
+        cc.enabled = true;
+
+        peakY = transform.position.y;
     }
 }
