@@ -37,8 +37,30 @@ public class WeaponFirearm : Weapon
     public override bool IsBusy => base.IsBusy || IsCycling;
 
     public float CurrentSpread { get; private set; }
-    public int SpareMagazines => data == null || data.magazineSize <= 0
-        ? 0 : Mathf.CeilToInt((float)ReserveAmmo / data.magazineSize);
+    public int SpareMagazines => MagazineSize <= 0
+        ? 0 : Mathf.CeilToInt((float)ReserveAmmo / MagazineSize);
+
+    /// <summary>
+    /// Real magazine size: data.magazineSize plus the Magazine Size perk (Manjerico de Viana) of the owner.
+    /// Each perk level adds the percentage bonus of the base size, but never less than +1 round per level
+    /// (so small magazines, like a 2-shell shotgun, still gain a round every level).
+    /// Use this instead of data.magazineSize everywhere in this script.
+    /// </summary>
+    public int MagazineSize
+    {
+        get
+        {
+            if (data == null) return 0;
+            var perks = OwnerPerks;
+            if (perks == null) return data.magazineSize;
+
+            int level = perks.GetLevel(PerkType.MagazineSize);
+            if (level <= 0) return data.magazineSize;
+
+            int percentBonus = Mathf.RoundToInt(data.magazineSize * perks.GetBonus(PerkType.MagazineSize));
+            return data.magazineSize + Mathf.Max(level, percentBonus);
+        }
+    }
 
     private const int MaxWallPasses = 8;
 
@@ -120,7 +142,7 @@ public class WeaponFirearm : Weapon
     {
         if (data == null) return;
         Chambered = true; // starts loaded and ready
-        AmmoInMagazine = data.magazineSize;
+        AmmoInMagazine = MagazineSize;
         ReserveAmmo = MaxReserveAmmo;
         RaiseAmmoChanged();
     }
@@ -141,7 +163,7 @@ public class WeaponFirearm : Weapon
     /// </summary>
     public override bool AddReserveAmmoFraction(float fraction)
     {
-        if (data == null || data.magazineSize <= 0) return false;
+        if (data == null || MagazineSize <= 0) return false;
         int max = MaxReserveAmmo;
         if (ReserveAmmo >= max) return false;
         int add = Mathf.Max(1, Mathf.RoundToInt(max * fraction));
@@ -566,7 +588,7 @@ public class WeaponFirearm : Weapon
     {
         if (IsBusy || isBursting) return false;
 
-        if (AmmoInMagazine >= data.magazineSize || ReserveAmmo <= 0) return false;
+        if (AmmoInMagazine >= MagazineSize || ReserveAmmo <= 0) return false;
 
         reloadRoutine = StartCoroutine(data.reloadMode == ReloadMode.SingleShell
             ? ShellReloadRoutine()
@@ -589,7 +611,7 @@ public class WeaponFirearm : Weapon
         // With an Animator the animation decides the duration; otherwise reloadTime is used
         yield return WaitForAnimation(reloadTag, data.reloadTime, () => PlaySound(data.reloadSound));
 
-        int needed = data.magazineSize - AmmoInMagazine;
+        int needed = MagazineSize - AmmoInMagazine;
         int taken = Mathf.Min(needed, ReserveAmmo);
         AmmoInMagazine += taken;
         ReserveAmmo -= taken;
@@ -627,7 +649,7 @@ public class WeaponFirearm : Weapon
         // inserted: that also means the loop animation is always reached (at least one shell goes in), so the
         // Animator is never asked to go to the end from the opening.
         bool firstShell = true;
-        while (AmmoInMagazine < data.magazineSize && ReserveAmmo > 0 && (firstShell || !interruptRequested))
+        while (AmmoInMagazine < MagazineSize && ReserveAmmo > 0 && (firstShell || !interruptRequested))
         {
             firstShell = false;
 
