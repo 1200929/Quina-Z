@@ -33,7 +33,15 @@ public class PerkMenu : MonoBehaviour
         public TextMeshProUGUI label;
     }
 
+    [Header("Aparecer")]
+    [Tooltip("Segundos de espera antes de o menu aparecer.")]
+    public float openDelay = 0.5f;
+    [Tooltip("Duração do fade in do menu, em segundos.")]
+    public float fadeDuration = 0.35f;
+
     private GameObject panel;
+    private CanvasGroup panelGroup;
+    private Coroutine openRoutine;
     private Button[] cardButtons = new Button[0];
     private int[] currentOffers = new int[0];
 
@@ -114,10 +122,31 @@ public class PerkMenu : MonoBehaviour
             if (used) FillCard(cardButtons[i].transform, manager.catalog[offers[i]], perks);
         }
 
+        if (openRoutine != null) StopCoroutine(openRoutine);
+        openRoutine = StartCoroutine(ShowAfterDelay());
+    }
+
+    private System.Collections.IEnumerator ShowAfterDelay()
+    {
+        // Espera sem o menu estar aberto: o jogador continua a jogar normalmente
+        yield return new WaitForSecondsRealtime(openDelay);
+
+        panelGroup.alpha = 0f;
         panel.SetActive(true);
         IsOpen = true;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        // Fade in
+        float t = 0f;
+        while (t < fadeDuration)
+        {
+            t += Time.unscaledDeltaTime;
+            panelGroup.alpha = Mathf.Clamp01(t / fadeDuration);
+            yield return null;
+        }
+        panelGroup.alpha = 1f;
+        openRoutine = null;
     }
 
     // O servidor acabou a fase de escolha: esconde tudo e volta ao jogo
@@ -137,6 +166,12 @@ public class PerkMenu : MonoBehaviour
 
     private void Close(bool relockCursor)
     {
+        if (openRoutine != null)
+        {
+            StopCoroutine(openRoutine);
+            openRoutine = null;
+        }
+
         if (!IsOpen && !panel.activeSelf) return;
 
         panel.SetActive(false);
@@ -273,6 +308,7 @@ public class PerkMenu : MonoBehaviour
         // ---- Menu de escolha: fundo escurecido que tambem bloqueia cliques no resto do ecra
         panel = new GameObject("PerkMenuPanel", typeof(RectTransform), typeof(Image));
         panel.transform.SetParent(canvas.transform, false);
+        panelGroup = panel.AddComponent<CanvasGroup>();
         var rt = (RectTransform)panel.transform;
         rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
         rt.offsetMin = rt.offsetMax = Vector2.zero;

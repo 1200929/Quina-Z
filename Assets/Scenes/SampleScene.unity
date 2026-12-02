@@ -3711,6 +3711,8 @@ MonoBehaviour:
   accentColor: {r: 1, g: 0.78, b: 0.3, a: 1}
   cardSize: {x: 280, y: 400}
   iconSize: 150
+  openDelay: 0.5
+  fadeDuration: 0.35
 --- !u!1 &1348796893
 GameObject:
   m_ObjectHideFlags: 0
