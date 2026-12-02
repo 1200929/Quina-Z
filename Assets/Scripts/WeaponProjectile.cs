@@ -31,6 +31,17 @@ public class WeaponProjectile : Weapon
     // With 'Requires Reload' one item is "loaded" (AmmoInMagazine, 0 or 1) and the rest are in ReserveAmmo.
     // Without it (grenades, spears) everything is in ReserveAmmo.
     private int TotalAmmo => ReserveAmmo + AmmoInMagazine;
+
+    /// <summary>Max items you can carry: data.maxAmmo x the Max Reserve Ammo perk (Ovos Moles) of the owner.</summary>
+    private int MaxAmmo
+    {
+        get
+        {
+            if (data == null) return 0;
+            float mult = OwnerPerks != null ? OwnerPerks.MaxReserveAmmoMultiplier : 1f;
+            return Mathf.RoundToInt(data.maxAmmo * mult);
+        }
+    }
     private bool HasShot => data.requiresReload ? AmmoInMagazine > 0 : ReserveAmmo > 0;
 
     protected override bool IsEmptyForAnimation => data != null && !HasShot;
@@ -55,8 +66,8 @@ public class WeaponProjectile : Weapon
     /// <summary>Adds items (arrows, grenades...). Returns true if any was added.</summary>
     public override bool AddAmmo(int amount)
     {
-        if (TotalAmmo >= data.maxAmmo) return false;
-        ReserveAmmo = Mathf.Min(data.maxAmmo - AmmoInMagazine, ReserveAmmo + amount);
+        if (TotalAmmo >= MaxAmmo) return false;
+        ReserveAmmo = Mathf.Min(MaxAmmo - AmmoInMagazine, ReserveAmmo + amount);
         RaiseAmmoChanged();
         return true;
     }
@@ -64,16 +75,16 @@ public class WeaponProjectile : Weapon
     /// <summary>Adds a fraction (0.2 = 20%) of maxAmmo, at least 1 item. Used by the round-end ammo bonus.</summary>
     public override bool AddReserveAmmoFraction(float fraction)
     {
-        if (TotalAmmo >= data.maxAmmo) return false;
-        int add = Mathf.Max(1, Mathf.RoundToInt(data.maxAmmo * fraction));
-        ReserveAmmo = Mathf.Min(data.maxAmmo - AmmoInMagazine, ReserveAmmo + add);
+        if (TotalAmmo >= MaxAmmo) return false;
+        int add = Mathf.Max(1, Mathf.RoundToInt(MaxAmmo * fraction));
+        ReserveAmmo = Mathf.Min(MaxAmmo - AmmoInMagazine, ReserveAmmo + add);
         RaiseAmmoChanged();
         return true;
     }
 
     /// <summary>True if this weapon takes projectiles with this ammo key and has room for another one.</summary>
     public bool AcceptsAmmo(int ammoKey) =>
-        data != null && data.retrieveProjectiles && data.AmmoKey == ammoKey && TotalAmmo < data.maxAmmo;
+        data != null && data.retrieveProjectiles && data.AmmoKey == ammoKey && TotalAmmo < MaxAmmo;
 
     public override string GetAmmoText() => data != null && data.requiresReload
         ? AmmoInMagazine + " / " + ReserveAmmo

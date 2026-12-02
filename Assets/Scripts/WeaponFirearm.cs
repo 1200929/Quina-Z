@@ -101,11 +101,20 @@ public class WeaponFirearm : Weapon
     }
 
     /// <summary>
-    /// Max reserve ammo (bullets outside the magazine) = Spare Magazines x Magazine Size of the FirearmData.
-    /// Everything that needs "the max reserve" uses this. When the Max Reserve Ammo perk (Ovos Moles) is hooked up,
-    /// multiply here, e.g. Mathf.RoundToInt(base * perks.MaxReserveAmmoMultiplier), and nothing else has to change.
+    /// Max reserve ammo (bullets outside the magazine) = Spare Magazines x Magazine Size of the FirearmData,
+    /// multiplied by the Max Reserve Ammo perk (Ovos Moles) of the weapon's owner.
+    /// Everything that needs "the max reserve" uses this.
     /// </summary>
-    public int MaxReserveAmmo => data == null ? 0 : data.spareMagazines * data.magazineSize;
+    public int MaxReserveAmmo
+    {
+        get
+        {
+            if (data == null) return 0;
+            int baseMax = data.spareMagazines * data.magazineSize;
+            float mult = OwnerPerks != null ? OwnerPerks.MaxReserveAmmoMultiplier : 1f;
+            return Mathf.RoundToInt(baseMax * mult);
+        }
+    }
 
     public override void ResetAmmo()
     {
