@@ -365,6 +365,19 @@ public class WeaponFirearm : Weapon
         ServerFire(origin, dir);
     }
 
+    // Corre em TODAS as máquinas: põe o buraco de bala na parede
+    [Rpc(SendTo.ClientsAndHost)]
+    private void BulletHoleFxRpc(Vector3 point, Vector3 normal)
+    {
+        BulletHoles.Spawn(point, normal);
+    }
+
+    private void SpawnBulletHole(RaycastHit hit)
+    {
+        if (IsSpawned) BulletHoleFxRpc(hit.point, hit.normal);   // todos os jogadores veem
+        else BulletHoles.Spawn(hit.point, hit.normal);           // cena de teste sem rede
+    }
+
     /// <summary>
     /// Server side of one bullet. Walks along the ray hit by hit: damages targets (losing some damage
     /// for each one passed), and tries to go through walls using the data's penetration settings.
@@ -413,6 +426,7 @@ public class WeaponFirearm : Weapon
 
                 // Solid, non-damageable surface
                 RaiseHit(hit, false);
+                SpawnBulletHole(hit);   // buraco de bala (novo)
 
                 if (!TryPassWall(hit, dir, out Vector3 exitPoint, out float thickness)) return;
 
