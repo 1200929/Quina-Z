@@ -1,0 +1,30 @@
+draw
+Bolt Action Rifle Reload by AugustSandberg -- https://freesound.org/s/508747/ -- License: Creative Commons 0
+
+cycle
+kar98_rechamber.wav by Collixor -- https://freesound.org/s/196039/ -- License: Attribution NonCommercial 3.0
+Bolt Action Rifle Reload by AugustSandberg -- https://freesound.org/s/508747/ -- License: Creative Commons 0
+
+reload
+kar98_rechamber.wav by Collixor -- https://freesound.org/s/196039/ -- License: Attribution NonCommercial 3.0
+Bolt Action Rifle Reload by AugustSandberg -- https://freesound.org/s/508747/ -- License: Creative Commons 0
+BoltAction by xXKRONOSXx -- https://freesound.org/s/764535/ -- License: Attribution NonCommercial 4.0
+Kar98k Clip In by smill.and.welson -- https://freesound.org/s/880180/ -- License: Attribution NonCommercial 4.0
+An M1 Garand clip being ejected w/ ping by serøutōnin--deprivəd -- https://freesound.org/s/725398/ -- License: Creative Commons 0
+
+reload_start
+kar98_rechamber.wav by Collixor -- https://freesound.org/s/196039/ -- License: Attribution NonCommercial 3.0
+Bolt Action Rifle Reload by AugustSandberg -- https://freesound.org/s/508747/ -- License: Creative Commons 0
+
+reload_mid
+9mm Snap Caps Load into Magazine by loganzsound -- https://freesound.org/s/873155/ -- License: Creative Commons 0
+
+reload_end
+kar98_rechamber.wav by Collixor -- https://freesound.org/s/196039/ -- License: Attribution NonCommercial 3.0
+Bolt Action Rifle Reload by AugustSandberg -- https://freesound.org/s/508747/ -- License: Creative Commons 0
+Punches and hits by DSPena -- https://freesound.org/s/241950/ -- License: Creative Commons 0
+
+fire
+EnfieldRifle.wav by SuperPhat -- https://freesound.org/s/410442/ -- License: Creative Commons 0
+Tikka M65_1.wav by fastson -- https://freesound.org/s/399066/ -- License: Attribution 3.0
+Mauser 98k Shooting by Walking.With.Microphones -- https://freesound.org/s/802675/ -- License: Creative Commons 0

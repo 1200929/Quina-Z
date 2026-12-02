@@ -37,38 +37,8 @@ public class WeaponFirearm : Weapon
     public override bool IsBusy => base.IsBusy || IsCycling;
 
     public float CurrentSpread { get; private set; }
-    /// <summary>
-    /// Tamanho do carregador com o bónus do perk Majerico de Viana.
-    /// Cada nível dá a percentagem do perk, mas nunca menos de +1 bala por nível
-    /// (senão as armas de carregador pequeno não ganhavam nada).
-    /// </summary>
-    public int MagazineSize
-    {
-        get
-        {
-            if (data == null) return 0;
-            if (OwnerPerks == null) return Mathf.Max(1, data.magazineSize);
-
-            int level = OwnerPerks.GetLevel(PerkType.MagazineSize);
-            float bonus = OwnerPerks.GetBonus(PerkType.MagazineSize);
-            int extra = Mathf.Max(level, Mathf.RoundToInt(data.magazineSize * bonus));
-            return Mathf.Max(1, data.magazineSize + extra);
-        }
-    }
-
-    /// <summary>Máximo de munição de reserva com o bónus do perk Ovos Moles.</summary>
-    public int MaxReserveAmmo
-    {
-        get
-        {
-            if (data == null) return 0;
-            float m = OwnerPerks != null ? OwnerPerks.MaxReserveAmmoMultiplier : 1f;
-            return Mathf.RoundToInt(data.maxSpareMagazines * data.magazineSize * m);
-        }
-    }
-
-    public int SpareMagazines => MagazineSize <= 0
-        ? 0 : Mathf.CeilToInt((float)ReserveAmmo / MagazineSize);
+    public int SpareMagazines => data == null || data.magazineSize <= 0
+        ? 0 : Mathf.CeilToInt((float)ReserveAmmo / data.magazineSize);
 
     private const int MaxWallPasses = 8;
 
@@ -88,6 +58,11 @@ public class WeaponFirearm : Weapon
     private Coroutine cycleRoutine;
     private Coroutine autoCycleRoutine;
     private bool isClosingBolt; // a cancelled shell reload is still closing the bolt
+
+    // Where a single shell reload is: opening (Start), inserting shells (Loop), finishing (End)
+    private enum ShellPhase { None, Start, Loop, End }
+    private ShellPhase shellPhase;
+    private bool interruptRequested; // fire was pressed during the shell loop: end the reload after the current shell
 
     private readonly HashSet<IDamageable> hitThisShot = new HashSet<IDamageable>();
 
@@ -111,6 +86,8 @@ public class WeaponFirearm : Weapon
         cycleRoutine = null;
         autoCycleRoutine = null;
         isClosingBolt = false;
+        shellPhase = ShellPhase.None;
+        interruptRequested = false;
         IsCycling = false; // putting the weapon away cancels a cycle: Chambered stays false until one finishes
     }
 
@@ -127,30 +104,17 @@ public class WeaponFirearm : Weapon
     {
         if (data == null) return;
         Chambered = true; // starts loaded and ready
-        AmmoInMagazine = MagazineSize;
-        ReserveAmmo = data.spareMagazines * MagazineSize;
+        AmmoInMagazine = data.magazineSize;
+        ReserveAmmo = data.spareMagazines * data.magazineSize;
         RaiseAmmoChanged();
     }
 
     /// <summary>Adds full magazines of spare ammo. Returns true if any was added.</summary>
     public override bool AddAmmo(int magazines)
     {
-        int max = MaxReserveAmmo;
+        int max = data.maxSpareMagazines * data.magazineSize;
         if (ReserveAmmo >= max) return false;
-        ReserveAmmo = Mathf.Min(max, ReserveAmmo + magazines * MagazineSize);
-        RaiseAmmoChanged();
-        return true;
-    }
-
-    /// <summary>Fim de ronda: dá esta fração do máximo de reserva (pelo menos 1 bala), sem passar do máximo.</summary>
-    public override bool AddReserveAmmoFraction(float fraction)
-    {
-        if (data == null) return false;
-        int max = MaxReserveAmmo;
-        if (ReserveAmmo >= max) return false;
-
-        int amount = Mathf.Max(1, Mathf.CeilToInt(max * fraction));
-        ReserveAmmo = Mathf.Min(max, ReserveAmmo + amount);
+        ReserveAmmo = Mathf.Min(max, ReserveAmmo + magazines * data.magazineSize);
         RaiseAmmoChanged();
         return true;
     }
@@ -174,9 +138,22 @@ public class WeaponFirearm : Weapon
 
         if (IsReloading)
         {
+            // Firing can interrupt the shell loop. Not the opening (the Animator can only go to the end from the loop),
+            // and not the closing of a bolt action. A normal gun may fire during the end animation.
+            bool interruptiblePhase = shellPhase == ShellPhase.Loop
+                                      || (shellPhase == ShellPhase.End && !data.requiresCycling);
             bool canInterrupt = data.reloadMode == ReloadMode.SingleShell
-                                && data.canFireInterruptReload && AmmoInMagazine > 0 && !isClosingBolt;
-            if (wantsFire && canInterrupt) CancelReload();
+                                && data.canFireInterruptReload && AmmoInMagazine > 0 && !isClosingBolt
+                                && interruptiblePhase;
+            if (wantsFire && canInterrupt)
+            {
+                if (data.interruptAfterCurrentShell && shellPhase == ShellPhase.Loop)
+                {
+                    interruptRequested = true; // the reload routine ends after the current shell, then fires
+                    return;
+                }
+                CancelReload();
+            }
             else return;
         }
 
@@ -498,6 +475,20 @@ public class WeaponFirearm : Weapon
         RaiseAmmoChanged();
     }
 
+    /// <summary>
+    /// Bolt action: a reload right after a shot waits until the fire animation has had time to play (the same time the
+    /// automatic cycle waits). Otherwise the reload trigger is sent while the Animator is still busy with the Fire
+    /// animation, so the reload start begins late while the script's start timer is already running, and the shell
+    /// loop gets triggered too early. The automatic cycle is blocked meanwhile, because a reload is in progress.
+    /// </summary>
+    private IEnumerator WaitForFireAnimation()
+    {
+        if (!data.requiresCycling) yield break;
+
+        float wait = data.cycleDelayAfterShot - (Time.time - lastShotTime);
+        if (wait > 0f) yield return new WaitForSeconds(wait);
+    }
+
     private IEnumerator AutoCycleAfterShotRoutine()
     {
         // Same reason as the last-shot reload delay: starting the cycle in the same frame as the shot would
@@ -513,7 +504,7 @@ public class WeaponFirearm : Weapon
     {
         if (IsBusy || isBursting) return false;
 
-        if (AmmoInMagazine >= MagazineSize || ReserveAmmo <= 0) return false;
+        if (AmmoInMagazine >= data.magazineSize || ReserveAmmo <= 0) return false;
 
         reloadRoutine = StartCoroutine(data.reloadMode == ReloadMode.SingleShell
             ? ShellReloadRoutine()
@@ -526,6 +517,8 @@ public class WeaponFirearm : Weapon
         IsReloading = true;
         RaiseReloadStarted();
 
+        yield return WaitForFireAnimation();
+
         // Bolt action: the reload animation opens the bolt, loads the clip and closes it again
         if (data.requiresCycling) Chambered = false;
 
@@ -534,7 +527,7 @@ public class WeaponFirearm : Weapon
         // With an Animator the animation decides the duration; otherwise reloadTime is used
         yield return WaitForAnimation(reloadTag, data.reloadTime, () => PlaySound(data.reloadSound));
 
-        int needed = MagazineSize - AmmoInMagazine;
+        int needed = data.magazineSize - AmmoInMagazine;
         int taken = Mathf.Min(needed, ReserveAmmo);
         AmmoInMagazine += taken;
         ReserveAmmo -= taken;
@@ -551,20 +544,33 @@ public class WeaponFirearm : Weapon
     private IEnumerator ShellReloadRoutine()
     {
         IsReloading = true;
-        PlaySound(data.reloadSound);
         RaiseReloadStarted();
+
+        shellPhase = ShellPhase.Start;
+
+        yield return WaitForFireAnimation();
 
         // Bolt action: the reload start opens the bolt
         if (data.requiresCycling) Chambered = false;
 
         ResetAnimatorTriggers();
         SetTrigger(reloadTrigger);
-        yield return WaitStage(reloadStartTag, data.shellReloadStartTime);
+        // Start sound (falls back to the general reload sound). With a start tag it plays when the animation really starts.
+        yield return WaitStage(reloadStartTag, data.shellReloadStartTime,
+            () => PlaySound(data.shellReloadStartSound != null ? data.shellReloadStartSound : data.reloadSound));
 
-        // One shell at a time, until full or out of spare ammo (or cancelled by firing)
-        while (AmmoInMagazine < MagazineSize && ReserveAmmo > 0)
+        shellPhase = ShellPhase.Loop;
+
+        // One shell at a time, until full or out of spare ammo. Pressing fire ends the loop after the shell being
+        // inserted: that also means the loop animation is always reached (at least one shell goes in), so the
+        // Animator is never asked to go to the end from the opening.
+        bool firstShell = true;
+        while (AmmoInMagazine < data.magazineSize && ReserveAmmo > 0 && (firstShell || !interruptRequested))
         {
+            firstShell = false;
+
             SetTrigger(reloadShellTrigger);
+            PlaySound(data.shellInsertSound); // one per shell
             yield return new WaitForSeconds(data.shellInsertTime);
 
             AmmoInMagazine++;
@@ -572,28 +578,51 @@ public class WeaponFirearm : Weapon
             RaiseAmmoChanged();
         }
 
+        shellPhase = ShellPhase.End;
+
+        // A normal gun that was interrupted skips the end animation and goes straight to firing.
+        // (Sending the end trigger together with the fire trigger would replay the end animation afterwards.)
+        bool skipEnd = interruptRequested && !data.requiresCycling;
+
         // Bolt action: the reload end closes the bolt, which chambers a round. Set as the end animation starts,
         // so the Animator's Empty bool is already false when that animation exits to the idle.
         if (data.requiresCycling && AmmoInMagazine > 0) Chambered = true;
 
-        SetTrigger(reloadEndTrigger);
-        yield return WaitStage(reloadEndTag, data.shellReloadEndTime);
+        if (!skipEnd)
+        {
+            SetTrigger(reloadEndTrigger);
+            yield return WaitStage(reloadEndTag, data.shellReloadEndTime, () => PlaySound(data.shellReloadEndSound));
+        }
 
+        shellPhase = ShellPhase.None;
         IsReloading = false;
         reloadRoutine = null;
         RaiseReloadFinished();
+
+        // The press that interrupted the reload fires now
+        if (interruptRequested)
+        {
+            interruptRequested = false;
+            TryFire();
+        }
     }
 
     /// <summary>
     /// Waits for a reload stage (start / end) to finish. With a state tag set, it waits for that animation to really end;
-    /// without one it waits the fixed time from the FirearmData.
+    /// without one it waits the fixed time from the FirearmData. 'onStarted' runs when the stage begins
+    /// (when the animation really starts if there is a tag, otherwise immediately).
     /// </summary>
-    private IEnumerator WaitStage(string tag, float fixedSeconds)
+    private IEnumerator WaitStage(string tag, float fixedSeconds, Action onStarted = null)
     {
         if (string.IsNullOrEmpty(tag))
+        {
+            onStarted?.Invoke();
             yield return new WaitForSeconds(fixedSeconds);
+        }
         else
-            yield return WaitForAnimation(tag, fixedSeconds);
+        {
+            yield return WaitForAnimation(tag, fixedSeconds, onStarted);
+        }
     }
 
     /// <summary>Stops a single shell reload early (the shells already inserted stay loaded).</summary>
@@ -601,18 +630,27 @@ public class WeaponFirearm : Weapon
     {
         if (isClosingBolt) return;
 
+        interruptRequested = false;
         if (reloadRoutine != null) StopCoroutine(reloadRoutine);
         reloadRoutine = null;
-        SetTrigger(reloadEndTrigger);
+
+        // Only ask for the end animation if it hasn't been started yet (sending it again would replay it)
+        if (shellPhase != ShellPhase.End)
+        {
+            SetTrigger(reloadEndTrigger);
+            PlaySound(data.shellReloadEndSound);
+        }
 
         if (data.requiresCycling && AmmoInMagazine > 0)
         {
             // Bolt action: the bolt has to close first (that chambers a round), then you can fire
             Chambered = true;
+            shellPhase = ShellPhase.End;
             reloadRoutine = StartCoroutine(CloseBoltRoutine());
             return;
         }
 
+        shellPhase = ShellPhase.None;
         IsReloading = false;
         RaiseReloadFinished();
         RaiseAmmoChanged();
@@ -624,6 +662,7 @@ public class WeaponFirearm : Weapon
         yield return WaitStage(reloadEndTag, data.shellReloadEndTime);
 
         isClosingBolt = false;
+        shellPhase = ShellPhase.None;
         IsReloading = false;
         reloadRoutine = null;
         RaiseReloadFinished();

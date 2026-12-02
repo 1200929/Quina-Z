@@ -59,6 +59,9 @@ public class FirearmData : WeaponData
     public float shellReloadEndTime = 0.4f;
     [Tooltip("Single shell mode: pressing fire cancels the reload (needs at least one round loaded).")]
     public bool canFireInterruptReload = true;
+    [Tooltip("Single shell mode: firing waits for the shell being inserted to finish (and always lets at least one shell go in), " +
+             "then ends the reload and fires. Gives clean animations. Untick to interrupt instantly.")]
+    public bool interruptAfterCurrentShell = true;
 
     [Header("Bolt action (cycling a round into the chamber between shots)")]
     [Tooltip("Tick for bolt-action rifles: after each shot the bolt has to be cycled before you can fire again. " +
@@ -107,7 +110,14 @@ public class FirearmData : WeaponData
     public float fireDelay = 0.1f;
 
     [Header("Audio (optional)")]
+    [Tooltip("Magazine reload sound. For single shell reloads it is only used as the start sound if no start sound is set below.")]
     public AudioClip reloadSound;
+    [Tooltip("Single shell reload: plays when the reload starts (e.g. opening the bolt or the action).")]
+    public AudioClip shellReloadStartSound;
+    [Tooltip("Single shell reload: plays for every shell inserted.")]
+    public AudioClip shellInsertSound;
+    [Tooltip("Single shell reload: plays when the reload ends, including when cancelled by firing (e.g. closing the bolt).")]
+    public AudioClip shellReloadEndSound;
     public AudioClip emptySound;
 
     // Helpers

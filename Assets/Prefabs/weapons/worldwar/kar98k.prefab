@@ -94,7 +94,7 @@ MonoBehaviour:
   fireTrigger: Fire
   drawTag: Draw
   drawEmptyTag: Draw_Empty
-  reloadTag: Reload
+  reloadTag: 
   data: {fileID: 11400000, guid: 1b501c77e54ea7340aae2b698eca74cb, type: 2}
   reloadShellTrigger: ReloadShell
   reloadEndTrigger: ReloadEnd
