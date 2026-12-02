@@ -3,7 +3,12 @@ guid: bd0c20d450d0cb0478e234af4e974728
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: zombie_moor
+    second: {fileID: 2100000, guid: 73f14b80d27d14c4497bc3e32f412ffa, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -18,7 +23,7 @@ ModelImporter:
     removeConstantScaleCurves: 0
     motionNodeName: 
     animationImportErrors: 
-    animationImportWarnings: "\nClip 'metarig|metarigAction' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'spine.001' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'spine.002' is inbetween humanoid transforms and has rotation animation that will be discarded.\n"
+    animationImportWarnings: 
     animationRetargetingWarnings: 
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0

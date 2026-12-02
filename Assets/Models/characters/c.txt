@@ -1,0 +1,9 @@
+player
+https://texturelabs.org/textures/metal_232/
+
+zombie_moor
+https://texturelabs.org/textures/metal_284/
+https://texturelabs.org/textures/fabric_168/
+https://texturelabs.org/textures/fabric_187/
+https://texturelabs.org/textures/fabric_186/
+https://texturelabs.org/textures/fabric_130/

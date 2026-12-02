@@ -84,9 +84,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   weaponHolder: {fileID: 3242033293110724168}
   startingWeapons:
-  - {fileID: 3990994299670532730, guid: 9302cd174d43b1444b9bf4569889922b, type: 3}
-  - {fileID: 5685023107342810759, guid: 56143726dd5eb6748948ac07ae570db1, type: 3}
-  - {fileID: -6601968451723406631, guid: c13a3f2d1d85eb647b55b74904f72eb1, type: 3}
+  - {fileID: -2639498727539546751, guid: 8340f1365a0715c4792256d9cbe3b26c, type: 3}
+  - {fileID: 8886863889923736824, guid: 294e596bc1e9be946a70917e0fdb0214, type: 3}
+  - {fileID: 1699595963234178282, guid: 34624edd00b3e784a944328bd4957a33, type: 3}
   roundEndAmmoPercent: 0.25
   playerAudioSource: {fileID: 4579064891515738}
   playerCamera: {fileID: 7382705827130587788}
@@ -115,7 +115,7 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 3
   m_Height: 2
-  m_Radius: 0.4
+  m_Radius: 0.35
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
@@ -139,7 +139,7 @@ MonoBehaviour:
   jumpHeight: 0.5
   coyoteTime: 0.1
   fallDamageEnabled: 1
-  safeFallDistance: 3.5
+  safeFallDistance: 5
   lethalFallDistance: 15
   sprintMultiplier: 1.5
   maxStamina: 100
@@ -833,7 +833,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 35b12bcf092cd284ca96323256984768, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1342948525764391870, guid: 35b12bcf092cd284ca96323256984768, type: 3}
       propertyPath: m_Layer

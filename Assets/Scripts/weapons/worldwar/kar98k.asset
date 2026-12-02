@@ -37,8 +37,8 @@ MonoBehaviour:
   autoReload: 1
   lastShotReloadDelay: 0.35
   magazineSize: 5
-  spareMagazines: 10
-  maxSpareMagazines: 15
+  spareMagazines: 8
+  maxSpareMagazines: 12
   reloadMode: 1
   reloadTime: -1
   shellReloadStartTime: 1.8
