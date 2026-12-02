@@ -61,6 +61,16 @@ public class WeaponProjectile : Weapon
         return true;
     }
 
+    /// <summary>Adds a fraction (0.2 = 20%) of maxAmmo, at least 1 item. Used by the round-end ammo bonus.</summary>
+    public override bool AddReserveAmmoFraction(float fraction)
+    {
+        if (TotalAmmo >= data.maxAmmo) return false;
+        int add = Mathf.Max(1, Mathf.RoundToInt(data.maxAmmo * fraction));
+        ReserveAmmo = Mathf.Min(data.maxAmmo - AmmoInMagazine, ReserveAmmo + add);
+        RaiseAmmoChanged();
+        return true;
+    }
+
     /// <summary>True if this weapon takes projectiles with this ammo key and has room for another one.</summary>
     public bool AcceptsAmmo(int ammoKey) =>
         data != null && data.retrieveProjectiles && data.AmmoKey == ammoKey && TotalAmmo < data.maxAmmo;

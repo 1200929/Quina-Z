@@ -100,21 +100,43 @@ public class WeaponFirearm : Weapon
         ResetTriggerIfExists(cycleTrigger);
     }
 
+    /// <summary>
+    /// Max reserve ammo (bullets outside the magazine) = Spare Magazines x Magazine Size of the FirearmData.
+    /// Everything that needs "the max reserve" uses this. When the Max Reserve Ammo perk (Ovos Moles) is hooked up,
+    /// multiply here, e.g. Mathf.RoundToInt(base * perks.MaxReserveAmmoMultiplier), and nothing else has to change.
+    /// </summary>
+    public int MaxReserveAmmo => data == null ? 0 : data.spareMagazines * data.magazineSize;
+
     public override void ResetAmmo()
     {
         if (data == null) return;
         Chambered = true; // starts loaded and ready
         AmmoInMagazine = data.magazineSize;
-        ReserveAmmo = data.spareMagazines * data.magazineSize;
+        ReserveAmmo = MaxReserveAmmo;
         RaiseAmmoChanged();
     }
 
     /// <summary>Adds full magazines of spare ammo. Returns true if any was added.</summary>
     public override bool AddAmmo(int magazines)
     {
-        int max = data.maxSpareMagazines * data.magazineSize;
+        int max = MaxReserveAmmo;
         if (ReserveAmmo >= max) return false;
         ReserveAmmo = Mathf.Min(max, ReserveAmmo + magazines * data.magazineSize);
+        RaiseAmmoChanged();
+        return true;
+    }
+
+    /// <summary>
+    /// Round-end ammo bonus: adds 'fraction' (0.25 = 25%) of the CURRENT max reserve, capped at the max reserve.
+    /// The max reserve itself never changes here, only how much of it is refilled.
+    /// </summary>
+    public override bool AddReserveAmmoFraction(float fraction)
+    {
+        if (data == null || data.magazineSize <= 0) return false;
+        int max = MaxReserveAmmo;
+        if (ReserveAmmo >= max) return false;
+        int add = Mathf.Max(1, Mathf.RoundToInt(max * fraction));
+        ReserveAmmo = Mathf.Min(max, ReserveAmmo + add);
         RaiseAmmoChanged();
         return true;
     }

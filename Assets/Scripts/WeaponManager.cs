@@ -11,8 +11,8 @@ public class WeaponManager : NetworkBehaviour
     public Weapon[] startingWeapons;
 
     [Header("Munição de fim de ronda")]
-    [Tooltip("Fração do máximo de reserva que cada arma recebe no fim de cada ronda (0.20 = 20%). O perk Alheira aumenta isto.")]
-    [Range(0f, 1f)] public float roundEndAmmoPercent = 0.20f;
+    [Tooltip("Fração do máximo de reserva que cada arma recebe no fim de cada ronda (0.25 = 25%). O perk Alheira aumenta isto.")]
+    [Range(0f, 1f)] public float roundEndAmmoPercent = 0.25f;
 
     [Header("Player References")]
     [SerializeField] private AudioSource playerAudioSource;
