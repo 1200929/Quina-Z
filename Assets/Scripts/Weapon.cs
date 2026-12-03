@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using System.Linq;
+using System.Reflection;
 
 /// <summary>
 /// Base class for every weapon. Don't add this directly, add one of:
@@ -420,9 +422,49 @@ public abstract class Weapon : NetworkBehaviour
     {
         if (drawDebugRays) Debug.DrawLine(from, to, color, duration);
     }
+    private AudioClip[] soundTable;
+    private AudioClip[] SoundTable
+    {
+        get
+        {
+            if (soundTable == null && BaseData != null)
+                soundTable = BaseData.GetType()
+                    .GetFields(BindingFlags.Public | BindingFlags.Instance)
+                    .Where(f => f.FieldType == typeof(AudioClip))
+                    .OrderBy(f => f.Name)
+                    .Select(f => (AudioClip)f.GetValue(BaseData))
+                    .ToArray();
+            return soundTable;
+        }
+    }
 
     protected void PlaySound(AudioClip clip)
     {
-        if (audioSource != null && clip != null) audioSource.PlayOneShot(clip);
+        if (clip == null) return;
+
+        if (IsSpawned && !IsOwner) return;
+
+        if (audioSource != null) audioSource.PlayOneShot(clip);
+
+        if (IsSpawned)
+        {
+            int index = Array.IndexOf(SoundTable, clip);
+            if (index >= 0) PlaySoundRpc((byte)index);
+        }
+    }
+
+     [Rpc(SendTo.NotOwner)]
+    private void PlaySoundRpc(byte index)
+    {
+        var table = SoundTable;
+        if (audioSource == null || table == null || index >= table.Length || table[index] == null) return;
+
+        // Another player's gun: 3D sound, quieter the farther away it is
+        audioSource.spatialBlend = 1f;
+        audioSource.rolloffMode = AudioRolloffMode.Logarithmic;
+        audioSource.minDistance = 5f;
+        audioSource.maxDistance = 100f;
+
+        audioSource.PlayOneShot(table[index]);
     }
 }
