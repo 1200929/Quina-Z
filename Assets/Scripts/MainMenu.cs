@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -37,6 +38,30 @@ public class MainMenu : MonoBehaviour
     public Color accentColor = new Color(0.80f, 0.52f, 0.24f, 1f);   // ferrugem
     public Color textColor = new Color(0.93f, 0.87f, 0.74f, 1f);     // pergaminho
 
+    [Header("Intro (logo no centro que desliza para o sítio do logo do banner)")]
+    [Tooltip("Arrasta aqui o QuinaZ_logo.jpg. Vazio = sem intro (o menu aparece logo).")]
+    public Texture logoImage;
+    [Tooltip("Se ligado, a intro só passa na primeira vez que o menu abre (ao voltar do jogo aparece logo o menu).")]
+    public bool playIntroOnlyOnce = true;
+    [Tooltip("Cor de fundo durante a intro. Deve ser igual ao fundo do logo para não se ver o quadrado (o QuinaZ_logo.jpg tem ~0.098 de cinzento).")]
+    public Color introBackdropColor = new Color(0.098f, 0.098f, 0.098f, 1f);
+    [Tooltip("Altura do logo no centro do ecrã, como fração da altura do ecrã.")]
+    [Range(0.2f, 1.2f)] public float introLogoHeight = 0.8f;
+    [Tooltip("Onde o logo aterra, como posição na imagem de fundo (0,0 = canto inferior esquerdo; 1,1 = canto superior direito). Ajusta até coincidir com o logo do banner.")]
+    public Vector2 logoTargetCenter = new Vector2(0.293f, 0.47f);
+    [Tooltip("Largura do quadrado do logo no destino, como fração da largura da imagem de fundo. Ajusta até coincidir com o logo do banner.")]
+    [Range(0.1f, 1f)] public float logoTargetWidth = 0.516f;
+    [Tooltip("Pausa inicial antes do logo começar a aparecer (s).")]
+    public float introDelay = 0.4f;
+    [Tooltip("Duração do fade-in do logo no centro (s).")]
+    public float logoFadeInTime = 1.0f;
+    [Tooltip("Quanto tempo o logo fica parado no centro (s).")]
+    public float logoHoldTime = 1.0f;
+    [Tooltip("Duração do deslize do centro até ao destino (s).")]
+    public float logoSlideTime = 1.3f;
+    [Tooltip("Duração do fade do resto do menu (fundo + painel) (s).")]
+    public float menuFadeTime = 1.0f;
+
     private TMP_InputField nameField;
     private TMP_InputField addressField;
     private TMP_Text addressLabel;
@@ -46,6 +71,19 @@ public class MainMenu : MonoBehaviour
     private Button hostButton;
     private Button joinButton;
     private Button modeButton;
+
+    // Intro
+    private static bool introAlreadyPlayed;
+    private bool introActive;
+    private bool introRunning;
+    private bool skipIntro;
+    private RectTransform canvasRT;
+    private RectTransform bgRT;
+    private RectTransform logoRT;
+    private CanvasGroup bgGroup;
+    private CanvasGroup panelGroup;
+    private CanvasGroup logoGroup;
+    private Image backdropImg;
 
     private bool lanMode;
     private bool loading;
@@ -62,7 +100,12 @@ public class MainMenu : MonoBehaviour
 
         EnsureCamera();
         EnsureEventSystem();
+
+        introActive = logoImage != null && !(playIntroOnlyOnce && introAlreadyPlayed);
         BuildUI();
+
+        if (introActive) StartCoroutine(IntroRoutine());
+        else ShowMenuInstantly();
 
         if (!string.IsNullOrEmpty(MenuLaunch.Error))
         {
@@ -88,10 +131,119 @@ public class MainMenu : MonoBehaviour
         new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
     }
 
+    // ------------------------------------------------------------------ Intro
+    private void Update()
+    {
+        if (!introRunning) return;
+
+        // Qualquer tecla ou clique salta a intro
+        var kb = UnityEngine.InputSystem.Keyboard.current;
+        var mouse = UnityEngine.InputSystem.Mouse.current;
+        if ((kb != null && kb.anyKey.wasPressedThisFrame) ||
+            (mouse != null && mouse.leftButton.wasPressedThisFrame))
+            skipIntro = true;
+    }
+
+    private IEnumerator IntroRoutine()
+    {
+        introRunning = true;
+        introAlreadyPlayed = true;
+
+        // Espera um frame para o layout (AspectRatioFitter) calcular o retângulo do fundo
+        yield return null;
+        Canvas.ForceUpdateCanvases();
+
+        Vector2 endPos;
+        float endSize;
+        ComputeLogoTarget(out endPos, out endSize);
+        float startSize = canvasRT.rect.height * introLogoHeight;
+
+        logoRT.sizeDelta = new Vector2(startSize, startSize);
+        logoRT.anchoredPosition = Vector2.zero;
+
+        // 1) pausa + fade-in do logo no centro
+        yield return Wait(introDelay);
+        yield return Tween(logoFadeInTime, t => logoGroup.alpha = t);
+
+        // 2) o logo fica parado um bocado
+        yield return Wait(logoHoldTime);
+
+        // 3) desliza (e ajusta o tamanho) até ao sítio do logo do banner
+        yield return Tween(logoSlideTime, t =>
+        {
+            float e = Mathf.SmoothStep(0f, 1f, t);
+            logoRT.anchoredPosition = Vector2.Lerp(Vector2.zero, endPos, e);
+            float size = Mathf.Lerp(startSize, endSize, e);
+            logoRT.sizeDelta = new Vector2(size, size);
+        });
+
+        // 4) o banner aparece por baixo, o logo desvanece-se e o painel entra
+        yield return Tween(menuFadeTime, t =>
+        {
+            bgGroup.alpha = t;
+            logoGroup.alpha = 1f - t;
+            backdropImg.color = Color.Lerp(introBackdropColor, backdropColor, t);
+            panelGroup.alpha = Mathf.Clamp01((t - 0.4f) / 0.6f);
+        });
+
+        ShowMenuInstantly();
+        introRunning = false;
+    }
+
+    private IEnumerator Wait(float duration)
+    {
+        float t = 0f;
+        while (t < duration && !skipIntro)
+        {
+            t += Time.unscaledDeltaTime;
+            yield return null;
+        }
+    }
+
+    private IEnumerator Tween(float duration, System.Action<float> step)
+    {
+        if (duration <= 0f) yield break;
+        float t = 0f;
+        while (t < duration && !skipIntro)
+        {
+            t += Time.unscaledDeltaTime;
+            step(Mathf.Clamp01(t / duration));
+            yield return null;
+        }
+    }
+
+    // Converte o destino (posição/largura na imagem de fundo) para coordenadas do canvas
+    private void ComputeLogoTarget(out Vector2 pos, out float size)
+    {
+        var corners = new Vector3[4];
+        bgRT.GetWorldCorners(corners);
+        Vector2 bl = canvasRT.InverseTransformPoint(corners[0]);
+        Vector2 tr = canvasRT.InverseTransformPoint(corners[2]);
+        Vector2 bgSize = tr - bl;
+
+        Vector2 local = new Vector2(bl.x + bgSize.x * logoTargetCenter.x,
+                                    bl.y + bgSize.y * logoTargetCenter.y);
+        pos = local - canvasRT.rect.center;   // o logo está ancorado ao centro do canvas
+        size = bgSize.x * logoTargetWidth;
+    }
+
+    private void ShowMenuInstantly()
+    {
+        bgGroup.alpha = 1f;
+        logoGroup.alpha = 0f;
+        logoGroup.gameObject.SetActive(false);
+        backdropImg.color = backdropColor;
+        panelGroup.alpha = 1f;
+        panelGroup.interactable = true;
+        panelGroup.blocksRaycasts = true;
+        introRunning = false;
+    }
+
     // ------------------------------------------------------------------ Interface
     private void BuildUI()
     {
         var canvasGO = new GameObject("MainMenuCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        canvasRT = (RectTransform)canvasGO.transform;
         var canvas = canvasGO.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         var scaler = canvasGO.GetComponent<CanvasScaler>();
@@ -108,13 +260,16 @@ public class MainMenu : MonoBehaviour
         brt.anchorMax = Vector2.one;
         brt.offsetMin = Vector2.zero;
         brt.offsetMax = Vector2.zero;
-        var backdropImage = backdrop.GetComponent<Image>();
-        backdropImage.color = backdropColor;
-        backdropImage.raycastTarget = false;
+        backdropImg = backdrop.GetComponent<Image>();
+        backdropImg.color = introActive ? introBackdropColor : backdropColor;
+        backdropImg.raycastTarget = false;
 
         // Fundo: nunca esticado; Fill corta nas pontas, Fit mostra a imagem inteira
-        var bg = new GameObject("Background", typeof(RectTransform), typeof(RawImage), typeof(AspectRatioFitter));
+        var bg = new GameObject("Background", typeof(RectTransform), typeof(RawImage), typeof(AspectRatioFitter), typeof(CanvasGroup));
         bg.transform.SetParent(canvasGO.transform, false);
+        bgRT = (RectTransform)bg.transform;
+        bgGroup = bg.GetComponent<CanvasGroup>();
+        bgGroup.alpha = introActive ? 0f : 1f;
         bg.transform.localScale = new Vector3(backgroundScale, backgroundScale, 1f);
         var raw = bg.GetComponent<RawImage>();
         raw.raycastTarget = false;
@@ -127,8 +282,12 @@ public class MainMenu : MonoBehaviour
         fit.aspectRatio = backgroundImage != null ? (float)backgroundImage.width / backgroundImage.height : 16f / 9f;
 
         // Painel à direita, por cima do fundo
-        var panel = new GameObject("Panel", typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup));
+        var panel = new GameObject("Panel", typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup), typeof(CanvasGroup));
         panel.transform.SetParent(canvasGO.transform, false);
+        panelGroup = panel.GetComponent<CanvasGroup>();
+        panelGroup.alpha = introActive ? 0f : 1f;
+        panelGroup.interactable = !introActive;
+        panelGroup.blocksRaycasts = !introActive;
         var prt = (RectTransform)panel.transform;
         prt.anchorMin = new Vector2(1f, 0f);
         prt.anchorMax = new Vector2(1f, 1f);
@@ -178,6 +337,21 @@ public class MainMenu : MonoBehaviour
 
         AddSpacer(p, 8f);
         AddButton(p, "SAIR", OnQuit, ButtonStyle.Secondary);
+
+        // Logo da intro: fica por cima de tudo (desligado se não houver intro)
+        var logo = new GameObject("IntroLogo", typeof(RectTransform), typeof(RawImage), typeof(CanvasGroup));
+        logo.transform.SetParent(canvasGO.transform, false);
+        logoRT = (RectTransform)logo.transform;
+        logoRT.anchorMin = logoRT.anchorMax = logoRT.pivot = new Vector2(0.5f, 0.5f);
+        logoRT.anchoredPosition = Vector2.zero;
+        var logoRaw = logo.GetComponent<RawImage>();
+        logoRaw.texture = logoImage;
+        logoRaw.raycastTarget = false;
+        logoGroup = logo.GetComponent<CanvasGroup>();
+        logoGroup.alpha = 0f;
+        logoGroup.blocksRaycasts = false;
+        logoGroup.interactable = false;
+        logo.SetActive(introActive);
 
         RefreshMode();
     }
