@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Threading.Tasks;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
@@ -7,16 +8,78 @@ using Unity.Services.Core;
 using Unity.Services.Relay;
 using Unity.Services.Relay.Models;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class NetworkMenu : MonoBehaviour
 {
     [SerializeField] private int maxPlayers = 4;   // including the host
+    [SerializeField] private string mainMenuScene = "MainMenu";
+
+    // true quando o jogador chegou aqui vindo do menu principal (MenuLaunch)
+    private bool launchedFromMenu;
+    private bool starting;
 
     private string ip = "127.0.0.1";
     private string joinCodeInput = "";
     private string currentJoinCode = "";
     private string status = "";
     private bool busy;
+
+    // ---------- Arranque vindo do menu principal ----------
+    private IEnumerator Start()
+    {
+        if (MenuLaunch.Mode == LaunchMode.None) yield break; // cena aberta diretamente: fica o menu de debug
+
+        launchedFromMenu = true;
+        starting = true;
+        LaunchMode mode = MenuLaunch.Mode;
+        string address = MenuLaunch.Address;
+        MenuLaunch.Clear();
+
+        yield return null; // espera um frame para o NetworkManager estar pronto
+
+        var nm = NetworkManager.Singleton;
+        if (nm == null)
+        {
+            status = "NetworkManager não encontrado nesta cena.";
+            starting = false;
+            yield break;
+        }
+
+        switch (mode)
+        {
+            case LaunchMode.HostOnline:
+                HostRelay();
+                break;
+            case LaunchMode.JoinOnline:
+                JoinRelay(address);
+                break;
+            case LaunchMode.HostLan:
+                nm.GetComponent<UnityTransport>().SetConnectionData("127.0.0.1", 7777, "0.0.0.0");
+                nm.StartHost();
+                break;
+            case LaunchMode.JoinLan:
+                nm.GetComponent<UnityTransport>().SetConnectionData(address, 7777);
+                nm.StartClient();
+                break;
+        }
+        starting = false;
+    }
+
+    /// <summary>Desliga a rede e volta ao menu principal (podes chamá-lo também de um menu de pausa).</summary>
+    public void BackToMenu()
+    {
+        MenuLaunch.Error = string.IsNullOrEmpty(status) ? "A ligação falhou." : status;
+
+        var nm = NetworkManager.Singleton;
+        if (nm != null)
+        {
+            nm.Shutdown();
+            // O NetworkManager sobrevive a mudanças de cena; destruímos para a cena de jogo criar um novo limpo
+            Destroy(nm.gameObject);
+        }
+        SceneManager.LoadScene(mainMenuScene);
+    }
 
     // ---------- Unity Services login ----------
     private async Task<bool> SignInAsync()
@@ -113,6 +176,23 @@ public class NetworkMenu : MonoBehaviour
                 if (GUILayout.Button("Copy code")) GUIUtility.systemCopyBuffer = currentJoinCode;
                 GUILayout.EndArea();
             }
+            return;
+        }
+
+        // Vindo do menu principal: não mostra o menu de debug, só o estado da ligação
+        if (launchedFromMenu)
+        {
+            GUILayout.BeginArea(new Rect(20, 20, 320, 140));
+            if (busy || starting)
+            {
+                GUILayout.Label("A ligar...");
+            }
+            else
+            {
+                GUILayout.Label(string.IsNullOrEmpty(status) ? "A ligação falhou." : status);
+                if (GUILayout.Button("Voltar ao menu")) BackToMenu();
+            }
+            GUILayout.EndArea();
             return;
         }
 
