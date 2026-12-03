@@ -81,6 +81,32 @@ public abstract class Weapon : NetworkBehaviour
     /// <summary>True while a draw or reload is in progress. You can't attack then.</summary>
     public virtual bool IsBusy => IsDrawing || IsReloading;
 
+    // ---- Inventory slot (synced, late joiners get it too) ----
+    public NetworkVariable<int> slotIndex = new NetworkVariable<int>(-1);
+
+    public override void OnNetworkSpawn()
+    {
+        slotIndex.OnValueChanged += OnSlotChanged;
+        RegisterWithOwner();
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        slotIndex.OnValueChanged -= OnSlotChanged;
+    }
+
+    private void OnSlotChanged(int oldValue, int newValue) => RegisterWithOwner();
+
+    // On clients the parent can arrive after the spawn, so try again when it does
+    public override void OnNetworkObjectParentChanged(NetworkObject parentNetworkObject) => RegisterWithOwner();
+
+    private void RegisterWithOwner()
+    {
+        if (slotIndex.Value < 0) return;
+        var manager = GetComponentInParent<WeaponManager>(true);
+        if (manager != null) manager.RegisterWeapon(this, slotIndex.Value);
+    }
+
     public event Action OnAmmoChanged;
     public event Action OnFired;
     public event Action OnReloadStarted;

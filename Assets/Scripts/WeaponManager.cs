@@ -26,7 +26,7 @@ public class WeaponManager : NetworkBehaviour
     // Using NetworkVariable so late-joiners instantly see the correct weapon
     public NetworkVariable<int> activeSlotIndex = new NetworkVariable<int>(0);
     private Weapon[] inventory = new Weapon[3];
-
+    public void RefreshVisuals() => UpdateVisuals(activeSlotIndex.Value); 
     public int ActiveSlot => activeSlotIndex.Value;
 
     /// <summary>The weapon currently in hand (null if the slot is empty).</summary>
@@ -181,52 +181,46 @@ public class WeaponManager : NetworkBehaviour
         }
 
         Weapon newWeapon = Instantiate(weaponPrefab, weaponHolder.position, weaponHolder.rotation);
+
         NetworkObject netObj = newWeapon.GetComponent<NetworkObject>();
-
-        // Spawn it on the network
         netObj.SpawnWithOwnership(OwnerClientId);
-
         netObj.TrySetParent(gameObject, false);
 
-        ReceiveWeaponRpc(netObj.NetworkObjectId, slotIndex);
+        newWeapon.slotIndex.Value = slotIndex;
     }
 
-    [Rpc(SendTo.ClientsAndHost)]
-    private void ReceiveWeaponRpc(ulong weaponNetworkId, int slotIndex)
+    public void RegisterWeapon(Weapon newWeapon, int slotIndex)
     {
-        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(
-            weaponNetworkId, out NetworkObject netObj))
+        if (slotIndex < 0 || slotIndex >= inventory.Length) return;
+        if (inventory[slotIndex] == newWeapon) return; // already registered (spawn + parent change both call this)
+
+        // Pass references from THIS player's prefab to the weapon
+        newWeapon.aimOrigin = playerCamera != null
+            ? playerCamera.transform
+            : GetComponentInChildren<Camera>().transform;
+
+        newWeapon.ignoreRoot = transform.root;
+        newWeapon.audioSource = playerAudioSource;
+
+        // Perks do jogador (carregador / munição de reserva) e munição inicial já com o bónus
+        newWeapon.SetOwnerPerks(GetComponent<PlayerPerks>());
+        newWeapon.ResetAmmo();
+
+        // Own weapon goes on the viewmodel layer
+        if (IsOwner && !string.IsNullOrEmpty(viewmodelLayerName))
         {
-            Weapon newWeapon = netObj.GetComponent<Weapon>();
+            int layer = LayerMask.NameToLayer(viewmodelLayerName);
 
-            // Pass references from THIS player's prefab to the weapon
-            newWeapon.aimOrigin = playerCamera != null
-                ? playerCamera.transform
-                : GetComponentInChildren<Camera>().transform;
-
-            newWeapon.ignoreRoot = transform.root;
-            newWeapon.audioSource = playerAudioSource;
-
-            // Perks do jogador (carregador / munição de reserva) e munição inicial já com o bónus
-            newWeapon.SetOwnerPerks(GetComponent<PlayerPerks>());
-            newWeapon.ResetAmmo();
-
-            // Own weapon goes on the viewmodel layer
-            if (IsOwner && !string.IsNullOrEmpty(viewmodelLayerName))
-            {
-                int layer = LayerMask.NameToLayer(viewmodelLayerName);
-
-                if (layer >= 0)
-                    SetLayerRecursive(newWeapon.transform, layer);
-                else
-                    Debug.LogWarning(
-                        $"Layer '{viewmodelLayerName}' doesn't exist. Create it in Project Settings > Tags and Layers.",
-                        this);
-            }
-
-            inventory[slotIndex] = newWeapon;
-            UpdateVisuals(activeSlotIndex.Value);
+            if (layer >= 0)
+                SetLayerRecursive(newWeapon.transform, layer);
+            else
+                Debug.LogWarning(
+                    $"Layer '{viewmodelLayerName}' doesn't exist. Create it in Project Settings > Tags and Layers.",
+                    this);
         }
+
+        inventory[slotIndex] = newWeapon;
+        UpdateVisuals(activeSlotIndex.Value);
     }
 
     // ---------------------------------------------------------------- Munição de fim de ronda
