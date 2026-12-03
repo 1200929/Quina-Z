@@ -645164,6 +645164,30 @@ PrefabInstance:
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 621233261
       objectReference: {fileID: 0}
+    - target: {fileID: 9097153634065415851, guid: ffe4306cde4b4c54488c029d3626c1c4, type: 3}
+      propertyPath: m_Center.x
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 9097153634065415851, guid: ffe4306cde4b4c54488c029d3626c1c4, type: 3}
+      propertyPath: m_Center.y
+      value: 1.68
+      objectReference: {fileID: 0}
+    - target: {fileID: 9097153634065415851, guid: ffe4306cde4b4c54488c029d3626c1c4, type: 3}
+      propertyPath: m_Center.z
+      value: -2.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 9097153634065415851, guid: ffe4306cde4b4c54488c029d3626c1c4, type: 3}
+      propertyPath: m_Extents.x
+      value: 1.995
+      objectReference: {fileID: 0}
+    - target: {fileID: 9097153634065415851, guid: ffe4306cde4b4c54488c029d3626c1c4, type: 3}
+      propertyPath: m_Extents.y
+      value: 2.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 9097153634065415851, guid: ffe4306cde4b4c54488c029d3626c1c4, type: 3}
+      propertyPath: m_Extents.z
+      value: 0.485
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

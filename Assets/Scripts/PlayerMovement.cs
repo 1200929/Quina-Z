@@ -28,6 +28,10 @@ public class PlayerMovement : NetworkBehaviour
     [Tooltip("A fall of this many meters or more kills from full health. Between the two, damage grows evenly.")]
     public float lethalFallDistance = 12f;
 
+    [Header("Body")]
+    [Tooltip("The player1 model child. On the local player it only casts shadows.")]
+    [SerializeField] private Transform bodyRoot;
+
     private PlayerHealth health;
     private bool wasGrounded = true;
     private float peakY;
@@ -107,6 +111,7 @@ public class PlayerMovement : NetworkBehaviour
             MoveToSpawnPoint();
             // A barra de sprint é só do jogador local
             staminaHUD = FindAnyObjectByType<StaminaHUD>();
+            HideOwnBody();
             return;
         }
 
@@ -300,5 +305,13 @@ public class PlayerMovement : NetworkBehaviour
         cc.enabled = true;
 
         peakY = transform.position.y;
+    }
+
+    private void HideOwnBody()
+    {
+       if (bodyRoot == null) return;
+
+        foreach (var r in bodyRoot.GetComponentsInChildren<Renderer>(true))
+             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
     }
 }
