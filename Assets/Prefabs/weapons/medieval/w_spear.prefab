@@ -121,8 +121,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   ShowTopMostFoldoutHeaderGroup: 1
-  explosionEffect: {fileID: 0}
+  explosionEffect: {fileID: 9014683519640574970, guid: fed6c67924758294b80b7bf00f2ddd01, type: 3}
   explosionEffectLifetime: 5
+  effectReferenceRadius: 4
   collisionRadius: 0.03
   collisionCenter: {x: 0, y: 0, z: 0}
   embedDepth: 0.094

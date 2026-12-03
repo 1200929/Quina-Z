@@ -16,6 +16,9 @@ public class Projectile : NetworkBehaviour
     [Tooltip("Spawned on every client when the projectile explodes (particles + sound).")]
     public GameObject explosionEffect;
     public float explosionEffectLifetime = 5f;
+    [Tooltip("Raio de explosao para o qual o prefab do efeito foi desenhado. O efeito e escalado por explosionRadius / este valor, " +
+             "por isso explosoes com raio maior (holygrenade, spear_explosive) ficam com um efeito maior.")]
+    public float effectReferenceRadius = 4f;
 
     [Header("Collision")]
     [Tooltip("Radius (world units) of the sphere that sweeps along the flight path and bounces off things. " +
@@ -389,8 +392,8 @@ public class Projectile : NetworkBehaviour
         DebugPoint(center, Color.red);
         DoExplosionDamage(center);
 
-        if (IsSpawned) ExplosionEffectRpc(center);
-        else PlayExplosionEffect(center);
+        if (IsSpawned) ExplosionEffectRpc(center, data.explosionRadius);
+        else PlayExplosionEffect(center, data.explosionRadius);
 
         Finish();
     }
@@ -483,15 +486,18 @@ public class Projectile : NetworkBehaviour
     }
 
     [Rpc(SendTo.ClientsAndHost)]
-    private void ExplosionEffectRpc(Vector3 position)
+    private void ExplosionEffectRpc(Vector3 position, float radius)
     {
-        PlayExplosionEffect(position);
+        PlayExplosionEffect(position, radius);
     }
 
-    private void PlayExplosionEffect(Vector3 position)
+    // The radius travels in the RPC because only the server knows the ProjectileData.
+    private void PlayExplosionEffect(Vector3 position, float radius)
     {
         if (explosionEffect == null) return;
         GameObject fx = Instantiate(explosionEffect, position, Quaternion.identity);
+        if (effectReferenceRadius > 0f && radius > 0f)
+            fx.transform.localScale *= radius / effectReferenceRadius;
         Destroy(fx, explosionEffectLifetime);
     }
 
