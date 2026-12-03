@@ -23,6 +23,8 @@ public class MainMenu : MonoBehaviour
     [Header("Visual")]
     [Tooltip("Arrasta aqui o QuinaZ_banner.jpg.")]
     public Texture backgroundImage;
+    [Tooltip("Arrasta aqui o loading_screen.png (ecrã de carregamento antes da cena de jogo).")]
+    public Texture loadingImage;
     [Tooltip("Opcional: um font asset do TextMeshPro (ex.: de estilo medieval). Vazio = o font por defeito.")]
     public TMP_FontAsset font;
     public enum BackgroundMode { Fill, Fit }
@@ -412,7 +414,7 @@ public class MainMenu : MonoBehaviour
         joinButton.interactable = false;
         modeButton.interactable = false;
         SetStatus("A carregar...", false);
-        SceneManager.LoadScene(gameSceneName);
+        LoadingScreen.Load(gameSceneName, loadingImage, font);
     }
 
     private void OnQuit()
