@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 551c7f46ce97eb24cab648efb3bdf7b0, type: 3}
   m_Name: crossbow_explosive
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileData
-  weaponName: Explosive Crossbow
+  weaponName: Besta Explosiva
   icon: {fileID: 21300000, guid: 43918485616e5f647b5f0d034556a3e8, type: 3}
   damage: 150
   impactForce: 1150
@@ -42,15 +42,18 @@ MonoBehaviour:
   maxSpinSpeed: 1080
   retrieveProjectiles: 0
   ammoType: Crossbolt
+  hitEnemySound: {fileID: 8300000, guid: c032f7fd0be712d4584bd8278b6f8f29, type: 3}
+  hitWallSound: {fileID: 8300000, guid: b4034f3a6d6c9724d9a2233b43dcc5a5, type: 3}
+  minHitSoundSpeed: 1.5
   explosionTrigger: 1
   fuseTime: 3
-  explosionRadius: 1.85
+  explosionRadius: 3.15
   explosionDamage: 150
-  explosionDamageAtEdge: 0.15
+  explosionDamageAtEdge: 0.25
   explosionForce: 950
   explosionNeedsLineOfSight: 1
-  startingAmmo: 15
-  maxAmmo: 20
+  startingAmmo: 12
+  maxAmmo: 18
   canEquipWhenEmpty: 1
   redrawAfterThrow: 0
   releaseDelay: 0.13

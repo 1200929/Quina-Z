@@ -126,7 +126,7 @@ MonoBehaviour:
   collisionRadius: 0.02
   collisionCenter: {x: 0, y: 0, z: 0}
   embedDepth: 0.06
-  retrieveRadius: 1.5
+  retrieveRadius: 1.6
   drawDebug: 1
   debugDuration: 5
 --- !u!1001 &3142637460376247018

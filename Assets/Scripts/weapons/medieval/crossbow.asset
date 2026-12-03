@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 551c7f46ce97eb24cab648efb3bdf7b0, type: 3}
   m_Name: crossbow
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileData
-  weaponName: Crossbow
+  weaponName: Besta
   icon: {fileID: 21300000, guid: 43918485616e5f647b5f0d034556a3e8, type: 3}
   damage: 70
   impactForce: 600
@@ -42,6 +42,9 @@ MonoBehaviour:
   maxSpinSpeed: 1080
   retrieveProjectiles: 1
   ammoType: Crossbolt
+  hitEnemySound: {fileID: 8300000, guid: c032f7fd0be712d4584bd8278b6f8f29, type: 3}
+  hitWallSound: {fileID: 8300000, guid: b4034f3a6d6c9724d9a2233b43dcc5a5, type: 3}
+  minHitSoundSpeed: 1.5
   explosionTrigger: 0
   fuseTime: 3
   explosionRadius: 5

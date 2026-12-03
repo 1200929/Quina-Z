@@ -1,0 +1,21 @@
+draw
+Bow_draw_fast02.wav by SonoFxAudio -- https://freesound.org/s/649337/ -- License: Attribution 4.0
+Arrow - Bow manipulation & tree branch by Vrymaa -- https://freesound.org/s/734609/ -- License: Creative Commons 0
+
+reload
+Arrow - Bow manipulation & tree branch by Vrymaa -- https://freesound.org/s/734609/ -- License: Creative Commons 0
+
+fire
+Bow_draw_fast02.wav by SonoFxAudio -- https://freesound.org/s/649337/ -- License: Attribution 4.0
+Arrow - Bow manipulation & tree branch by Vrymaa -- https://freesound.org/s/734609/ -- License: Creative Commons 0
+FX_bow&arrow.wav by Lydmakeren -- https://freesound.org/s/511490/ -- License: Creative Commons 0
+Bow Release by sgossner -- https://freesound.org/s/209399/ -- License: Attribution 4.0
+
+hit
+Intense Gore Sound: Opening Chest Cavity by MinecraftGamerLR -- https://freesound.org/s/728695/ -- License: Attribution NonCommercial 4.0
+SFX_Bow_&_Arrow_Attacks by PoundSoundUK -- https://freesound.org/s/717823/ -- License: Attribution 4.0
+
+miss
+Arrow_woosh__twang_01.wav by strangely_gnarled -- https://freesound.org/s/72208/ -- License: Attribution 4.0
+SFX_Bow_&_Arrow_Attacks by PoundSoundUK -- https://freesound.org/s/717823/ -- License: Attribution 4.0
+throwing_projectile_blades_hit_w_ringout_09022024 by Artninja -- https://freesound.org/s/752684/ -- License: Attribution 4.0
