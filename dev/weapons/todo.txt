@@ -16,21 +16,21 @@ axe
 pá de padeiro
 mace
 spear
+bow
+scarl
 
 //missing sound
 
 //RIGGED
 
 //MODELS
-bow
 p08 (glock anims)
-scarl (ar10 anims)
+lewis gun
 fabarm stf 12
 m79 gl
 crossbow_pistol (crossbow anims)
 dagger
 sword (sword_puzzle anims)
-lewis gun
 
 //UP NEXT
 

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: scarl_animator
+  m_Controller: {fileID: 9100000, guid: a1c79e9d24e23d94f85d9b9b0c74aa1e, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7071733006069690247, guid: e3e847fd892759044919c983a0084634, type: 3}
+    m_OverrideClip: {fileID: 4701014241532528833, guid: 0fdcd06f80ecf7e4f84c22e57a02666c, type: 3}
+  - m_OriginalClip: {fileID: 7938240972165738856, guid: e3e847fd892759044919c983a0084634, type: 3}
+    m_OverrideClip: {fileID: 7938240972165738856, guid: 4f80e2eac9b0c374a83dc6a179d99eb8, type: 3}
+  - m_OriginalClip: {fileID: 6546959049556076046, guid: e3e847fd892759044919c983a0084634, type: 3}
+    m_OverrideClip: {fileID: -8476713051839448982, guid: 27de4e8a48cd7cc42ba95499034098d6, type: 3}
+  - m_OriginalClip: {fileID: 3301205283755874804, guid: e3e847fd892759044919c983a0084634, type: 3}
+    m_OverrideClip: {fileID: 4426447302173479314, guid: 0be7512894e87494bb9e453c8452188e, type: 3}

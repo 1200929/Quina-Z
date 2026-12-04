@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3307da69b2220484883eb2787d41eb74, type: 3}
+  m_Name: scarl
+  m_EditorClassIdentifier: Assembly-CSharp::FirearmData
+  weaponName: SCAR-L
+  icon: {fileID: 21300000, guid: 1d0a1ccd088012643ade35f347855f10, type: 3}
+  damage: 35
+  impactForce: 315
+  movementSpeedMultiplier: 0.95
+  attackSound: {fileID: 8300000, guid: 2deec12d8e98b75438b4cc38aea3977e, type: 3}
+  drawSound: {fileID: 8300000, guid: 47ec18ade44a42c499f1c4dab35fec64, type: 3}
+  pellets: 1
+  range: 1300
+  damageAtMaxRange: 0.85
+  falloffStartDistance: 250
+  penetrableLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  maxWallThickness: 1.5
+  wallDamageRetained: 0.82
+  maxTargetPenetrations: 3
+  targetDamageRetained: 0.72
+  fireMode: 1
+  fireRate: 650
+  burstCount: 3
+  burstCooldown: 0.25
+  autoReload: 1
+  lastShotReloadDelay: 0.35
+  magazineSize: 30
+  spareMagazines: 5
+  maxSpareMagazines: 8
+  reloadMode: 0
+  reloadTime: 3
+  shellReloadStartTime: 0.4
+  shellInsertTime: 0.5
+  shellReloadEndTime: 0.4
+  canFireInterruptReload: 0
+  interruptAfterCurrentShell: 1
+  requiresCycling: 0
+  cycleTime: 1
+  autoCycleAfterShot: 1
+  cycleDelayAfterShot: 0.35
+  cycleSound: {fileID: 0}
+  spreadStationary: 0.22
+  spreadMoving: 1.72
+  spreadWorsenTime: 0.3
+  spreadRecoverTime: 0.17
+  bloomPerShot: 0.28
+  maxBloom: 2.2
+  bloomRecovery: 4.65
+  recoilPitchMin: 1.35
+  recoilPitchMax: 1.7
+  recoilYawMin: -0.4
+  recoilYawMax: 0.4
+  recoilRecoverySpeed: 23
+  recoilRecoveryDelay: 0.14
+  useFireDelay: 0
+  fireDelay: 1
+  reloadSound: {fileID: 8300000, guid: 695646c8ad3f7b648807e72923cfba7e, type: 3}
+  shellReloadStartSound: {fileID: 0}
+  shellInsertSound: {fileID: 0}
+  shellReloadEndSound: {fileID: 0}
+  emptySound: {fileID: 8300000, guid: 5e20b298cd48660469a2075136e6ecab, type: 3}

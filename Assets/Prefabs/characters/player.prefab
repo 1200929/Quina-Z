@@ -84,9 +84,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   weaponHolder: {fileID: 3242033293110724168}
   startingWeapons:
-  - {fileID: 379392234764328857, guid: 3bed82c808da6854483f67c70cd12f45, type: 3}
-  - {fileID: 5685023107342810759, guid: 56143726dd5eb6748948ac07ae570db1, type: 3}
-  - {fileID: 1965139093139232967, guid: a811ac46e3b0d80439ab8f92ab50e127, type: 3}
+  - {fileID: 3309195555489761748, guid: 074c4db1f0f695b4ea9977e0540277bd, type: 3}
+  - {fileID: 696349025596042653, guid: 972b5d01cedb2154b879077b407d2e1e, type: 3}
+  - {fileID: 8551582316687321658, guid: 72488d385afaf114e8c5df8981f88926, type: 3}
   roundEndAmmoPercent: 0.25
   playerAudioSource: {fileID: 4579064891515738}
   playerCamera: {fileID: 7382705827130587788}
@@ -229,6 +229,9 @@ MonoBehaviour:
   regenPerSecond: 1
   regenDelay: 3
   roundEndHealPercent: 0.25
+  bleedOutTime: 45
+  reviveRange: 2.5
+  reviveHealthPercent: 0.5
   godMode: 0
   currentHealth:
     UpdateTraits:
