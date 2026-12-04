@@ -57,9 +57,16 @@ public class ZombieSpawner : NetworkBehaviour
 
     private void OnWaveChanged(int oldValue, int newValue)
     {
-        if (waveText != null) waveText.text = newValue.ToString();
+        if (waveText != null) waveText.text = newValue > 0 ? newValue.ToString() : "";
     }
 
+    [Rpc(SendTo.ClientsAndHost)]
+    private void PlayRoundSoundRpc(bool roundStart)
+    {
+        if (GameAudio.Instance == null) return;
+        if (roundStart) GameAudio.Instance.PlayRoundStart();
+        else GameAudio.Instance.PlayRoundEnd();
+    }
     void Update()
     {
         if (!IsServer) return; // clientes não decidem nada
@@ -105,11 +112,14 @@ public class ZombieSpawner : NetworkBehaviour
         float wait = timeBetweenWaves;
         if (roundJustEnded)
         {
+            PlayRoundSoundRpc(false); // NEW: som de fim de ronda, logo que morre o último zombie
+
             foreach (PlayerHealth health in FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None))
             {
-                health.RespawnIfDead();
+                health.RespawnIfDead(); // quem sangrou até morrer volta antes da cura/munição/perks
+
                 health.HealRoundEnd();
-            
+
                 // Munição de fim de ronda (só para quem está vivo)
                 WeaponManager weapons = health.GetComponent<WeaponManager>();
                 if (weapons != null && health.currentHealth.Value > 0f)
@@ -123,13 +133,15 @@ public class ZombieSpawner : NetworkBehaviour
             }
         }
 
-        currentWave.Value++; // todos os clientes recebem o novo valor
-
         yield return new WaitForSeconds(wait);
+
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) yield break;
 
         // Quem não escolheu recebe um perk ao acaso e o menu fecha
         if (roundJustEnded && PerkManager.Instance != null)
             PerkManager.Instance.EndSelection();
+
+        currentWave.Value++;
 
         int waveIndex = currentWave.Value - 1; // Wave 1 is Index 0
         if (waveIndex < zombiesPerWave.Length)
@@ -137,6 +149,7 @@ public class ZombieSpawner : NetworkBehaviour
         else
             zombiesLeftToSpawnInWave = zombiesPerWave[zombiesPerWave.Length - 1];
 
+        PlayRoundSoundRpc(true);
         isWaitingForNextWave = false;
     }
 
