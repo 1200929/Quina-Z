@@ -192,18 +192,21 @@ public class ZombieSpawner : NetworkBehaviour
         // Plano B
         ZombieSpawnPoint best = null;
         float bestDist = float.MaxValue;
+        bool anyUnlocked = false;
         foreach (SpawnZone zone in SpawnZone.All)
         {
             if (!zone.IsUnlocked) continue;
             foreach (ZombieSpawnPoint p in zone.Points)
             {
                 if (p == null || !p.isActiveAndEnabled) continue;
+                anyUnlocked = true;
+                if (!p.IsFarFromPlayers()) continue; // NOVO: nunca em cima de um jogador
                 float d = p.DistanceToClosestPlayer();
                 if (d < bestDist) { bestDist = d; best = p; }
             }
         }
 
-        if (best == null)
+        if (!anyUnlocked)
             Debug.LogWarning("ZombieSpawner: não há nenhuma SpawnZone desbloqueada com pontos na cena.", this);
         return best;
     }

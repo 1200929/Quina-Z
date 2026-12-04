@@ -521,7 +521,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &8715772
 GameObject:
@@ -11258,7 +11258,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &43417752
 GameObject:
@@ -49219,7 +49219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &69044699
 GameObject:
@@ -63517,7 +63517,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &93940158
 Mesh:
@@ -69101,7 +69101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &126627713
 GameObject:
@@ -102178,7 +102178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &218780275
 GameObject:
@@ -108080,7 +108080,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &269831388
 GameObject:
@@ -158822,7 +158822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &328276513
 GameObject:
@@ -216769,7 +216769,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &511402986
 Mesh:
@@ -217024,7 +217024,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnZone
   unlockDoors:
-  - {fileID: 506280299}
+  - {fileID: 669661682}
   adjacentZones:
   - {fileID: 84299267}
   - {fileID: 1431970786}
@@ -237570,7 +237570,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &602787436
 GameObject:
@@ -246658,7 +246658,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &636573670
 GameObject:
@@ -269011,7 +269011,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &658732508
 Mesh:
@@ -270071,7 +270071,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &669166501
 GameObject:
@@ -270550,6 +270550,17 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!114 &669661682 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1183544628868651975, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+  m_PrefabInstance: {fileID: 1625970716}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce90ab70ce01f844196e20609ee13d06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuyableDoor
 --- !u!43 &672013189
 Mesh:
   m_ObjectHideFlags: 0
@@ -291020,7 +291031,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &782136737
 Mesh:
@@ -301170,7 +301181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &818888149
 Mesh:
@@ -322231,7 +322242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &909998562
 GameObject:
@@ -351307,7 +351318,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &1001361785
 Mesh:
@@ -404106,7 +404117,7 @@ MonoBehaviour:
     m_Bits: 4294967295
   m_UseGeometry: 1
   m_DefaultArea: 0
-  m_GenerateLinks: 0
+  m_GenerateLinks: 1
   m_IgnoreNavMeshAgent: 1
   m_IgnoreNavMeshObstacle: 1
   m_OverrideTileSize: 0
@@ -430817,7 +430828,7 @@ Transform:
   m_GameObject: {fileID: 1279064904}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.21, y: 2.15, z: -27.81}
+  m_LocalPosition: {x: -16.42, y: 2.15, z: -25.92}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -430835,7 +430846,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &1279112733
 Mesh:
@@ -431060,7 +431071,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &1279682510
 Mesh:
@@ -450739,7 +450750,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &1296885248
 GameObject:
@@ -453428,7 +453439,7 @@ Transform:
   m_GameObject: {fileID: 1308274240}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.76, y: 2.28, z: -28.51}
+  m_LocalPosition: {x: -7.074, y: 2.686, z: -29.098}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -453446,7 +453457,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &1308480016
 Mesh:
@@ -454685,7 +454696,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &1326641449
 Mesh:
@@ -463409,7 +463420,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &1419164330
 GameObject:
@@ -485165,7 +485176,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnZone
   unlockDoors:
-  - {fileID: 506280299}
+  - {fileID: 669661682}
   adjacentZones:
   - {fileID: 1431970786}
 --- !u!1 &1478614462
@@ -503837,7 +503848,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &1584284837
 GameObject:
@@ -509927,6 +509938,75 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!1001 &1625970716
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 174243066887550167, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 24.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 174243066887550167, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 28.566
+      objectReference: {fileID: 0}
+    - target: {fileID: 174243066887550167, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -83.956
+      objectReference: {fileID: 0}
+    - target: {fileID: 174243066887550167, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 174243066887550167, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 174243066887550167, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 174243066887550167, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 174243066887550167, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 174243066887550167, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 174243066887550167, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1482232801701855416, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: m_Name
+      value: BuyableDoor_SpawnStairs
+      objectReference: {fileID: 0}
+    - target: {fileID: 8175657859792818647, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8175657859792818647, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1656748655
+      objectReference: {fileID: 0}
+    - target: {fileID: 8175657859792818647, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2389481308
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d998192a4cee20f45bd4063434a8f7aa, type: 3}
 --- !u!1 &1631201868
 GameObject:
   m_ObjectHideFlags: 0
@@ -525675,7 +525755,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &1666336327
 GameObject:
@@ -538878,7 +538958,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &1721474346
 GameObject:
@@ -538924,7 +539004,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &1723294083
 Mesh:
@@ -557516,7 +557596,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &1799275169
 GameObject:
@@ -561369,7 +561449,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &1822406180
 GameObject:
@@ -561415,7 +561495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &1822519620
 Mesh:
@@ -594706,7 +594786,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &1907337142
 Mesh:
@@ -618404,7 +618484,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 7
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &1979583777
 GameObject:
@@ -619034,7 +619114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &1985909034
 Mesh:
@@ -622545,7 +622625,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!1 &2002884819
 GameObject:
@@ -632618,7 +632698,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1551968f2ffe245bbe855d9ed0d1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
-  minPlayerDistance: 5
+  minPlayerDistance: 9
   spreadRadius: 1
 --- !u!43 &2065556324
 Mesh:
@@ -647055,6 +647135,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3481310661088476476, guid: 7f248d4561078cd4e919f4e67b640318, type: 3}
+      propertyPath: volume
+      value: 0.209
+      objectReference: {fileID: 0}
     - target: {fileID: 5055873703847684740, guid: 7f248d4561078cd4e919f4e67b640318, type: 3}
       propertyPath: m_InScenePlaced
       value: 1
@@ -647276,3 +647360,4 @@ SceneRoots:
   - {fileID: 7698169168823852777}
   - {fileID: 1136921066591427377}
   - {fileID: 910088866}
+  - {fileID: 1625970716}
