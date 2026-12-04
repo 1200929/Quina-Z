@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 551c7f46ce97eb24cab648efb3bdf7b0, type: 3}
   m_Name: bow_explosive
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileData
-  weaponName: Arco e Flecha
+  weaponName: Arco e Flecha Explosiva
   icon: {fileID: 21300000, guid: 714ee7c8ccc621a45a84aa7278ebc9e1, type: 3}
   damage: 55
   impactForce: 375
@@ -52,8 +52,8 @@ MonoBehaviour:
   explosionDamageAtEdge: 0.2
   explosionForce: 700
   explosionNeedsLineOfSight: 1
-  startingAmmo: 15
-  maxAmmo: 20
+  startingAmmo: 8
+  maxAmmo: 12
   canEquipWhenEmpty: 1
   redrawAfterThrow: 0
   releaseDelay: 1.17

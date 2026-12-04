@@ -18,13 +18,13 @@ mace
 spear
 bow
 scarl
+p08
 
 //missing sound
 
 //RIGGED
 
 //MODELS
-p08 (glock anims)
 lewis gun
 fabarm stf 12
 m79 gl

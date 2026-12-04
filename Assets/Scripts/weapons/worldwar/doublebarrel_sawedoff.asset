@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3307da69b2220484883eb2787d41eb74, type: 3}
   m_Name: doublebarrel_sawedoff
   m_EditorClassIdentifier: Assembly-CSharp::FirearmData
-  weaponName: Sawed-Off Shotgun
+  weaponName: "Ca\xE7adeira de Canos Serrados"
   icon: {fileID: 21300000, guid: 6721ba2a3ec0a144b823e3dd56823509, type: 3}
   damage: 18
   impactForce: 500
@@ -45,6 +45,12 @@ MonoBehaviour:
   shellInsertTime: 0.5
   shellReloadEndTime: 0.4
   canFireInterruptReload: 1
+  interruptAfterCurrentShell: 1
+  requiresCycling: 0
+  cycleTime: 1
+  autoCycleAfterShot: 1
+  cycleDelayAfterShot: 0.35
+  cycleSound: {fileID: 0}
   spreadStationary: 12
   spreadMoving: 35
   spreadWorsenTime: 0.05
@@ -61,4 +67,7 @@ MonoBehaviour:
   useFireDelay: 0
   fireDelay: 0.1
   reloadSound: {fileID: 8300000, guid: 59829b2d1661e5e48a91f97388b965bb, type: 3}
+  shellReloadStartSound: {fileID: 0}
+  shellInsertSound: {fileID: 0}
+  shellReloadEndSound: {fileID: 0}
   emptySound: {fileID: 8300000, guid: 556d4aefdb794aa4d8c1ee7ad9582879, type: 3}

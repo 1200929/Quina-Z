@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 551c7f46ce97eb24cab648efb3bdf7b0, type: 3}
   m_Name: holygrenade
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileData
-  weaponName: Holy Hand Grenade
+  weaponName: "Granada de M\xE3o Sagrada"
   icon: {fileID: 21300000, guid: d375b7fb550c6f74ab319e162095746e, type: 3}
   damage: 20
   impactForce: 400
@@ -42,6 +42,9 @@ MonoBehaviour:
   maxSpinSpeed: 900
   retrieveProjectiles: 0
   ammoType: 
+  hitEnemySound: {fileID: 0}
+  hitWallSound: {fileID: 0}
+  minHitSoundSpeed: 1.5
   explosionTrigger: 2
   fuseTime: 4
   explosionRadius: 8.5
