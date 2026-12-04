@@ -92,6 +92,14 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
             if (oldHealth > 0f && newHealth <= 0f) Die();         // caiu
             else if (oldHealth <= 0f && newHealth > 0f) Revive(); // foi reanimado
         };
+
+        isDead.OnValueChanged += (wasDead, nowDead) =>
+        {
+            if (!IsOwner || !wasDead || nowDead) return;
+
+            var movement = GetComponent<PlayerMovement>();
+            if (movement != null) movement.MoveToSpawnPoint();
+        };
     }
 
     public override void OnNetworkDespawn()
@@ -111,9 +119,12 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
             currentHealth.Value = Mathf.Max(0f, currentHealth.Value - info.damage);
             lastDamageTime = Time.time;
 
-            // Acabou de cair: começa a contagem para morrer de vez
+            // Acabou de cair: começa a contagem para morrer
             if (currentHealth.Value <= 0f)
-                bleedOutAt.Value = NetworkManager.ServerTime.Time + bleedOutTime;
+                 if (All.Count <= 1) // último jogador vivo: morre 
+                    isDead.Value = true;
+                else
+                    bleedOutAt.Value = NetworkManager.ServerTime.Time + bleedOutTime;
         }
     }
 
@@ -180,7 +191,13 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
     // ---------------------------------------------------------------- Jogador local
     private void UpdateLocalPlayer()
     {
-        // Caído: não faz nada, só vê a contagem
+
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
+        {
+            SetPrompt(null);
+            return;
+        }
+        
         if (IsDowned)
         {
             SetPrompt(IsDead
@@ -247,6 +264,15 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
             weaponManager.enabled = true;
             weaponManager.RefreshVisuals(); // volta a ligar só a arma que estava na mão
         }
+    }
+
+    public void RespawnIfDead()
+    {
+        if (!IsServer || !isDead.Value) return;
+
+        isDead.Value = false;
+        currentHealth.Value = MaxHealth; 
+        lastDamageTime = Time.time;
     }
 
     private void Die()

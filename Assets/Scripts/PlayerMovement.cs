@@ -292,7 +292,7 @@ public class PlayerMovement : NetworkBehaviour
         });
     }
 
-    private void MoveToSpawnPoint()
+    public void MoveToSpawnPoint()
     {
         var points = FindObjectsByType<PlayerSpawnPoint>(FindObjectsSortMode.InstanceID);
         if (points.Length == 0) return; 

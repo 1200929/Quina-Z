@@ -16,6 +16,8 @@ public class BuyableDoor : NetworkBehaviour
 
     private NetworkVariable<bool> isOpen = new NetworkVariable<bool>(false);
 
+    public bool IsOpen => isOpen.Value;
+
     private bool isLocalPlayerNearby;
     private LocalPlayerHUD localHUD;
 

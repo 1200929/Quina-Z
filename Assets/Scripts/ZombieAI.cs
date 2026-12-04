@@ -4,6 +4,8 @@ using UnityEngine.AI;
 
 public class ZombieAI : NetworkBehaviour
 {
+    [System.NonSerialized] public float lostSince = -1f;
+    
     [Header("Stats")]
     public float attackDamage = 30f;
     public float attackRange = 2f;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 using TMPro;
+using UnityEngine.AI;
 
 public class ZombieSpawner : NetworkBehaviour
 {
@@ -20,6 +21,16 @@ public class ZombieSpawner : NetworkBehaviour
     [Header("Spawn Locations & UI")]
     public Transform[] spawnPoints;
     public TextMeshProUGUI waveText;
+
+    [Header("Zombies perdidos (como no COD)")]
+    [Tooltip("Mais longe do que isto de TODOS os jogadores = perdido.")]
+    public float lostDistance = 45f;
+    [Tooltip("Sem caminho até ao jogador e mais longe do que isto = preso (metros).")]
+    public float stuckDistance = 12f;
+    [Tooltip("Segundos seguidos perdido/preso até ser reposto numa zona ativa.")]
+    public float lostTime = 8f;
+
+    private float nextLostCheck;
 
     // Ronda partilhada: só o servidor escreve, todos leem
     private NetworkVariable<int> currentWave = new NetworkVariable<int>(0);
@@ -55,6 +66,12 @@ public class ZombieSpawner : NetworkBehaviour
 
         activeZombies.RemoveAll(z => z == null);
 
+        if (Time.time >= nextLostCheck)
+        {
+            nextLostCheck = Time.time + 1f;
+            RecycleLostZombies();
+        }
+
         // Começa a ronda seguinte quando a atual está toda limpa
         if (zombiesLeftToSpawnInWave <= 0 && activeZombies.Count == 0 && !isWaitingForNextWave && currentWave.Value > 0)
         {
@@ -67,8 +84,7 @@ public class ZombieSpawner : NetworkBehaviour
             spawnTimer += Time.deltaTime;
             if (spawnTimer >= spawnDelay)
             {
-                SpawnZombie();
-                zombiesLeftToSpawnInWave--;
+                if (SpawnZombie()) zombiesLeftToSpawnInWave--;
                 spawnTimer = 0f;
             }
         }
@@ -91,8 +107,9 @@ public class ZombieSpawner : NetworkBehaviour
         {
             foreach (PlayerHealth health in FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None))
             {
+                health.RespawnIfDead();
                 health.HealRoundEnd();
-
+            
                 // Munição de fim de ronda (só para quem está vivo)
                 WeaponManager weapons = health.GetComponent<WeaponManager>();
                 if (weapons != null && health.currentHealth.Value > 0f)
@@ -123,26 +140,98 @@ public class ZombieSpawner : NetworkBehaviour
         isWaitingForNextWave = false;
     }
 
-    void SpawnZombie()
+    private readonly List<ZombieSpawnPoint> candidates = new List<ZombieSpawnPoint>();
+
+    /// <summary>Cria um zombie num ponto de uma zona ativa. Devolve false se não havia onde o pôr.</summary>
+    bool SpawnZombie()
     {
-        if (zombiePrefab == null) return;
+        if (zombiePrefab == null) return false;
 
-        Vector3 basePosition = transform.position;
+        ZombieSpawnPoint point = PickSpawnPoint();
+        if (point == null) return false;
 
-        if (spawnPoints != null && spawnPoints.Length > 0)
-        {
-            Transform randomPoint = spawnPoints[Random.Range(0, spawnPoints.Length)];
-            if (randomPoint != null) basePosition = randomPoint.position;
-        }
+        // Espalha um pouco e encosta à NavMesh (para não nascer dentro de uma parede)
+        Vector2 offset = Random.insideUnitCircle * point.spreadRadius;
+        Vector3 spawnPosition = point.transform.position + new Vector3(offset.x, 0f, offset.y);
+        if (NavMesh.SamplePosition(spawnPosition, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+            spawnPosition = hit.position;
 
-        Vector3 spawnPosition = basePosition + new Vector3(
-            Random.Range(-5f, 5f),
-            0f,
-            Random.Range(-5f, 5f)
-        );
-
-        GameObject newZombie = Instantiate(zombiePrefab, spawnPosition, Quaternion.identity);
+        GameObject newZombie = Instantiate(zombiePrefab, spawnPosition, point.transform.rotation);
         newZombie.GetComponent<NetworkObject>().Spawn(); // aparece em todos os jogadores
         activeZombies.Add(newZombie);
+        return true;
+    }
+
+    private ZombieSpawnPoint PickSpawnPoint()
+    {
+        candidates.Clear();
+        foreach (SpawnZone zone in SpawnZone.All)
+        {
+            if (!zone.IsActive()) continue;
+            foreach (ZombieSpawnPoint p in zone.Points)
+                if (p != null && p.isActiveAndEnabled && p.IsFarFromPlayers())
+                    candidates.Add(p);
+        }
+
+        if (candidates.Count > 0)
+            return candidates[Random.Range(0, candidates.Count)];
+
+        // Plano B
+        ZombieSpawnPoint best = null;
+        float bestDist = float.MaxValue;
+        foreach (SpawnZone zone in SpawnZone.All)
+        {
+            if (!zone.IsUnlocked) continue;
+            foreach (ZombieSpawnPoint p in zone.Points)
+            {
+                if (p == null || !p.isActiveAndEnabled) continue;
+                float d = p.DistanceToClosestPlayer();
+                if (d < bestDist) { bestDist = d; best = p; }
+            }
+        }
+
+        if (best == null)
+            Debug.LogWarning("ZombieSpawner: não há nenhuma SpawnZone desbloqueada com pontos na cena.", this);
+        return best;
+    }
+
+     private void RecycleLostZombies()
+    {
+        for (int i = activeZombies.Count - 1; i >= 0; i--)
+        {
+            GameObject zombie = activeZombies[i];
+            var ai = zombie.GetComponent<ZombieAI>();
+            if (ai == null) continue;
+
+            if (!IsLost(zombie)) { ai.lostSince = -1f; continue; }     // encontrou o caminho: reset
+            if (ai.lostSince < 0f) { ai.lostSince = Time.time; continue; } // começou agora a contar
+            if (Time.time - ai.lostSince < lostTime) continue;              // ainda não chegou aos 8 s
+
+            activeZombies.RemoveAt(i);
+            zombie.GetComponent<NetworkObject>().Despawn(); // desaparece em todos, sem contar como kill nem dar pontos
+            zombiesLeftToSpawnInWave++;                    // o spawner volta a criá-lo numa zona ativa
+        }
+    }
+
+    private bool IsLost(GameObject zombie)
+    {
+        var health = zombie.GetComponent<ZombieHealth>();
+        if (health != null && health.IsDead) return false;
+
+        float closest = float.MaxValue;
+        foreach (PlayerHealth player in PlayerHealth.All)
+        {
+            if (player == null || player.IsDowned) continue;
+            closest = Mathf.Min(closest, Vector3.Distance(player.transform.position, zombie.transform.position));
+        }
+        if (closest == float.MaxValue) return false; // ninguém de pé (fim de jogo / todos caídos): não mexe
+
+        if (closest > lostDistance) return true;      // ficou para trás
+
+        // Preso: o caminho até ao jogador não está completo e ainda está longe dele
+        var agent = zombie.GetComponent<NavMeshAgent>();
+        return agent != null && agent.enabled && !agent.pathPending
+            && agent.pathStatus != NavMeshPathStatus.PathComplete
+            && closest > stuckDistance;
     }
 }
