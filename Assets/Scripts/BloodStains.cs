@@ -29,6 +29,18 @@ public class BloodStains : MonoBehaviour
     [Tooltip("Layers que podem ficar manchadas (paredes, chão, objetos). 1 = layer Default.")]
     public LayerMask surfaceLayers = 1;
 
+    [Header("Evitar manchas fora das superfícies")]
+    [Tooltip("Liga a verificação: a mancha só fica se tiver superfície por baixo em toda a sua área. Se passar de um canto, beira ou fim de parede, encolhe ou não aparece.")]
+    public bool clipToSurface = true;
+    [Tooltip("Que parte da mancha é verificada (0.5 = metade do raio da imagem). Os PNGs têm espaço vazio à volta, por isso não precisa de ser 1. Sobe se ainda vires sangue no ar; desce se faltarem manchas junto a paredes e cantos.")]
+    [Range(0.1f, 1f)] public float edgeCheckFraction = 0.5f;
+    [Tooltip("Pontos verificados à volta da mancha. Mais = mais exato, um pouco mais pesado.")]
+    [Range(6, 16)] public int edgeCheckSamples = 8;
+    [Tooltip("Se a mancha não couber, tenta com tamanhos menores até este (fração do tamanho original). Abaixo disto, não aparece.")]
+    [Range(0.1f, 1f)] public float minFitScale = 0.35f;
+    [Tooltip("Desnível, em metros, a partir do qual o chão/parede conta como 'acabou'. Sobe se superfícies irregulares ficarem sem sangue.")]
+    public float surfaceTolerance = 0.05f;
+
     [Header("Aspeto")]
     [Tooltip("Tamanho das manchas em metros (largura da imagem).")]
     public Vector2 sizeRange = new Vector2(0.25f, 0.6f);
@@ -144,7 +156,60 @@ public class BloodStains : MonoBehaviour
 
         // Manchas mais longe do impacto ficam mais pequenas
         float far = hit.distance / maxDistance;
-        Place(hit.point, hit.normal, size * Mathf.Lerp(1f, 0.55f, far), rng);
+        float finalSize = size * Mathf.Lerp(1f, 0.55f, far);
+
+        // Não deixa a mancha sair da beira do chão, do fim de uma parede, etc.
+        if (clipToSurface && !FitToSurface(hit.point, hit.normal, ref finalSize)) return;
+
+        Place(hit.point, hit.normal, finalSize, rng);
+    }
+
+    private static readonly float[] FitScales = { 1f, 0.7f, 0.5f, 0.35f, 0.25f };
+    private const float CheckHeight = 0.15f;
+
+    /// <summary>Encolhe a mancha até caber na superfície. Devolve false se nem a mais pequena couber.</summary>
+    private bool FitToSurface(Vector3 point, Vector3 normal, ref float size)
+    {
+        Vector3 tangent = Vector3.Cross(normal, Mathf.Abs(normal.y) > 0.9f ? Vector3.forward : Vector3.up).normalized;
+        Vector3 bitangent = Vector3.Cross(normal, tangent);
+
+        foreach (float scale in FitScales)
+        {
+            if (scale < minFitScale) break;
+
+            float s = size * scale;
+            float radius = s * 0.5f * edgeCheckFraction;
+            if (CoversSurface(point, normal, tangent, bitangent, radius))
+            {
+                size = s;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>True se à volta do ponto (num círculo) há sempre superfície por baixo da mancha.</summary>
+    private bool CoversSurface(Vector3 point, Vector3 normal, Vector3 tangent, Vector3 bitangent, float radius)
+    {
+        int samples = Mathf.Max(6, edgeCheckSamples);
+        float reach = CheckHeight + surfaceTolerance + radius * 0.08f; // um pouco mais folga em manchas grandes
+
+        for (int i = 0; i < samples; i++)
+        {
+            float a = i / (float)samples * Mathf.PI * 2f;
+            Vector3 p = point + (tangent * Mathf.Cos(a) + bitangent * Mathf.Sin(a)) * radius;
+
+            // Atira do ar para a superfície: se apanha qualquer coisa, a mancha tem onde assentar
+            if (Physics.Raycast(p + normal * CheckHeight, -normal, reach, surfaceLayers, QueryTriggerInteraction.Ignore))
+                continue;
+
+            // Nada apanhado: ou o ponto está dentro de uma parede (canto interior, a mancha fica escondida) ou está no ar (beira)
+            if (Physics.CheckSphere(p + normal * 0.02f, 0.015f, surfaceLayers, QueryTriggerInteraction.Ignore))
+                continue;
+
+            return false;
+        }
+        return true;
     }
 
     private void Place(Vector3 point, Vector3 normal, float size, System.Random rng)

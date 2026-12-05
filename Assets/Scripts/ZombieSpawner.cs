@@ -12,31 +12,14 @@ public class ZombieSpawner : NetworkBehaviour
     public int[] zombiesPerWave = new int[] { 6, 8, 12, 15, 23, 25, 26, 31 };
 
     public GameObject zombiePrefab;
+    [Tooltip("Prefab do camelo (tem de estar nos Network Prefabs). Vazio = so zombies.")]
+    public GameObject camelPrefab;
+    [Range(0f, 1f)] public float camelChance = 0.2f;
     public int maxZombiesOnMap = 10;
     public float timeBetweenWaves = 5f;
     [Tooltip("Segundos que os jogadores têm, no fim de cada ronda, para escolher o perk.")]
     public float perkSelectionTime = 15f;
     public float spawnDelay = 1.5f;
-
-    [Header("Rondas de Camelos")]
-    [Tooltip("Prefab do camelo (tem de estar nos Network Prefabs).")]
-    public GameObject camelPrefab;
-    [Tooltip("Desligado = nunca aparecem camelos.")]
-    public bool enableCamelRounds = true;
-    [Tooltip("Primeira ronda com camelos.")]
-    [Min(1)] public int camelFirstRound = 5;
-    [Tooltip("De quantas em quantas rondas há camelos. 5 com primeira ronda 5 = rondas 5, 10, 15...")]
-    [Min(1)] public int camelRoundInterval = 5;
-    [Tooltip("Camelos = ronda x este valor (arredondado). 1 = ronda 5 tem 5 camelos, ronda 10 tem 10... 0.5 = metade.")]
-    [Min(0f)] public float camelsPerRoundMultiplier = 1f;
-    [Tooltip("Camelos extra somados ao total (pode ser negativo).")]
-    public int camelBonusCount = 0;
-    [Tooltip("Maximo de camelos numa ronda. 0 = sem limite.")]
-    [Min(0)] public int camelMaxPerRound = 0;
-    [Tooltip("Maximo de camelos vivos ao mesmo tempo. 0 = usa o Max Zombies On Map.")]
-    [Min(0)] public int maxCamelsOnMap = 0;
-    [Tooltip("Segundos entre o aparecimento de cada camelo nas rondas de camelos.")]
-    public float camelSpawnDelay = 1.5f;
 
     [Header("Spawn Locations & UI")]
     public Transform[] spawnPoints;
@@ -56,7 +39,6 @@ public class ZombieSpawner : NetworkBehaviour
     private NetworkVariable<int> currentWave = new NetworkVariable<int>(0);
 
     private int zombiesLeftToSpawnInWave = 0;
-    private bool isCamelRound = false;
     private float spawnTimer;
     private bool isWaitingForNextWave = false;
     public int CurrentWave => currentWave.Value;
@@ -107,13 +89,10 @@ public class ZombieSpawner : NetworkBehaviour
         }
 
         // Cria zombies ao longo do tempo
-        int mapLimit = (isCamelRound && maxCamelsOnMap > 0) ? maxCamelsOnMap : maxZombiesOnMap;
-        float currentSpawnDelay = isCamelRound ? camelSpawnDelay : spawnDelay;
-
-        if (zombiesLeftToSpawnInWave > 0 && activeZombies.Count < mapLimit && !isWaitingForNextWave)
+        if (zombiesLeftToSpawnInWave > 0 && activeZombies.Count < maxZombiesOnMap && !isWaitingForNextWave)
         {
             spawnTimer += Time.deltaTime;
-            if (spawnTimer >= currentSpawnDelay)
+            if (spawnTimer >= spawnDelay)
             {
                 if (SpawnZombie()) zombiesLeftToSpawnInWave--;
                 spawnTimer = 0f;
@@ -167,46 +146,14 @@ public class ZombieSpawner : NetworkBehaviour
 
         currentWave.Value++;
 
-        isCamelRound = IsCamelRound(currentWave.Value);
-
-        if (isCamelRound)
-        {
-            // Ronda de camelos: so camelos, e o numero vem da ronda (ver "Rondas de Camelos" no Inspector)
-            zombiesLeftToSpawnInWave = GetCamelCount(currentWave.Value);
-        }
+        int waveIndex = currentWave.Value - 1; // Wave 1 is Index 0
+        if (waveIndex < zombiesPerWave.Length)
+            zombiesLeftToSpawnInWave = zombiesPerWave[waveIndex];
         else
-        {
-            int waveIndex = currentWave.Value - 1; // Wave 1 is Index 0
-            if (waveIndex < zombiesPerWave.Length)
-                zombiesLeftToSpawnInWave = zombiesPerWave[waveIndex];
-            else
-                zombiesLeftToSpawnInWave = zombiesPerWave[zombiesPerWave.Length - 1];
-        }
-
-        spawnTimer = 0f;
+            zombiesLeftToSpawnInWave = zombiesPerWave[zombiesPerWave.Length - 1];
 
         PlayRoundSoundRpc(true);
         isWaitingForNextWave = false;
-    }
-
-    /// <summary>True se esta ronda e so de camelos (ex.: 5, 10, 15...).</summary>
-    private bool IsCamelRound(int round)
-    {
-        if (!enableCamelRounds) return false;
-        if (camelPrefab == null)
-        {
-            Debug.LogWarning("ZombieSpawner: 'Camel Prefab' esta vazio, por isso as rondas de camelos vao ter zombies.", this);
-            return false;
-        }
-        if (round < camelFirstRound) return false;
-        return (round - camelFirstRound) % Mathf.Max(1, camelRoundInterval) == 0;
-    }
-
-    private int GetCamelCount(int round)
-    {
-        int count = Mathf.RoundToInt(round * camelsPerRoundMultiplier) + camelBonusCount;
-        if (camelMaxPerRound > 0) count = Mathf.Min(count, camelMaxPerRound);
-        return Mathf.Max(1, count);
     }
 
     private readonly List<ZombieSpawnPoint> candidates = new List<ZombieSpawnPoint>();
@@ -214,7 +161,7 @@ public class ZombieSpawner : NetworkBehaviour
     /// <summary>Cria um zombie num ponto de uma zona ativa. Devolve false se não havia onde o pôr.</summary>
     bool SpawnZombie()
     {
-        if ((isCamelRound ? camelPrefab : zombiePrefab) == null) return false;
+        if (zombiePrefab == null) return false;
 
         ZombieSpawnPoint point = PickSpawnPoint();
         if (point == null) return false;
@@ -225,7 +172,7 @@ public class ZombieSpawner : NetworkBehaviour
         if (NavMesh.SamplePosition(spawnPosition, out NavMeshHit hit, 2f, NavMesh.AllAreas))
             spawnPosition = hit.position;
 
-        GameObject prefab = isCamelRound ? camelPrefab : zombiePrefab;
+        GameObject prefab = (camelPrefab != null && Random.value < camelChance) ? camelPrefab : zombiePrefab;
         GameObject newZombie = Instantiate(prefab, spawnPosition, point.transform.rotation);
         newZombie.GetComponent<NetworkObject>().Spawn(); // aparece em todos os jogadores
         activeZombies.Add(newZombie);
