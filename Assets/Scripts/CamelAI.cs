@@ -68,6 +68,10 @@ public class CamelAI : ZombieAI
     [Tooltip("Em que ponto da animacao o dano acontece (0 = inicio, 1 = fim).")]
     [Range(0.1f, 0.9f)] public float headButHitPoint = 0.5f;
 
+    [Header("Pisos diferentes")]
+    [Tooltip("Diferenca maxima de altura (metros) entre o camelo e o jogador para o camelo o conseguir atacar ou atingir com a charge. Poe um pouco menos que a altura de um andar (ex.: andar de 3 m -> 2). Se o pivot do jogador estiver a meio do corpo, conta com ~1 m a mais.")]
+    [Min(0.1f)] public float maxVerticalReach = 2f;
+
     [Header("Fase 2 (vida <= esta fracao)")]
     [Range(0.1f, 1f)] public float enrageHealthFraction = 0.5f;
     public float trotSpeed = 5f;
@@ -216,7 +220,7 @@ public class CamelAI : ZombieAI
         float dist = toTarget.magnitude;
 
         // Perto: para e da cabecadas
-        if (dist <= attackRange)
+        if (dist <= attackRange && CanReachVertically(chaseTarget.transform.position))
         {
             agent.isStopped = true;
             FaceDirection(toTarget);
@@ -227,6 +231,7 @@ public class CamelAI : ZombieAI
         // Charge: so na fase 1, com cooldown, e se houver linha reta na NavMesh
         if (!enraged && Time.time >= nextChargeTime &&
             dist >= chargeMinDistance && dist <= chargeMaxDistance &&
+            CanReachVertically(chaseTarget.transform.position) &&
             HasClearNavLine(transform.position, chaseTarget.transform.position))
         {
             StartWindup();
@@ -274,8 +279,9 @@ public class CamelAI : ZombieAI
         if (Time.time < windupEnd) return;
 
         float dist = to.magnitude;
-        if (dist <= attackRange) { AbortWindup(false); return; } // o jogador chegou ao pe: cabecada normal
-        if (!HasClearNavLine(transform.position, chaseTarget.transform.position)) { AbortWindup(true); return; } // perdeu a linha
+        if (dist <= attackRange && CanReachVertically(chaseTarget.transform.position)) { AbortWindup(false); return; } // o jogador chegou ao pe: cabecada normal
+        if (!CanReachVertically(chaseTarget.transform.position) ||
+            !HasClearNavLine(transform.position, chaseTarget.transform.position)) { AbortWindup(true); return; } // mudou de piso ou perdeu a linha
 
         StartCharge(to / dist); // a direcao fica fixa a partir daqui
     }
@@ -320,7 +326,7 @@ public class CamelAI : ZombieAI
         foreach (PlayerHealth p in PlayerHealth.All)
         {
             if (p == null || p.IsDowned || chargeHits.Contains(p)) continue;
-            if (FlatDistance(p.transform.position) <= chargeHitRadius)
+            if (FlatDistance(p.transform.position) <= chargeHitRadius && CanReachVertically(p.transform.position))
             {
                 chargeHits.Add(p);
                 p.TakeDamage(new DamageInfo { damage = chargeDamage });
@@ -405,7 +411,8 @@ public class CamelAI : ZombieAI
         {
             attackDamageDone = true;
             if (chaseTarget != null && !chaseTarget.IsDowned &&
-                FlatDistance(chaseTarget.transform.position) <= attackRange * 1.3f)
+                FlatDistance(chaseTarget.transform.position) <= attackRange * 1.3f &&
+                CanReachVertically(chaseTarget.transform.position))
             {
                 chaseTarget.TakeDamage(new DamageInfo { damage = attackDamage });
             }
@@ -421,6 +428,12 @@ public class CamelAI : ZombieAI
     }
 
     // ---- Utilitarios
+
+    /// <summary>False se o ponto esta num piso diferente (demasiado acima ou abaixo do camelo).</summary>
+    private bool CanReachVertically(Vector3 point)
+    {
+        return Mathf.Abs(point.y - transform.position.y) <= maxVerticalReach;
+    }
 
     private float FlatDistance(Vector3 point)
     {
