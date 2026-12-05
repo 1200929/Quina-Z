@@ -3,7 +3,37 @@ guid: fa1a36747a587444a829b7fe4ad665d2
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MP5 Mag
+    second: {fileID: 2100000, guid: 55e44837047373f41b291a58010dfd0f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MP5 Part 1
+    second: {fileID: 2100000, guid: 24a0aac7bf99f464db3d8b16a8783173, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MP5 Part 2
+    second: {fileID: 2100000, guid: a3c2e6577e790d8409ecb850d0ff7a07, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MP5 Part 3
+    second: {fileID: 2100000, guid: cbba39a65d9a0b74d81efc0778d94d16, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MP5 Part 4
+    second: {fileID: 2100000, guid: 2c1cbe4d9bb7cc149a0bc7b6c179bed4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: arms.001
+    second: {fileID: 2100000, guid: 5816237fcd33ef548bf7c19cc786914d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
