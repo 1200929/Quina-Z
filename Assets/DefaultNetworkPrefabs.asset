@@ -230,7 +230,11 @@ MonoBehaviour:
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
+<<<<<<< Updated upstream
     Prefab: {fileID: 1482232801701855416, guid: 1d9c9902ec8cec74b81091ee7d709715, type: 3}
+=======
+    Prefab: {fileID: 2607550574637162052, guid: e7bb1b224fb975c4f984c03509023d93, type: 3}
+>>>>>>> Stashed changes
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}

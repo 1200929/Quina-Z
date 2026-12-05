@@ -7,3 +7,10 @@ https://texturelabs.org/textures/fabric_168/
 https://texturelabs.org/textures/fabric_187/
 https://texturelabs.org/textures/fabric_186/
 https://texturelabs.org/textures/fabric_130/
+
+zombie_moor_armored
+https://texturelabs.org/textures/metal_284/
+https://texturelabs.org/textures/fabric_168/
+https://texture.ninja/category/Metal/41?texture=metal+%282%29.jpg
+https://texturelabs.org/textures/fabric_186/
+https://texturelabs.org/textures/fabric_130/
