@@ -153,6 +153,9 @@ public abstract class Weapon : NetworkBehaviour
                 if (layer >= 0) mask &= ~(1 << layer);
             }
         }
+        int playerBlocker = LayerMask.NameToLayer("PlayerBlocker");
+        if (playerBlocker >= 0) mask &= ~(1 << playerBlocker);
+        
         return mask;
     }
 

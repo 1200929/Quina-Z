@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 9097153634065415851}
   - component: {fileID: 6422896742380304704}
   m_Layer: 0
-  m_Name: BuyableDoor_Spawn
+  m_Name: BuyableDoor_CastleLower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -34,8 +34,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 205831105773149585}
   - {fileID: 8791406081599777893}
+  - {fileID: 7199532582245171832}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8175657859792818647
@@ -78,9 +78,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuyableDoor
   ShowTopMostFoldoutHeaderGroup: 1
-  cost: 750
-  doorName: Tower Door
-  animator: {fileID: 7835954143605044581}
+  cost: 3500
+  doorName: Castle Lower Door
+  animator: {fileID: 4391241487245676226}
   blocker: {fileID: 9214774304572073861}
   navObstacle: {fileID: 9097153634065415851}
 --- !u!65 &7210008990614939589
@@ -102,8 +102,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 4.700119, y: 5.320608, z: 3.3102188}
-  m_Center: {x: 0.077962875, y: 2.160304, z: -1.1551094}
+  m_Size: {x: 2.1915493, y: 6.0443363, z: 6.3269577}
+  m_Center: {x: 0.13452053, y: 2.910079, z: 2.1959724}
 --- !u!208 &9097153634065415851
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -114,11 +114,11 @@ NavMeshObstacle:
   m_Enabled: 1
   serializedVersion: 3
   m_Shape: 1
-  m_Extents: {x: 0.5, y: 0.5, z: 0.5}
+  m_Extents: {x: 0.841751, y: 3.159461, z: 2.503277}
   m_MoveThreshold: 0.1
   m_Carve: 1
   m_CarveOnlyStationary: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: -0.03190231, y: 3.08796, z: 2.134266}
   m_TimeToStationary: 0.5
 --- !u!114 &6422896742380304704
 MonoBehaviour:
@@ -191,9 +191,9 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.9863205, y: 4.356268, z: 0.9684677}
-  m_Center: {x: 0.16488647, y: 1.678134, z: -2.3094063}
---- !u!1001 &383363634025790074
+  m_Size: {x: 1.6835022, y: 6.318922, z: 5.0065536}
+  m_Center: {x: -0.031902313, y: 3.0879602, z: 2.134266}
+--- !u!1001 &7233724109252617619
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -201,79 +201,91 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 174243066887550167}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
       propertyPath: m_LocalRotation.y
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+    - target: {fileID: 919132149155446097, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
       propertyPath: m_Name
-      value: DoubleDoor_Spawn
+      value: medievalDoor
+      objectReference: {fileID: 0}
+    - target: {fileID: 5279464722987525784, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5279464722987525784, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5279464722987525784, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7835954143605044581}
-  m_SourcePrefab: {fileID: 100100000, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
---- !u!4 &205831105773149585 stripped
+      addedObject: {fileID: 4391241487245676226}
+  m_SourcePrefab: {fileID: 100100000, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
+--- !u!4 &7199532582245171832 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
-  m_PrefabInstance: {fileID: 383363634025790074}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
+  m_PrefabInstance: {fileID: 7233724109252617619}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &689212235064919851 stripped
+--- !u!1 &7539641578883864770 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
-  m_PrefabInstance: {fileID: 383363634025790074}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5e2a05a543a9da44686c656d8bf3693e, type: 3}
+  m_PrefabInstance: {fileID: 7233724109252617619}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &7835954143605044581
+--- !u!95 &4391241487245676226
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 689212235064919851}
+  m_GameObject: {fileID: 7539641578883864770}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8f935801989a0704aa85967b74cb5b70, type: 2}
+  m_Controller: {fileID: 9100000, guid: 68139d9b922f3a14298cb367eded849d, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

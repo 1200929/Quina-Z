@@ -5,13 +5,13 @@ using UnityEngine.UI;
 using TMPro;
 
 /// <summary>
-/// Menu de escolha de perk + contador + lista de perks (TAB). Poe este script no CANVAS (como o GameOverScreen).
+/// Menu de escolha de perk + contador + lista de perks e itens (TAB). Poe este script no CANVAS (como o GameOverScreen).
 /// O interface é criado por código: não precisas de montar nada na cena.
 ///
 ///  - No fim de cada ronda aparecem 3 cartas (icone, "Nome Lvl N", bonus atual e bonus depois de escolher).
 ///    Também se pode escolher com as teclas 1, 2 e 3.
 ///  - Um contador no meio, no topo do ecra, mostra quanto tempo falta para a próxima ronda.
-///  - Segurar TAB, a qualquer altura, mostra os perks que tens.
+///  - Segurar TAB, a qualquer altura, mostra os perks que tens (à esquerda) e os itens da equipa (em baixo).
 /// </summary>
 public class PerkMenu : MonoBehaviour
 {
@@ -25,6 +25,15 @@ public class PerkMenu : MonoBehaviour
     public Color accentColor = new Color(1f, 0.78f, 0.3f, 1f);
     public Vector2 cardSize = new Vector2(280f, 400f);
     public float iconSize = 150f;
+
+    [Header("Inventário (TAB)")]
+    [Tooltip("Ícone todo preto: a equipa ainda não tem a chave.")]
+    public Sprite keyLockedIcon;
+    [Tooltip("Ícone castanho com contorno: a equipa já tem a chave.")]
+    public Sprite keyOwnedIcon;
+    public Color itemBoxColor = new Color(0.35f, 0.35f, 0.35f, 0.9f); // caixa cinzenta
+
+    private Image keyImage;
 
     private class PerkRow
     {
@@ -50,8 +59,9 @@ public class PerkMenu : MonoBehaviour
     private bool selectionActive;   // da abertura até ao fecho enviado pelo servidor
     private float closeAt;
 
-    // Lista de perks (TAB)
+    // Lista de perks e itens (TAB)
     private GameObject tabPanel;
+    private GameObject itemsPanel;
     private TextMeshProUGUI tabEmptyText;
     private PerkRow[] tabRows = new PerkRow[0];
 
@@ -61,6 +71,7 @@ public class PerkMenu : MonoBehaviour
         panel.SetActive(false);
         countdownText.gameObject.SetActive(false);
         tabPanel.SetActive(false);
+        itemsPanel.SetActive(false);
         IsOpen = false;
     }
 
@@ -217,7 +228,7 @@ public class PerkMenu : MonoBehaviour
 
     private static string Format(float bonus) => $"+{bonus * 100f:0.#}%";
 
-    // ---------------------------------------------------------------- Lista de perks (TAB)
+    // ---------------------------------------------------------------- Lista de perks e itens (TAB)
     private void HandleTabList()
     {
         var kb = Keyboard.current;
@@ -227,11 +238,17 @@ public class PerkMenu : MonoBehaviour
         {
             RefreshTabList();
             tabPanel.SetActive(true);
+            itemsPanel.SetActive(true);
         }
         else if (!held && tabPanel.activeSelf)
         {
             tabPanel.SetActive(false);
+            itemsPanel.SetActive(false);
         }
+
+        // Troca o ícone enquanto o TAB está aberto (se alguém apanhar a chave nesse momento, muda logo)
+        if (itemsPanel.activeSelf && keyImage != null)
+            keyImage.sprite = KeyPickup.TeamHasKey ? keyOwnedIcon : keyLockedIcon;
     }
 
     private void RefreshTabList()
@@ -374,6 +391,61 @@ public class PerkMenu : MonoBehaviour
         tabEmptyText.alignment = TextAlignmentOptions.MidlineLeft;
         tabEmptyText.textWrappingMode = TextWrappingModes.NoWrap;
         tabEmptyText.raycastTarget = false;
+
+        // ---- Menu de itens (TAB): em baixo, ao centro, separado dos perks
+        itemsPanel = new GameObject("ItemsPanel", typeof(RectTransform), typeof(Image),
+                                    typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
+        itemsPanel.transform.SetParent(canvas.transform, false);
+        var itemsRt = (RectTransform)itemsPanel.transform;
+        itemsRt.anchorMin = itemsRt.anchorMax = itemsRt.pivot = new Vector2(0.5f, 0f); // centro, em baixo
+        itemsRt.anchoredPosition = new Vector2(0f, 50f);   // 50 px acima do fundo do ecrã
+        var itemsImage = itemsPanel.GetComponent<Image>();
+        itemsImage.color = new Color(0f, 0f, 0f, 0.72f);   // mesmo fundo do painel dos perks
+        itemsImage.raycastTarget = false;
+        var itemsLayout = itemsPanel.GetComponent<VerticalLayoutGroup>();
+        itemsLayout.padding = new RectOffset(20, 20, 16, 16);
+        itemsLayout.spacing = 10f;
+        itemsLayout.childAlignment = TextAnchor.UpperCenter;
+        itemsLayout.childControlWidth = itemsLayout.childControlHeight = true;
+        itemsLayout.childForceExpandWidth = itemsLayout.childForceExpandHeight = false;
+        var itemsFitter = itemsPanel.GetComponent<ContentSizeFitter>();
+        itemsFitter.horizontalFit = itemsFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        var itemsTitle = MakeText(itemsPanel.transform, "Title", "ITEMS", 28, accentColor);
+        itemsTitle.fontStyle = FontStyles.Bold;
+        itemsTitle.textWrappingMode = TextWrappingModes.NoWrap;
+        itemsTitle.raycastTarget = false;
+
+        // ---- Caixa cinzenta "Key", dentro do menu de itens
+        var keyBox = new GameObject("KeyBox", typeof(RectTransform), typeof(Image),
+                                    typeof(VerticalLayoutGroup), typeof(LayoutElement));
+        keyBox.transform.SetParent(itemsPanel.transform, false);
+
+        var boxImage = keyBox.GetComponent<Image>();
+        boxImage.color = itemBoxColor;                      // caixa cinzenta
+        boxImage.raycastTarget = false;
+        var boxLayout = keyBox.GetComponent<VerticalLayoutGroup>();
+        boxLayout.padding = new RectOffset(10, 10, 6, 10);
+        boxLayout.spacing = 4f;
+        boxLayout.childAlignment = TextAnchor.UpperCenter;
+        boxLayout.childControlWidth = boxLayout.childControlHeight = true;
+        boxLayout.childForceExpandWidth = boxLayout.childForceExpandHeight = false;
+        keyBox.GetComponent<LayoutElement>().preferredWidth = 110f;
+
+        var keyTitle = MakeText(keyBox.transform, "Title", "Key", 22, Color.white);
+        keyTitle.fontStyle = FontStyles.Bold;
+        keyTitle.textWrappingMode = TextWrappingModes.NoWrap;
+        keyTitle.raycastTarget = false;
+
+        var keyIconGo = new GameObject("Icon", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+        keyIconGo.transform.SetParent(keyBox.transform, false);
+        keyImage = keyIconGo.GetComponent<Image>();
+        keyImage.sprite = keyLockedIcon;   // começa sem chave
+        keyImage.color = Color.white;      // branco = mostra o PNG com as cores originais
+        keyImage.preserveAspect = true;
+        keyImage.raycastTarget = false;
+        var keyIconLe = keyIconGo.GetComponent<LayoutElement>();
+        keyIconLe.preferredWidth = keyIconLe.preferredHeight = 64f;
     }
 
     private Button BuildCard(Transform parent, int slot)

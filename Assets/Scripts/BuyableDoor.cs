@@ -9,9 +9,13 @@ public class BuyableDoor : NetworkBehaviour
     public int cost = 750;
     public string doorName = "Door";
 
+    [Header("Chave")]
+    [Tooltip("Se estiver ligado, a porta só pode ser comprada depois de alguém da equipa apanhar a chave.")]
+    public bool requiresKey = false;
+
     [Header("References")]
-    public Animator animator;        
-    public Collider blocker;        
+    public Animator animator;
+    public Collider blocker;
     public NavMeshObstacle navObstacle;
 
     private NetworkVariable<bool> isOpen = new NetworkVariable<bool>(false);
@@ -20,6 +24,10 @@ public class BuyableDoor : NetworkBehaviour
 
     private bool isLocalPlayerNearby;
     private LocalPlayerHUD localHUD;
+    private bool promptShowedKey; // o aviso que está no ecrã já é o "com chave"?
+
+    /// <summary>True se a porta não precisa de chave, ou se a equipa já a tem.</summary>
+    private bool HasRequiredKey => !requiresKey || KeyPickup.TeamHasKey;
 
     public override void OnNetworkSpawn()
     {
@@ -49,6 +57,18 @@ public class BuyableDoor : NetworkBehaviour
         isLocalPlayerNearby = false;
     }
 
+    // ---------------------------------------------------------------- Aviso no ecrã
+    private void ShowPrompt()
+    {
+        if (localHUD == null) return;
+
+        promptShowedKey = HasRequiredKey;
+        if (promptShowedKey)
+            localHUD.ShowPrompt($"Press [F] to open {doorName} [{cost}]");
+        else
+            localHUD.ShowPrompt($"{doorName} is locked. Find the Key");
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (isOpen.Value) return;
@@ -57,7 +77,7 @@ public class BuyableDoor : NetworkBehaviour
         {
             isLocalPlayerNearby = true;
             localHUD = FindAnyObjectByType<LocalPlayerHUD>();
-            if (localHUD != null) localHUD.ShowPrompt($"Press [F] to open {doorName} [{cost}]");
+            ShowPrompt();
         }
     }
 
@@ -75,15 +95,19 @@ public class BuyableDoor : NetworkBehaviour
     {
         if (!isLocalPlayerNearby || isOpen.Value) return;
 
+        // Alguém apanhou a chave enquanto estás à porta: o aviso muda logo
+        if (promptShowedKey != HasRequiredKey) ShowPrompt();
+
         var kb = Keyboard.current;
-        if (kb != null && kb.fKey.wasPressedThisFrame)
+        if (kb != null && kb.fKey.wasPressedThisFrame && HasRequiredKey)
             RequestOpenServerRpc(NetworkManager.Singleton.LocalClientId);
     }
 
     [Rpc(SendTo.Server)]
     private void RequestOpenServerRpc(ulong clientId)
     {
-        if (isOpen.Value) return; // two players pressed at the same time
+        if (isOpen.Value) return;          // two players pressed at the same time
+        if (!HasRequiredKey) return;       // o servidor confirma: sem chave não abre
 
         if (NetworkManager.Singleton.ConnectedClients.TryGetValue(clientId, out NetworkClient client))
         {
