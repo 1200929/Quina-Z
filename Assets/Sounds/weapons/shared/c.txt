@@ -12,5 +12,10 @@ A submachine gun being dropped on the floor // very metallic sounding // 3 takes
 
 explosion_big
 Small Explosion.wav by ryansnook -- https://freesound.org/s/110115/ -- License: Attribution NonCommercial 4.0
+Explosion_002.mp3 by cydon -- https://freesound.org/s/268556/ -- License: Attribution NonCommercial 4.0
+Sharp Explosion, Lots of Debris.wav by Superex1110 -- https://freesound.org/s/77535/ -- License: Attribution NonCommercial 4.0
 
 explosion_small
+Explosion Outdoors (Medium) by EvanBoyerman -- https://freesound.org/s/753843/ -- License: Attribution 4.0
+Firecracker Explosion by unfa -- https://freesound.org/s/609588/ -- License: Creative Commons 0
+Explosion 1.wav by theplax -- https://freesound.org/s/560580/ -- License: Attribution 4.0

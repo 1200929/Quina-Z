@@ -47,10 +47,10 @@ MonoBehaviour:
   minHitSoundSpeed: 1.5
   explosionTrigger: 2
   fuseTime: 3
-  explosionRadius: 3.75
-  explosionDamage: 115
+  explosionRadius: 5.5
+  explosionDamage: 190
   explosionDamageAtEdge: 0.2
-  explosionForce: 700
+  explosionForce: 1000
   explosionNeedsLineOfSight: 1
   startingAmmo: 8
   maxAmmo: 12
