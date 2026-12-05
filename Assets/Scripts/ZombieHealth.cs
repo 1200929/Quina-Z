@@ -59,6 +59,9 @@ public class ZombieHealth : NetworkBehaviour, IDamageable
     public float CurrentHealth { get; private set; }
     public bool IsDead { get; private set; }
 
+    /// <summary>Multiplicador de TODO o dano recebido (so no servidor). 1 = normal. O CamelAI poe >1 enquanto esta atordoado.</summary>
+    [System.NonSerialized] public float damageTakenMultiplier = 1f;
+
     private Rigidbody[] ragdollBodies;
     private float nextBloodTime;
 
@@ -134,7 +137,7 @@ public class ZombieHealth : NetworkBehaviour, IDamageable
         PlayerPerks shooterPerks = info.source != null ? info.source.GetComponentInParent<PlayerPerks>() : null;
         multiplier = headMultiplier * (shooterPerks != null ? shooterPerks.HeadshotDamageMultiplier : 1f);
     }
-    CurrentHealth -= info.damage * multiplier;
+    CurrentHealth -= info.damage * multiplier * damageTakenMultiplier;
     bool kill = CurrentHealth <= 0f;
 
     int pointsEarned = torsoPoints; // Default for now, any part that is not the legs or head is considered the torso for testing purposes.

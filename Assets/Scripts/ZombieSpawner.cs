@@ -18,6 +18,26 @@ public class ZombieSpawner : NetworkBehaviour
     public float perkSelectionTime = 15f;
     public float spawnDelay = 1.5f;
 
+    [Header("Rondas de Camelos")]
+    [Tooltip("Prefab do camelo (tem de estar nos Network Prefabs).")]
+    public GameObject camelPrefab;
+    [Tooltip("Desligado = nunca aparecem camelos.")]
+    public bool enableCamelRounds = true;
+    [Tooltip("Primeira ronda com camelos.")]
+    [Min(1)] public int camelFirstRound = 5;
+    [Tooltip("De quantas em quantas rondas há camelos. 5 com primeira ronda 5 = rondas 5, 10, 15...")]
+    [Min(1)] public int camelRoundInterval = 5;
+    [Tooltip("Camelos = ronda x este valor (arredondado). 1 = ronda 5 tem 5 camelos, ronda 10 tem 10... 0.5 = metade.")]
+    [Min(0f)] public float camelsPerRoundMultiplier = 1f;
+    [Tooltip("Camelos extra somados ao total (pode ser negativo).")]
+    public int camelBonusCount = 0;
+    [Tooltip("Maximo de camelos numa ronda. 0 = sem limite.")]
+    [Min(0)] public int camelMaxPerRound = 0;
+    [Tooltip("Maximo de camelos vivos ao mesmo tempo. 0 = usa o Max Zombies On Map.")]
+    [Min(0)] public int maxCamelsOnMap = 0;
+    [Tooltip("Segundos entre o aparecimento de cada camelo nas rondas de camelos.")]
+    public float camelSpawnDelay = 1.5f;
+
     [Header("Spawn Locations & UI")]
     public Transform[] spawnPoints;
     public TextMeshProUGUI waveText;
@@ -36,6 +56,7 @@ public class ZombieSpawner : NetworkBehaviour
     private NetworkVariable<int> currentWave = new NetworkVariable<int>(0);
 
     private int zombiesLeftToSpawnInWave = 0;
+    private bool isCamelRound = false;
     private float spawnTimer;
     private bool isWaitingForNextWave = false;
     public int CurrentWave => currentWave.Value;
@@ -86,10 +107,13 @@ public class ZombieSpawner : NetworkBehaviour
         }
 
         // Cria zombies ao longo do tempo
-        if (zombiesLeftToSpawnInWave > 0 && activeZombies.Count < maxZombiesOnMap && !isWaitingForNextWave)
+        int mapLimit = (isCamelRound && maxCamelsOnMap > 0) ? maxCamelsOnMap : maxZombiesOnMap;
+        float currentSpawnDelay = isCamelRound ? camelSpawnDelay : spawnDelay;
+
+        if (zombiesLeftToSpawnInWave > 0 && activeZombies.Count < mapLimit && !isWaitingForNextWave)
         {
             spawnTimer += Time.deltaTime;
-            if (spawnTimer >= spawnDelay)
+            if (spawnTimer >= currentSpawnDelay)
             {
                 if (SpawnZombie()) zombiesLeftToSpawnInWave--;
                 spawnTimer = 0f;
@@ -143,14 +167,46 @@ public class ZombieSpawner : NetworkBehaviour
 
         currentWave.Value++;
 
-        int waveIndex = currentWave.Value - 1; // Wave 1 is Index 0
-        if (waveIndex < zombiesPerWave.Length)
-            zombiesLeftToSpawnInWave = zombiesPerWave[waveIndex];
+        isCamelRound = IsCamelRound(currentWave.Value);
+
+        if (isCamelRound)
+        {
+            // Ronda de camelos: so camelos, e o numero vem da ronda (ver "Rondas de Camelos" no Inspector)
+            zombiesLeftToSpawnInWave = GetCamelCount(currentWave.Value);
+        }
         else
-            zombiesLeftToSpawnInWave = zombiesPerWave[zombiesPerWave.Length - 1];
+        {
+            int waveIndex = currentWave.Value - 1; // Wave 1 is Index 0
+            if (waveIndex < zombiesPerWave.Length)
+                zombiesLeftToSpawnInWave = zombiesPerWave[waveIndex];
+            else
+                zombiesLeftToSpawnInWave = zombiesPerWave[zombiesPerWave.Length - 1];
+        }
+
+        spawnTimer = 0f;
 
         PlayRoundSoundRpc(true);
         isWaitingForNextWave = false;
+    }
+
+    /// <summary>True se esta ronda e so de camelos (ex.: 5, 10, 15...).</summary>
+    private bool IsCamelRound(int round)
+    {
+        if (!enableCamelRounds) return false;
+        if (camelPrefab == null)
+        {
+            Debug.LogWarning("ZombieSpawner: 'Camel Prefab' esta vazio, por isso as rondas de camelos vao ter zombies.", this);
+            return false;
+        }
+        if (round < camelFirstRound) return false;
+        return (round - camelFirstRound) % Mathf.Max(1, camelRoundInterval) == 0;
+    }
+
+    private int GetCamelCount(int round)
+    {
+        int count = Mathf.RoundToInt(round * camelsPerRoundMultiplier) + camelBonusCount;
+        if (camelMaxPerRound > 0) count = Mathf.Min(count, camelMaxPerRound);
+        return Mathf.Max(1, count);
     }
 
     private readonly List<ZombieSpawnPoint> candidates = new List<ZombieSpawnPoint>();
@@ -158,7 +214,7 @@ public class ZombieSpawner : NetworkBehaviour
     /// <summary>Cria um zombie num ponto de uma zona ativa. Devolve false se não havia onde o pôr.</summary>
     bool SpawnZombie()
     {
-        if (zombiePrefab == null) return false;
+        if ((isCamelRound ? camelPrefab : zombiePrefab) == null) return false;
 
         ZombieSpawnPoint point = PickSpawnPoint();
         if (point == null) return false;
@@ -169,7 +225,8 @@ public class ZombieSpawner : NetworkBehaviour
         if (NavMesh.SamplePosition(spawnPosition, out NavMeshHit hit, 2f, NavMesh.AllAreas))
             spawnPosition = hit.position;
 
-        GameObject newZombie = Instantiate(zombiePrefab, spawnPosition, point.transform.rotation);
+        GameObject prefab = isCamelRound ? camelPrefab : zombiePrefab;
+        GameObject newZombie = Instantiate(prefab, spawnPosition, point.transform.rotation);
         newZombie.GetComponent<NetworkObject>().Spawn(); // aparece em todos os jogadores
         activeZombies.Add(newZombie);
         return true;
@@ -192,21 +249,18 @@ public class ZombieSpawner : NetworkBehaviour
         // Plano B
         ZombieSpawnPoint best = null;
         float bestDist = float.MaxValue;
-        bool anyUnlocked = false;
         foreach (SpawnZone zone in SpawnZone.All)
         {
             if (!zone.IsUnlocked) continue;
             foreach (ZombieSpawnPoint p in zone.Points)
             {
                 if (p == null || !p.isActiveAndEnabled) continue;
-                anyUnlocked = true;
-                if (!p.IsFarFromPlayers()) continue; // NOVO: nunca em cima de um jogador
                 float d = p.DistanceToClosestPlayer();
                 if (d < bestDist) { bestDist = d; best = p; }
             }
         }
 
-        if (!anyUnlocked)
+        if (best == null)
             Debug.LogWarning("ZombieSpawner: não há nenhuma SpawnZone desbloqueada com pontos na cena.", this);
         return best;
     }

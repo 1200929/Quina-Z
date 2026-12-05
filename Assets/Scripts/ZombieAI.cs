@@ -11,7 +11,7 @@ public class ZombieAI : NetworkBehaviour
     public float attackRange = 2f;
     public float attackCooldown = 1.5f;
 
-    private NavMeshAgent agent;
+    protected NavMeshAgent agent;
     private PlayerHealth target;
     private float nextRetarget;
     private float nextAttackTime;
@@ -28,7 +28,7 @@ public class ZombieAI : NetworkBehaviour
         }
     }
 
-    void Update()
+    protected virtual void Update()
     {
         if (agent == null || !agent.enabled) return;
 
@@ -68,7 +68,7 @@ public class ZombieAI : NetworkBehaviour
     }
 
     /// <summary>Jogador mais próximo que não esteja caído.</summary>
-    private PlayerHealth FindClosestPlayer()
+    protected PlayerHealth FindClosestPlayer()
     {
         PlayerHealth best = null;
         float bestDist = float.MaxValue;

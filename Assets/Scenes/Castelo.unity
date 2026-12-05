@@ -647172,6 +647172,10 @@ PrefabInstance:
       value: 1060751245
       objectReference: {fileID: 0}
     - target: {fileID: 8297864968870495099, guid: 7f248d4561078cd4e919f4e67b640318, type: 3}
+      propertyPath: camelPrefab
+      value: 
+      objectReference: {fileID: 2607550574637162052, guid: 6e11b12fb27a3a544b3b7a5e4ca7581e, type: 3}
+    - target: {fileID: 8297864968870495099, guid: 7f248d4561078cd4e919f4e67b640318, type: 3}
       propertyPath: 'spawnPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 1400903691}
