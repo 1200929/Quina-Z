@@ -9,3 +9,8 @@ ZIPPO LIGHTER HANDLED by DALBA -- https://freesound.org/s/719445/ -- License: At
 
 drop
 A submachine gun being dropped on the floor // very metallic sounding // 3 takes by serøutōnin--deprivəd -- https://freesound.org/s/854494/ -- License: Creative Commons 0
+
+explosion_big
+Small Explosion.wav by ryansnook -- https://freesound.org/s/110115/ -- License: Attribution NonCommercial 4.0
+
+explosion_small

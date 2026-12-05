@@ -425,10 +425,30 @@ public class WeaponFirearm : Weapon
         BulletHoles.Spawn(point, normal);
     }
 
+    [Header("Buracos de bala")]
+    [Tooltip("Escreve na Console o nome do objeto onde cada buraco é criado (ou recusado). Útil para descobrir em que objeto aparece um buraco a flutuar.")]
+    public bool debugBulletHoles = false;
+
     private void SpawnBulletHole(RaycastHit hit)
     {
+        // Só em superfícies fixas: em zombies, camelos, cadáveres e objetos com física o buraco ficava
+        // parado no ar quando o objeto se mexia ou desaparecia.
+        bool fixedSurface = IsFixedSurface(hit.collider);
+        if (debugBulletHoles)
+            Debug.Log($"[BulletHole] {(fixedSurface ? "criado em" : "recusado em")} '{hit.collider.name}' (layer {LayerMask.LayerToName(hit.collider.gameObject.layer)}, rigidbody: {hit.collider.attachedRigidbody != null})", hit.collider);
+        if (!fixedSurface) return;
+
         if (IsSpawned) BulletHoleFxRpc(hit.point, hit.normal);   // todos os jogadores veem
         else BulletHoles.Spawn(hit.point, hit.normal);           // cena de teste sem rede
+    }
+
+    /// <summary>False para tudo o que se mexe ou pode desaparecer: física, zombies, camelos, cadáveres.</summary>
+    private static bool IsFixedSurface(Collider col)
+    {
+        if (col == null) return false;
+        if (col.attachedRigidbody != null) return false;            // ragdolls, cadáveres, caixas com física
+        if (col.GetComponentInParent<ZombieAI>() != null) return false; // qualquer collider de um zombie/camelo vivo
+        return true;
     }
 
     /// <summary>
