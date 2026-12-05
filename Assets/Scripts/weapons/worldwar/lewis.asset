@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3307da69b2220484883eb2787d41eb74, type: 3}
+  m_Name: lewis
+  m_EditorClassIdentifier: Assembly-CSharp::FirearmData
+  weaponName: Lewis Gun
+  icon: {fileID: 21300000, guid: d4031fab38fc07840bf462a7a3063e60, type: 3}
+  damage: 38
+  impactForce: 650
+  movementSpeedMultiplier: 0.8
+  attackSound: {fileID: 8300000, guid: a4d61423197166b49966422b01ff7800, type: 3}
+  drawSound: {fileID: 8300000, guid: 5d007066206434e409494c3c17b6b2ad, type: 3}
+  pellets: 1
+  range: 1000
+  damageAtMaxRange: 0.8
+  falloffStartDistance: 100
+  penetrableLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  maxWallThickness: 2.9
+  wallDamageRetained: 0.8
+  maxTargetPenetrations: 6
+  targetDamageRetained: 0.8
+  fireMode: 1
+  fireRate: 525
+  burstCount: 3
+  burstCooldown: 0.25
+  autoReload: 1
+  lastShotReloadDelay: 0.35
+  magazineSize: 97
+  spareMagazines: 1
+  maxSpareMagazines: 2
+  reloadMode: 0
+  reloadTime: -1
+  shellReloadStartTime: 0.4
+  shellInsertTime: 0.5
+  shellReloadEndTime: 0.4
+  canFireInterruptReload: 1
+  interruptAfterCurrentShell: 1
+  requiresCycling: 0
+  cycleTime: 1
+  autoCycleAfterShot: 1
+  cycleDelayAfterShot: 0.35
+  cycleSound: {fileID: 0}
+  spreadStationary: 1.18
+  spreadMoving: 12
+  spreadWorsenTime: 1
+  spreadRecoverTime: 0.25
+  bloomPerShot: 0.42
+  maxBloom: 3.5
+  bloomRecovery: 2
+  recoilPitchMin: 3
+  recoilPitchMax: 3.5
+  recoilYawMin: -0.5
+  recoilYawMax: 0.5
+  recoilRecoverySpeed: 22
+  recoilRecoveryDelay: 0.15
+  useFireDelay: 0
+  fireDelay: 0.1
+  reloadSound: {fileID: 8300000, guid: 2df80e6f049181d479cf5e761cb80663, type: 3}
+  shellReloadStartSound: {fileID: 0}
+  shellInsertSound: {fileID: 0}
+  shellReloadEndSound: {fileID: 0}
+  emptySound: {fileID: 8300000, guid: 556d4aefdb794aa4d8c1ee7ad9582879, type: 3}
