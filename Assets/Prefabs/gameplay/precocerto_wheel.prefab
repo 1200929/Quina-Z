@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2318855376
+  GlobalObjectIdHash: 2519222256
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -76,13 +76,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrecoCertoWheel
   ShowTopMostFoldoutHeaderGroup: 1
-  medieval:
-  - {fileID: 5712255810809184627, guid: 17e7fa63f19c1ab488c429101edc55de, type: 3}
-  - {fileID: 379392234764328857, guid: 3bed82c808da6854483f67c70cd12f45, type: 3}
-  - {fileID: 6136893295068095737, guid: c79d99e0d8fbdef4a894a3e55a6818d1, type: 3}
-  - {fileID: 5685023107342810759, guid: 56143726dd5eb6748948ac07ae570db1, type: 3}
-  - {fileID: 1965139093139232967, guid: d312a5a48550938419f6c653a18eb62e, type: 3}
-  - {fileID: 1965139093139232967, guid: a811ac46e3b0d80439ab8f92ab50e127, type: 3}
   worldWar:
   - {fileID: -2639498727539546751, guid: 8340f1365a0715c4792256d9cbe3b26c, type: 3}
   - {fileID: -3194035236134611682, guid: 991faa684285729409d4345fdde3958e, type: 3}
@@ -101,7 +94,6 @@ MonoBehaviour:
   - {fileID: 8551582316687321658, guid: f2aeedd71ca74b94f87211c31d533249, type: 3}
   - {fileID: 379392234764328857, guid: 9fbded262fa54ac4a91e8f83d57a5ff0, type: 3}
   - {fileID: 1321515078087972662, guid: 492f65df7532aef449ecbf78648a6ecd, type: 3}
-  cost: 1
   interactPoint: {fileID: 0}
   interactRadius: 3
   prizeTimeout: 0
@@ -157,7 +149,7 @@ MonoBehaviour:
   firstSliceAngle: 0
   invertSliceOrder: 0
   landingJitter: 0.6
-  spinPrompt: 'Prima [F] para girar a Roda [{0}]'
+  spinPromptText: Prima [F] para girar a Roda
   swapPrompt: 'Saiu o {1}! Prima [F] para Trocar Arma: {0}'
   busyPrompt: "A roda est\xE1 a ser usada"
   debugLog: 0

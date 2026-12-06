@@ -3,7 +3,9 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public enum WheelCategory { Medieval, WorldWar, ColdWar, Modern, Mythic }
+// Os valores numéricos são fixos para não estragar o que já está gravado no prefab.
+// O 0 era a categoria Medieval, que foi retirada da roda.
+public enum WheelCategory { WorldWar = 1, ColdWar = 2, Modern = 3, Mythic = 4 }
 
 /// <summary>Uma fatia da roda: o número que lá está escrito e a categoria de armas que lhe corresponde.</summary>
 [System.Serializable]
@@ -82,7 +84,7 @@ public struct WheelSpinData : INetworkSerializable, System.IEquatable<WheelSpinD
 
 /// <summary>
 /// Roda do Preço Certo. Põe este script na raiz do prefab "precocerto_wheel".
-/// O jogador paga <see cref="cost"/> pontos, a roda gira, e para num número (aleatório).
+/// O jogador carrega em [F], a roda gira (de graça), e para num número (aleatório).
 /// Cada número tem uma categoria de armas; sai uma arma à sorte dessa categoria.
 /// Ao interagir outra vez, o jogador que girou troca a arma que tem na mão pelo prémio.
 ///
@@ -93,7 +95,6 @@ public class PrecoCertoWheel : NetworkBehaviour
 {
     // ------------------------------------------------------------------ Armas por categoria
     [Header("Armas por categoria (arrasta os prefabs das armas para aqui)")]
-    public Weapon[] medieval;
     public Weapon[] worldWar;
     public Weapon[] coldWar;
     public Weapon[] modern;
@@ -101,8 +102,7 @@ public class PrecoCertoWheel : NetworkBehaviour
     public Weapon[] mythic;
 
     // ------------------------------------------------------------------ Custo e interação
-    [Header("Custo e interação")]
-    public int cost = 3000;
+    [Header("Interação")]
     [Tooltip("De onde se mede a distância ao jogador. Se vazio, usa a posição deste objeto.")]
     public Transform interactPoint;
     [Tooltip("Distância máxima (em metros) a que o jogador pode interagir com a roda.")]
@@ -141,8 +141,7 @@ public class PrecoCertoWheel : NetworkBehaviour
 
     // ------------------------------------------------------------------ Textos
     [Header("Textos no ecrã")]
-    [Tooltip("{0} = custo")]
-    public string spinPrompt = "Prima [F] para girar a Roda [{0}]";
+    public string spinPromptText = "Prima [F] para girar a Roda";
     [Tooltip("{0} = nome da arma, {1} = número, {2} = categoria")]
     public string swapPrompt = "Saiu o {1}! Prima [F] para Trocar Arma: {0}";
     public string busyPrompt = "A roda está a ser usada";
@@ -240,17 +239,11 @@ public class PrecoCertoWheel : NetworkBehaviour
         if (!TryGetPlayer(sender, out NetworkObject player)) return;
         if (!IsInRange(player.transform.position, 1.5f)) return;
 
-        var points = player.GetComponent<PlayerPoints>();
-        if (points == null) return;
-
-        // Primeiro escolhe-se o prémio e só depois se cobra, para nunca cobrar sem dar nada.
         if (!TryPickPrize(out int slice, out WheelCategory category, out int weaponIndex))
         {
             Debug.LogWarning("[PrecoCertoWheel] Nenhuma categoria tem armas. Arrasta prefabs para as listas no Inspector.", this);
             return;
         }
-
-        if (!points.TrySpendPoints(cost)) return;
 
         spin.Value = BuildSpin(slice);
         resultSlice.Value = slice;
@@ -291,12 +284,12 @@ public class PrecoCertoWheel : NetworkBehaviour
     // ================================================================== Sorteio
     /// <summary>
     /// Todas as fatias têm a mesma probabilidade de sair (a roda é justa). A raridade vem de quantas fatias
-    /// cada categoria ocupa: por defeito Medieval 8, World War 5, Cold War 4, Modern 2, Mythic 1 (de 20).
+    /// cada categoria ocupa: por defeito World War 9, Cold War 7, Modern 3, Mythic 1 (de 20).
     /// Fatias cuja categoria não tem armas são ignoradas.
     /// </summary>
     private bool TryPickPrize(out int slice, out WheelCategory category, out int weaponIndex)
     {
-        slice = -1; category = WheelCategory.Medieval; weaponIndex = -1;
+        slice = -1; category = WheelCategory.WorldWar; weaponIndex = -1;
 
         var eligible = new List<int>();
         for (int i = 0; i < slices.Length; i++)
@@ -320,15 +313,15 @@ public class PrecoCertoWheel : NetworkBehaviour
     {
         WheelSlice s = slices[sliceIndex];
         if (s.number == mythicNumber) return WheelCategory.Mythic;
-        // Mythic só pode sair no número místico
-        return s.category == WheelCategory.Mythic ? WheelCategory.Medieval : s.category;
+        // Mythic só pode sair no número místico. Valores inválidos (ex.: o antigo Medieval = 0) contam como World War.
+        if (s.category == WheelCategory.ColdWar || s.category == WheelCategory.Modern) return s.category;
+        return WheelCategory.WorldWar;
     }
 
     private Weapon[] GetList(WheelCategory c)
     {
         switch (c)
         {
-            case WheelCategory.Medieval: return medieval ?? System.Array.Empty<Weapon>();
             case WheelCategory.WorldWar: return worldWar ?? System.Array.Empty<Weapon>();
             case WheelCategory.ColdWar: return coldWar ?? System.Array.Empty<Weapon>();
             case WheelCategory.Modern: return modern ?? System.Array.Empty<Weapon>();
@@ -416,7 +409,7 @@ public class PrecoCertoWheel : NetworkBehaviour
             switch (state.Value)
             {
                 case WheelState.Idle:
-                    wanted = string.Format(spinPrompt, cost);
+                    wanted = spinPromptText;
                     break;
                 case WheelState.Spinning:
                     wanted = isOwnerOfPrize ? null : busyPrompt;
@@ -486,18 +479,17 @@ public class PrecoCertoWheel : NetworkBehaviour
     private static WheelSlice[] CreateDefaultSlices()
     {
         // 19 fatias normais espalhadas por raridade + o número 20 (Mythic):
-        // Medieval 8, World War 5, Cold War 4, Modern 2.  M=Medieval W=WorldWar C=ColdWar X=Modern
-        const string pattern = "MWMCMWXMWCMWMCWXMCM";
+        // World War 9, Cold War 7, Modern 3.  W=WorldWar C=ColdWar X=Modern
+        const string pattern = "WCXWCWCWXWCWCWCWXCW";
         var result = new WheelSlice[20];
         for (int i = 0; i < 19; i++)
         {
             WheelCategory c;
             switch (pattern[i])
             {
-                case 'W': c = WheelCategory.WorldWar; break;
                 case 'C': c = WheelCategory.ColdWar; break;
                 case 'X': c = WheelCategory.Modern; break;
-                default: c = WheelCategory.Medieval; break;
+                default: c = WheelCategory.WorldWar; break;
             }
             result[i] = new WheelSlice { number = i + 1, category = c };
         }
@@ -507,7 +499,6 @@ public class PrecoCertoWheel : NetworkBehaviour
 
     private void OnValidate()
     {
-        cost = Mathf.Max(0, cost);
         interactRadius = Mathf.Max(0.5f, interactRadius);
         maxSpeed = Mathf.Max(1f, maxSpeed);
         accelerationTime = Mathf.Max(0.1f, accelerationTime);
@@ -543,7 +534,7 @@ public class PrecoCertoWheel : NetworkBehaviour
         MarkDirty();
     }
 
-    /// <summary>Redistribui as categorias pelas fatias por raridade (Medieval > World War > Cold War > Modern), sem mexer no número místico.</summary>
+    /// <summary>Redistribui as categorias pelas fatias por raridade (World War > Cold War > Modern), sem mexer no número místico.</summary>
     [ContextMenu("Redistribuir categorias por raridade")]
     private void RedistributeCategories()
     {
@@ -554,16 +545,17 @@ public class PrecoCertoWheel : NetworkBehaviour
         int m = idx.Count;
         if (m == 0) return;
 
-        // Pesos: Medieval 8, World War 5, Cold War 4, Modern 2 (de 19)
-        float[] weights = { 8f, 5f, 4f, 2f };
-        WheelCategory[] cats = { WheelCategory.Medieval, WheelCategory.WorldWar, WheelCategory.ColdWar, WheelCategory.Modern };
+        // Pesos: World War 9, Cold War 7, Modern 3 (de 19)
+        float[] weights = { 9f, 7f, 3f };
+        WheelCategory[] cats = { WheelCategory.WorldWar, WheelCategory.ColdWar, WheelCategory.Modern };
+        const int n = 3;
         float sum = 19f;
 
         // Maior resto para chegar a m fatias
-        int[] target = new int[4];
-        float[] frac = new float[4];
+        int[] target = new int[n];
+        float[] frac = new float[n];
         int assignedTotal = 0;
-        for (int c = 0; c < 4; c++)
+        for (int c = 0; c < n; c++)
         {
             float exact = weights[c] / sum * m;
             target[c] = Mathf.FloorToInt(exact);
@@ -573,18 +565,18 @@ public class PrecoCertoWheel : NetworkBehaviour
         while (assignedTotal < m)
         {
             int best = 0;
-            for (int c = 1; c < 4; c++) if (frac[c] > frac[best]) best = c;
+            for (int c = 1; c < n; c++) if (frac[c] > frac[best]) best = c;
             target[best]++; frac[best] = -1f; assignedTotal++;
         }
 
         // Espalha: em cada posição escolhe a categoria mais "atrasada", evitando repetir a anterior
-        int[] given = new int[4];
+        int[] given = new int[n];
         int prev = -1;
         for (int p = 0; p < m; p++)
         {
             int best = -1;
             float bestScore = float.MinValue;
-            for (int c = 0; c < 4; c++)
+            for (int c = 0; c < n; c++)
             {
                 if (given[c] >= target[c]) continue;
                 float score = target[c] * (p + 1f) / m - given[c];
