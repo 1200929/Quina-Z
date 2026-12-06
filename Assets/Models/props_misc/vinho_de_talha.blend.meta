@@ -3,7 +3,12 @@ guid: 79d09305757e40c41a934b9bee178de9
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: vinho_de_talha
+    second: {fileID: 2100000, guid: fb83cdc20bb251848a25bc049bd25569, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

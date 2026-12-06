@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: -5564620182999379139}
   - component: {fileID: -1089852650415070719}
   - component: {fileID: 2484102200420193302}
+  - component: {fileID: -6947170576630399117}
   m_Layer: 0
   m_Name: zombie_moor_armored
   m_TagString: Untagged
@@ -73,7 +74,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 2.2
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -163,9 +164,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieHealth
   ShowTopMostFoldoutHeaderGroup: 1
-  maxHealth: 100
+  maxHealth: 250
   headName: spine.005
-  headMultiplier: 2.5
+  headMultiplier: 1.5
   headPoints: 50
   legPoints: 20
   torsoPoints: 10
@@ -237,17 +238,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieAudio
   ShowTopMostFoldoutHeaderGroup: 1
-  footsteps: []
-  footstepVolume: 0.7
+  footsteps:
+  - {fileID: 8300000, guid: 627b9d728c13ddc468b3315088175325, type: 3}
+  - {fileID: 8300000, guid: af7b75d7d061d8148be0005746045427, type: 3}
+  - {fileID: 8300000, guid: 5d0d190d15c12f14a8a4b6cc09a27c6a, type: 3}
+  - {fileID: 8300000, guid: 13afed76ccce9f74eb7b9d9d4f71e2c6, type: 3}
+  - {fileID: 8300000, guid: adb6fd6425e501840b0cbd0c0f0b1257, type: 3}
+  - {fileID: 8300000, guid: 816948e45c53d8d4db471d3ed0babf12, type: 3}
+  footstepVolume: 0.06
   strideLength: 1.5
   footstepPitch: {x: 0.92, y: 1.08}
   footstepMaxDistance: 25
-  pain: []
+  pain:
+  - {fileID: 8300000, guid: db9fd9ee733980a4eb96734e53ef8056, type: 3}
   painVolume: 1
   painCooldown: 0.4
   painChance: 0.6
   painPitch: {x: 0.9, y: 1.1}
   painMaxDistance: 35
+--- !u!114 &-6947170576630399117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2607550574637162052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 617187f791fe6d645a259306b19214ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArmoredZombie
+  animationSpeed: 0.65
 --- !u!1001 &1039161983254922988
 PrefabInstance:
   m_ObjectHideFlags: 0
