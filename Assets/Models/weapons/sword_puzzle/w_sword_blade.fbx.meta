@@ -1,9 +1,14 @@
 fileFormatVersion: 2
-guid: f41a917f448dc74498f06da94f943fcd
+guid: ce1e53e10bd9ef94192375c07fc40ffb
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: sword
+    second: {fileID: 2100000, guid: 3e836d7b095db78489c902950c98cd54, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
