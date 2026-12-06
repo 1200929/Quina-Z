@@ -242,12 +242,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieAudio
   ShowTopMostFoldoutHeaderGroup: 1
-  footsteps: []
+  footsteps:
+  - {fileID: 8300000, guid: 2e76e1c2f05c0e24886d46b3ba8a878f, type: 3}
+  - {fileID: 8300000, guid: ef3894eb8f5407f4c9daebb9a6f528eb, type: 3}
+  - {fileID: 8300000, guid: ddd1680c4cb35a34cb43ead98a77f696, type: 3}
+  - {fileID: 8300000, guid: 11f3259e60f7c5f4a80b9d114de21f9f, type: 3}
   footstepVolume: 0.7
   strideLength: 1.5
   footstepPitch: {x: 0.92, y: 1.08}
   footstepMaxDistance: 25
-  pain: []
+  pain:
+  - {fileID: 8300000, guid: bda7c535bd21ddd4eb507075301809ac, type: 3}
   painVolume: 1
   painCooldown: 0.4
   painChance: 0.6

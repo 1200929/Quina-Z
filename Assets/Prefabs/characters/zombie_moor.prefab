@@ -244,13 +244,13 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 02be38b7e26fcfd4c9436977c04c5b43, type: 3}
   - {fileID: 8300000, guid: 886d69c1cf3866644a49387b6c83c9e8, type: 3}
   - {fileID: 8300000, guid: 967021541c759f94ebe0b545a7c5bfcb, type: 3}
-  footstepVolume: 0.7
+  footstepVolume: 0.55
   strideLength: 1.5
   footstepPitch: {x: 0.92, y: 1.08}
   footstepMaxDistance: 25
   pain:
   - {fileID: 8300000, guid: 5aaacba909c0b07498b4c25ff1b13406, type: 3}
-  painVolume: 1
+  painVolume: 0.7
   painCooldown: 0.4
   painChance: 0.6
   painPitch: {x: 0.9, y: 1.1}
