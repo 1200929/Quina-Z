@@ -64,10 +64,12 @@ public class ZombieHealth : NetworkBehaviour, IDamageable
 
     private Rigidbody[] ragdollBodies;
     private float nextBloodTime;
+    private ZombieAudio zombieAudio;
 
     private void Awake()
     {
         CurrentHealth = maxHealth;
+        zombieAudio = GetComponent<ZombieAudio>();
 
         // Ragdoll bones = Rigidbodies on children. Keep them off while the zombie is alive.
         var found = new System.Collections.Generic.List<Rigidbody>();
@@ -168,6 +170,7 @@ public class ZombieHealth : NetworkBehaviour, IDamageable
     }
 
     if (kill) Die(info);
+    else if (zombieAudio != null) zombieAudio.PlayPain();
     }
 
 // Corre em TODAS as máquinas: salpicos de sangue + manchas nas paredes

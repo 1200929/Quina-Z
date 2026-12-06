@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: -5564620182999379139}
   - component: {fileID: -1089852650415070719}
   - component: {fileID: 1525800159159668885}
+  - component: {fileID: -377027302055575844}
   m_Layer: 0
   m_Name: Camel_Enemy
   m_TagString: Untagged
@@ -95,7 +96,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2353699038
+  GlobalObjectIdHash: 2375341974
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -222,11 +223,36 @@ MonoBehaviour:
   stunStateName: Walk
   stunAnimSpeed: 0
   headButHitPoint: 0.5
+  maxVerticalReach: 2
   enrageHealthFraction: 0.5
   trotSpeed: 5
   rageAttackCooldownMultiplier: 0.6
   rageAttackAnimSpeed: 1.4
   debugLogs: 0
+--- !u!114 &-377027302055575844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2607550574637162052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab352ed26ae4d8346b69994c02ba205b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAudio
+  ShowTopMostFoldoutHeaderGroup: 1
+  footsteps: []
+  footstepVolume: 0.7
+  strideLength: 1.5
+  footstepPitch: {x: 0.92, y: 1.08}
+  footstepMaxDistance: 25
+  pain: []
+  painVolume: 1
+  painCooldown: 0.4
+  painChance: 0.6
+  painPitch: {x: 0.9, y: 1.1}
+  painMaxDistance: 35
 --- !u!1001 &6900981582381325867
 PrefabInstance:
   m_ObjectHideFlags: 0
