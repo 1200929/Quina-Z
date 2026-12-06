@@ -306,17 +306,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAudio
   ShowTopMostFoldoutHeaderGroup: 1
-  footsteps: []
+  footsteps:
+  - {fileID: 8300000, guid: bdb850f57f38fd5449559769300c986f, type: 3}
+  - {fileID: 8300000, guid: b1005b4d48b66514399c285b0e5ea5ca, type: 3}
+  - {fileID: 8300000, guid: 36309217e535a204dbae3018326938cc, type: 3}
+  - {fileID: 8300000, guid: b35598ace0351ad4fa1ef2db53d3bc19, type: 3}
   footstepVolume: 0.5
   strideLength: 1.9
   footstepPitch: {x: 0.95, y: 1.05}
   footstepMaxDistance: 20
-  breathingLoop: {fileID: 0}
+  breathingLoop: {fileID: 8300000, guid: 2adda19116685ae4a95839950bb355e1, type: 3}
   breathingStartFraction: 0.25
-  breathingMinVolume: 0.35
+  breathingMinVolume: 0.55
   breathingMaxVolume: 1
   breathingPitchAtLowest: 1.1
-  breathingFadeTime: 1.2
+  breathingFadeTime: 1.5
 --- !u!1 &2634800420087634411
 GameObject:
   m_ObjectHideFlags: 0
