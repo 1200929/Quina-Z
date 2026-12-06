@@ -311,7 +311,11 @@ MonoBehaviour:
   - {fileID: 8300000, guid: b1005b4d48b66514399c285b0e5ea5ca, type: 3}
   - {fileID: 8300000, guid: 36309217e535a204dbae3018326938cc, type: 3}
   - {fileID: 8300000, guid: b35598ace0351ad4fa1ef2db53d3bc19, type: 3}
+<<<<<<< HEAD
   footstepVolume: 0.27
+=======
+  footstepVolume: 0.094
+>>>>>>> 7d74928d6c4086a46e98becb9d0f614869e4698f
   strideLength: 1.9
   footstepPitch: {x: 0.95, y: 1.05}
   footstepMaxDistance: 20
