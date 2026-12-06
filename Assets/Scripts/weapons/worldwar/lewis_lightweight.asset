@@ -62,7 +62,7 @@ MonoBehaviour:
   recoilPitchMax: 3.1
   recoilYawMin: -0.4
   recoilYawMax: 0.4
-  recoilRecoverySpeed: 23
+  recoilRecoverySpeed: 45
   recoilRecoveryDelay: 0.13
   useFireDelay: 0
   fireDelay: 0.1

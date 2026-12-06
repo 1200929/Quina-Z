@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 0
+  GlobalObjectIdHash: 1469112618
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -107,6 +107,7 @@ MonoBehaviour:
   cycleTag: Cycle
   reloadStartTag: 
   reloadEndTag: 
+  debugBulletHoles: 0
 --- !u!95 &2827530600296814454
 Animator:
   serializedVersion: 7
@@ -185,6 +186,8 @@ PrefabInstance:
     - {fileID: 5866666021909216657, guid: 7dd36140cb44f6749830360e2558ccb5, type: 3}
     m_RemovedGameObjects:
     - {fileID: 65702495048144492, guid: 7dd36140cb44f6749830360e2558ccb5, type: 3}
+    - {fileID: -6512978809813460633, guid: 7dd36140cb44f6749830360e2558ccb5, type: 3}
+    - {fileID: -5021451299441501320, guid: 7dd36140cb44f6749830360e2558ccb5, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7dd36140cb44f6749830360e2558ccb5, type: 3}
