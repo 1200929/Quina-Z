@@ -40,6 +40,12 @@ public class ZombieSpawner : NetworkBehaviour
     [Tooltip("Segundos entre o aparecimento de cada camelo nas rondas de camelos.")]
     public float camelSpawnDelay = 1.5f;
 
+    [Header("Zombies Armored")]
+    [Tooltip("Prefab do zombie armored (tem de estar nos Network Prefabs). Vazio = nunca aparecem.")]
+    public GameObject armoredZombiePrefab;
+    [Tooltip("Fração dos zombies de cada ronda normal que são armored. 0.1 = 10%. Nunca há armored nas rondas de camelos.")]
+    [Range(0f, 1f)] public float armoredFraction = 0.1f;
+
     [Header("Spawn Locations & UI")]
     public Transform[] spawnPoints;
     public TextMeshProUGUI waveText;
@@ -58,6 +64,7 @@ public class ZombieSpawner : NetworkBehaviour
     private NetworkVariable<int> currentWave = new NetworkVariable<int>(0);
 
     private int zombiesLeftToSpawnInWave = 0;
+    private int armoredLeftToSpawnInWave = 0; // quantos dos zombiesLeftToSpawnInWave ainda têm de ser armored
     private bool isCamelRound = false;
     private float spawnTimer;
     private bool isWaitingForNextWave = false;
@@ -175,6 +182,7 @@ public class ZombieSpawner : NetworkBehaviour
         {
             // Ronda de camelos: so camelos, e o numero vem da ronda (ver "Rondas de Camelos" no Inspector)
             zombiesLeftToSpawnInWave = GetCamelCount(currentWave.Value);
+            armoredLeftToSpawnInWave = 0; // camelos: nunca armored
         }
         else
         {
@@ -183,6 +191,11 @@ public class ZombieSpawner : NetworkBehaviour
                 zombiesLeftToSpawnInWave = zombiesPerWave[waveIndex];
             else
                 zombiesLeftToSpawnInWave = zombiesPerWave[zombiesPerWave.Length - 1];
+
+            // 10% (arredondado) dos zombies da ronda são armored; a ordem em que aparecem é sorteada no SpawnZombie
+            armoredLeftToSpawnInWave = armoredZombiePrefab != null
+                ? Mathf.RoundToInt(zombiesLeftToSpawnInWave * armoredFraction)
+                : 0;
         }
 
         spawnTimer = 0f;
@@ -230,9 +243,25 @@ public class ZombieSpawner : NetworkBehaviour
         if (NavMesh.SamplePosition(spawnPosition, out NavMeshHit hit, 2f, NavMesh.AllAreas))
             spawnPosition = hit.position;
 
-        GameObject prefab = isCamelRound ? camelPrefab : zombiePrefab;
+        GameObject prefab;
+        bool armored = false;
+        if (isCamelRound)
+        {
+            prefab = camelPrefab;
+        }
+        else
+        {
+            // Probabilidade = armored que faltam / zombies que faltam: o número por ronda é exato
+            // e a posição dos armored na ronda é aleatória
+            armored = armoredLeftToSpawnInWave > 0 &&
+                      (armoredLeftToSpawnInWave >= zombiesLeftToSpawnInWave ||
+                       Random.value < (float)armoredLeftToSpawnInWave / zombiesLeftToSpawnInWave);
+            prefab = armored ? armoredZombiePrefab : zombiePrefab;
+        }
+
         GameObject newZombie = Instantiate(prefab, spawnPosition, point.transform.rotation);
         newZombie.GetComponent<NetworkObject>().Spawn(); // aparece em todos os jogadores
+        if (armored) armoredLeftToSpawnInWave--;
         activeZombies.Add(newZombie);
         return true;
     }
@@ -283,9 +312,16 @@ public class ZombieSpawner : NetworkBehaviour
             if (Time.time - ai.lostSince < lostTime) continue;              // ainda não chegou aos 8 s
 
             activeZombies.RemoveAt(i);
+            RequeueZombie(zombie);                         // o spawner volta a criá-lo numa zona ativa
             zombie.GetComponent<NetworkObject>().Despawn(); // desaparece em todos, sem contar como kill nem dar pontos
-            zombiesLeftToSpawnInWave++;                    // o spawner volta a criá-lo numa zona ativa
         }
+    }
+
+    /// <summary>Devolve um zombie despawnado à fila de spawn (se era armored, volta a ser armored).</summary>
+    private void RequeueZombie(GameObject zombie)
+    {
+        zombiesLeftToSpawnInWave++;
+        if (zombie.GetComponent<ArmoredZombie>() != null) armoredLeftToSpawnInWave++;
     }
 
     private bool IsLost(GameObject zombie)
@@ -325,8 +361,8 @@ public class ZombieSpawner : NetworkBehaviour
             if (!isInside(zombie.transform.position)) continue;
 
             activeZombies.RemoveAt(i);
+            RequeueZombie(zombie);
             zombie.GetComponent<NetworkObject>().Despawn();
-            zombiesLeftToSpawnInWave++;
             count++;
         }
         return count;
