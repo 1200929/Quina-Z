@@ -190,7 +190,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2179611743
+  GlobalObjectIdHash: 2519222256
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -291,9 +291,9 @@ MonoBehaviour:
   firstSliceAngle: 0
   invertSliceOrder: 0
   landingJitter: 0.6
-  activateClip: {fileID: 0}
-  spinLoopClip: {fileID: 0}
-  stopClip: {fileID: 0}
+  activateClip: {fileID: 8300000, guid: 8eee2db0a26ba9349a24592ad3d7f292, type: 3}
+  spinLoopClip: {fileID: 8300000, guid: 6e634166c7534c740bf62c82bacbba16, type: 3}
+  stopClip: {fileID: 8300000, guid: 5c653c3857bbe1744b691443be592176, type: 3}
   mixerGroup: {fileID: 0}
   activateVolume: 0.8
   spinVolume: 0.6
