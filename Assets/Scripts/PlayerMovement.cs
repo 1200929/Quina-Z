@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -62,6 +63,19 @@ public class PlayerMovement : NetworkBehaviour
     private Vector2 lookInput;
     private float xRotation = 0f;
 
+    [Header("Cheats")]
+    [Tooltip("Ligado = a tecla N liga/desliga o noclip (atravessar paredes, voar, sem HUD).")]
+    public bool allowNoclip = false;
+    [Tooltip("Velocidade a voar em noclip (m/s).")]
+    public float noclipSpeed = 10f;
+    [Tooltip("Multiplicador com Shift esquerdo em noclip.")]
+    public float noclipFastMultiplier = 3f;
+
+    private bool noclip;
+    private readonly List<Camera> hiddenCameras = new List<Camera>();
+        private readonly List<Canvas> hiddenCanvases = new List<Canvas>();
+    public bool IsNoclip => noclip;
+
     private WeaponManager weaponManager;
     private PlayerPerks perks;
     private float MaxStamina => maxStamina * (perks != null ? perks.MaxStaminaMultiplier : 1f);
@@ -99,6 +113,9 @@ public class PlayerMovement : NetworkBehaviour
         {
             inputActions.Player.Disable();
         }
+
+        // Se o script for desligado em noclip (ex: morte), volta tudo ao normal
+        if (noclip) SetNoclip(false);
 
         // Se o jogador morrer a correr, a barra não fica presa no ecrã
         if (staminaHUD != null) staminaHUD.Show(false);
@@ -142,9 +159,101 @@ public class PlayerMovement : NetworkBehaviour
         Weapon activeWeapon = ActiveWeapon;
         if (activeWeapon != null) activeWeapon.IsMoving = moveInput.sqrMagnitude > 0.01f;
 
+        HandleNoclipToggle();
         HandleLook();
+
+        if (noclip)
+        {
+            HandleNoclipMovement();
+            return;
+        }
+
         HandleSprint();
         HandleMovement();
+    }
+
+    // ---------------------------------------------------------------- Noclip (cheat)
+    private void HandleNoclipToggle()
+    {
+        if (!allowNoclip || PerkMenu.IsOpen) return;
+
+        var kb = Keyboard.current;
+        if (kb != null && kb.nKey.wasPressedThisFrame) SetNoclip(!noclip);
+    }
+
+    private void SetNoclip(bool on)
+    {
+        noclip = on;
+
+        // Sem CharacterController o jogador não colide com nada (atravessa paredes)
+        controller.enabled = !on;
+        velocity = Vector3.zero;
+
+        if (on)
+        {
+            isSprinting = false;
+            if (staminaHUD != null) staminaHUD.Show(false);
+
+                        // Esconde todos os canvas do ecrã (HUD, mira, stamina...) e guarda quais eram
+            hiddenCanvases.Clear();
+            foreach (Canvas canvas in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+            {
+                if (!canvas.enabled || !canvas.isRootCanvas) continue;
+                if (canvas.renderMode == RenderMode.WorldSpace) continue; // UI no mundo fica
+                canvas.enabled = false;
+                hiddenCanvases.Add(canvas);
+            }
+
+            hiddenCameras.Clear();
+            Camera mainCam = playerCamera.GetComponent<Camera>();
+            foreach (Camera cam in GetComponentsInChildren<Camera>())
+            {
+                if (cam == mainCam || !cam.enabled) continue;
+                cam.enabled = false;
+                hiddenCameras.Add(cam);
+            }
+
+            // Sem a sombra do próprio corpo no chão
+            SetBodyShadows(false);
+        }
+        else
+        {
+            foreach (Canvas canvas in hiddenCanvases)
+            {
+                if (canvas != null) canvas.enabled = true;
+            }
+            hiddenCanvases.Clear();
+            
+            // Volta a mostrar só os que estavam visíveis antes
+            foreach (Camera cam in hiddenCameras)
+                if (cam != null) cam.enabled = true;
+            hiddenCameras.Clear();
+
+            SetBodyShadows(true);
+
+            // Sem dano de queda por sair do noclip no ar: a queda conta a partir daqui
+            peakY = transform.position.y;
+            wasGrounded = false;
+            coyoteTimer = 0f;
+        }
+    }
+
+    /// <summary>Voar para onde a câmara aponta. Space sobe, Ctrl esquerdo desce, Shift esquerdo mais rápido.</summary>
+    private void HandleNoclipMovement()
+    {
+        var kb = Keyboard.current;
+        Vector3 move = playerCamera.forward * moveInput.y + playerCamera.right * moveInput.x;
+
+        if (kb != null && !PerkMenu.IsOpen)
+        {
+            if (kb.spaceKey.isPressed) move += Vector3.up;
+            if (kb.leftCtrlKey.isPressed) move += Vector3.down;
+        }
+
+        float speed = noclipSpeed;
+        if (kb != null && kb.leftShiftKey.isPressed) speed *= noclipFastMultiplier;
+
+        transform.position += Vector3.ClampMagnitude(move, 1f) * speed * Time.deltaTime;
     }
 
     private void HandleLook()
@@ -302,7 +411,7 @@ public class PlayerMovement : NetworkBehaviour
         var cc = GetComponent<CharacterController>();
         cc.enabled = false;
         transform.SetPositionAndRotation(p.position, p.rotation);
-        cc.enabled = true;
+        cc.enabled = !noclip; // em noclip continua sem colisões
 
         peakY = transform.position.y;
     }
@@ -313,5 +422,14 @@ public class PlayerMovement : NetworkBehaviour
 
         foreach (var r in bodyRoot.GetComponentsInChildren<Renderer>(true))
              r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+    }
+
+    private void SetBodyShadows(bool on)
+    {
+        if (bodyRoot == null) return;
+
+        // Desligar o renderer esconde o corpo E a sombra; ligar volta ao normal (só sombra, ver HideOwnBody)
+        foreach (var r in bodyRoot.GetComponentsInChildren<Renderer>(true))
+            r.enabled = on;
     }
 }
