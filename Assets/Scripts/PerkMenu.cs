@@ -33,7 +33,14 @@ public class PerkMenu : MonoBehaviour
     public Sprite keyOwnedIcon;
     public Color itemBoxColor = new Color(0.35f, 0.35f, 0.35f, 0.9f); // caixa cinzenta
 
+    [Tooltip("Peças da espada, por esta ordem: 0 lâmina, 1 guarda, 2 punho.")]
+    public Sprite[] swordEmptyIcons = new Sprite[3];
+    public Sprite[] swordFullIcons = new Sprite[3];
+
     private Image keyImage;
+
+    private readonly Image[] swordImages = new Image[3];
+    private static readonly string[] SwordPartNames = { "Blade", "Guard", "Handle" };
 
     private class PerkRow
     {
@@ -248,7 +255,13 @@ public class PerkMenu : MonoBehaviour
 
         // Troca o ícone enquanto o TAB está aberto (se alguém apanhar a chave nesse momento, muda logo)
         if (itemsPanel.activeSelf && keyImage != null)
+        {
             keyImage.sprite = KeyPickup.TeamHasKey ? keyOwnedIcon : keyLockedIcon;
+            for (int i = 0; i < swordImages.Length; i++)
+                if (swordImages[i] != null)
+                    swordImages[i].sprite = SwordParts.Has(i) ? swordFullIcons[i] : swordEmptyIcons[i];
+        }
+            
     }
 
     private void RefreshTabList()
@@ -417,35 +430,18 @@ public class PerkMenu : MonoBehaviour
         itemsTitle.raycastTarget = false;
 
         // ---- Caixa cinzenta "Key", dentro do menu de itens
-        var keyBox = new GameObject("KeyBox", typeof(RectTransform), typeof(Image),
-                                    typeof(VerticalLayoutGroup), typeof(LayoutElement));
-        keyBox.transform.SetParent(itemsPanel.transform, false);
+        var itemsRow = new GameObject("ItemsRow", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+        itemsRow.transform.SetParent(itemsPanel.transform, false);
+        var rowLayout = itemsRow.GetComponent<HorizontalLayoutGroup>();
+        rowLayout.spacing = 10f;
+        rowLayout.childAlignment = TextAnchor.UpperCenter;
+        rowLayout.childControlWidth = rowLayout.childControlHeight = true;
+        rowLayout.childForceExpandWidth = rowLayout.childForceExpandHeight = false;
 
-        var boxImage = keyBox.GetComponent<Image>();
-        boxImage.color = itemBoxColor;                      // caixa cinzenta
-        boxImage.raycastTarget = false;
-        var boxLayout = keyBox.GetComponent<VerticalLayoutGroup>();
-        boxLayout.padding = new RectOffset(10, 10, 6, 10);
-        boxLayout.spacing = 4f;
-        boxLayout.childAlignment = TextAnchor.UpperCenter;
-        boxLayout.childControlWidth = boxLayout.childControlHeight = true;
-        boxLayout.childForceExpandWidth = boxLayout.childForceExpandHeight = false;
-        keyBox.GetComponent<LayoutElement>().preferredWidth = 110f;
-
-        var keyTitle = MakeText(keyBox.transform, "Title", "Key", 22, Color.white);
-        keyTitle.fontStyle = FontStyles.Bold;
-        keyTitle.textWrappingMode = TextWrappingModes.NoWrap;
-        keyTitle.raycastTarget = false;
-
-        var keyIconGo = new GameObject("Icon", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
-        keyIconGo.transform.SetParent(keyBox.transform, false);
-        keyImage = keyIconGo.GetComponent<Image>();
-        keyImage.sprite = keyLockedIcon;   // começa sem chave
-        keyImage.color = Color.white;      // branco = mostra o PNG com as cores originais
-        keyImage.preserveAspect = true;
-        keyImage.raycastTarget = false;
-        var keyIconLe = keyIconGo.GetComponent<LayoutElement>();
-        keyIconLe.preferredWidth = keyIconLe.preferredHeight = 64f;
+        keyImage = BuildItemBox(itemsRow.transform, "Key", keyLockedIcon);
+        for (int i = 0; i < swordImages.Length; i++)
+            swordImages[i] = BuildItemBox(itemsRow.transform, SwordPartNames[i],
+                                          i < swordEmptyIcons.Length ? swordEmptyIcons[i] : null);
     }
 
     private Button BuildCard(Transform parent, int slot)
@@ -515,5 +511,40 @@ public class PerkMenu : MonoBehaviour
         text.alignment = TextAlignmentOptions.Center;
         text.textWrappingMode = TextWrappingModes.Normal;
         return text;
+    }
+
+    private Image BuildItemBox(Transform parent, string title, Sprite startIcon)
+    {
+        var box = new GameObject(title + "Box", typeof(RectTransform), typeof(Image),
+                                 typeof(VerticalLayoutGroup), typeof(LayoutElement));
+        box.transform.SetParent(parent, false);
+
+        var boxImage = box.GetComponent<Image>();
+        boxImage.color = itemBoxColor;
+        boxImage.raycastTarget = false;
+        var boxLayout = box.GetComponent<VerticalLayoutGroup>();
+        boxLayout.padding = new RectOffset(10, 10, 6, 10);
+        boxLayout.spacing = 4f;
+        boxLayout.childAlignment = TextAnchor.UpperCenter;
+        boxLayout.childControlWidth = boxLayout.childControlHeight = true;
+        boxLayout.childForceExpandWidth = boxLayout.childForceExpandHeight = false;
+        box.GetComponent<LayoutElement>().preferredWidth = 110f;
+
+        var titleText = MakeText(box.transform, "Title", title, 22, Color.white);
+        titleText.fontStyle = FontStyles.Bold;
+        titleText.textWrappingMode = TextWrappingModes.NoWrap;
+        titleText.raycastTarget = false;
+
+        var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+        iconGo.transform.SetParent(box.transform, false);
+        var icon = iconGo.GetComponent<Image>();
+        icon.sprite = startIcon;
+        icon.color = Color.white;          // mostra o PNG com as cores originais
+        icon.preserveAspect = true;
+        icon.raycastTarget = false;
+        var le = iconGo.GetComponent<LayoutElement>();
+        le.preferredWidth = le.preferredHeight = 64f;
+
+        return icon;
     }
 }
