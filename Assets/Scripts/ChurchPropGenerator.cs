@@ -39,7 +39,8 @@ public struct ChurchPropSpawn : INetworkSerializable, IEquatable<ChurchPropSpawn
 /// <summary>
 /// Geração procedimental do interior da igreja (sala mágica). Quando a porta é comprada, olha para o jogador
 /// que a abriu: pouca munição → mais props de munição, pouca vida → mais medicina, muito tempo de jogo → mais
-/// props "time". Os props aparecem no chão, pendurados nas paredes, em cima de mesas e a flutuar no ar.
+/// props "time". Ao fim de 'openDuration' segundos a igreja fecha: os jogadores lá dentro saem, os zombies
+/// lá dentro são repostos, os props são apagados e a porta fecha (pode voltar a ser comprada).
 /// </summary>
 public class ChurchPropGenerator : NetworkBehaviour
 {
@@ -57,6 +58,26 @@ public class ChurchPropGenerator : NetworkBehaviour
     public float floorHeightTolerance = 0.6f;
     [Tooltip("Espaço livre à volta dos spawn points (zombies e jogadores) que estejam dentro da igreja.")]
     public float spawnPointClearance = 1.5f;
+
+    [Header("Fecho automático")]
+    [Tooltip("Segundos depois de a porta abrir até a igreja fechar.")]
+    public float openDuration = 30f;
+    [Tooltip("Para onde vão os jogadores que estão dentro quando a igreja fecha (um ponto por jogador, em ciclo). Vazio = spawn inicial do mapa.")]
+    public Transform[] exitPoints;
+    [Tooltip("Caixas que contam como 'dentro da igreja' para tirar jogadores e zombies. Vazio = usa as Areas. Põe uma a cobrir a entrada para ninguém ficar preso na porta.")]
+    public BoxCollider[] insideZones;
+    [Tooltip("Vazio = procura sozinho.")]
+    public ZombieSpawner zombieSpawner;
+
+    [Header("Sons")]
+    [Tooltip("Relógio. Toca para TODOS os jogadores enquanto a igreja está aberta (acaba no momento em que fecha).")]
+    public AudioClip clockSound;
+    [Range(0f, 1f)] public float clockVolume = 0.8f;
+    [Tooltip("0 = ouve-se igual em todo o mapa (2D). 1 = só perto da igreja (3D).")]
+    [Range(0f, 1f)] public float clockSpatialBlend = 0f;
+    [Tooltip("Som do teleporte. Só o jogador que é teleportado o ouve.")]
+    public AudioClip teleportSound;
+    [Range(0f, 1f)] public float teleportVolume = 1f;
 
     [Header("Modelos por categoria (arrasta os .fbx / prefabs)")]
     public GameObject[] defaultModels;
@@ -174,15 +195,22 @@ public class ChurchPropGenerator : NetworkBehaviour
 
     // ---------------------------------------------------------------- Estado
     private NetworkList<ChurchPropSpawn> spawns;
+    // Hora do servidor a que a igreja fecha (0 = não está aberta). Todos leem: é o que põe o relógio a tocar.
+    private NetworkVariable<double> closeAt = new NetworkVariable<double>(0);
+
     private List<ModelInfo> models;
     private readonly List<GameObject> spawnedObjects = new List<GameObject>();
     private Transform container;
+    private AudioSource clockSource;   // relógio (todos)
+    private AudioSource localSource;   // sons só deste PC (teleporte)
 
     // Só no servidor
     private System.Random rng;
     private bool generated;
+    private bool closing;
     private ulong pendingClient = ulong.MaxValue;
     private Coroutine waitRoutine;
+    private Coroutine closeRoutine;
     private readonly Dictionary<ulong, double> joinTime = new Dictionary<ulong, double>();
     private readonly List<Placed> floorPlaced = new List<Placed>();
     private readonly List<Footprint> wallPlaced = new List<Footprint>();
@@ -196,15 +224,37 @@ public class ChurchPropGenerator : NetworkBehaviour
     {
         spawns = new NetworkList<ChurchPropSpawn>();
 
-        // As caixas servem só para desenhar a área no editor: não podem bloquear balas nem jogadores
-        if (areas != null) foreach (var b in areas) if (b != null) b.enabled = false;
-        if (exclusionZones != null) foreach (var b in exclusionZones) if (b != null) b.enabled = false;
+        // As caixas servem só para desenhar no editor: não podem bloquear balas nem jogadores
+        DisableBoxes(areas);
+        DisableBoxes(exclusionZones);
+        DisableBoxes(insideZones);
+
+        // Fontes de som criadas aqui, para não teres de adicionar nada no Inspector
+        clockSource = gameObject.AddComponent<AudioSource>();
+        clockSource.playOnAwake = false;
+        clockSource.loop = false;
+        clockSource.clip = clockSound;
+        clockSource.volume = clockVolume;
+        clockSource.spatialBlend = clockSpatialBlend;
+
+        localSource = gameObject.AddComponent<AudioSource>();
+        localSource.playOnAwake = false;
+        localSource.spatialBlend = 0f; // 2D: só quem foi teleportado, ouve-se "dentro da cabeça"
+    }
+
+    private static void DisableBoxes(BoxCollider[] boxes)
+    {
+        if (boxes == null) return;
+        foreach (var b in boxes) if (b != null) b.enabled = false;
     }
 
     public override void OnNetworkSpawn()
     {
         spawns.OnListChanged += OnSpawnsChanged;
         RebuildAll(); // quem entra a meio vê logo os props
+
+        closeAt.OnValueChanged += OnCloseAtChanged;
+        UpdateClock(closeAt.Value); // quem entra a meio ouve o relógio a partir do sítio certo
 
         if (IsServer)
         {
@@ -214,12 +264,16 @@ public class ChurchPropGenerator : NetworkBehaviour
             if (door != null) door.OpenedByServer += OnDoorOpened;
             else Debug.LogWarning("[ChurchProps] Falta ligar a porta (campo Door).", this);
             generated = spawns.Count > 0;
+            if (zombieSpawner == null) zombieSpawner = FindAnyObjectByType<ZombieSpawner>();
         }
     }
 
     public override void OnNetworkDespawn()
     {
         spawns.OnListChanged -= OnSpawnsChanged;
+        closeAt.OnValueChanged -= OnCloseAtChanged;
+        if (clockSource != null) clockSource.Stop();
+
         if (IsServer)
         {
             if (NetworkManager != null) NetworkManager.OnClientConnectedCallback -= OnClientConnected;
@@ -230,10 +284,44 @@ public class ChurchPropGenerator : NetworkBehaviour
 
     private void OnClientConnected(ulong clientId) => joinTime[clientId] = NetworkManager.ServerTime.Time;
 
-    // ---------------------------------------------------------------- Input do jogador
+    // ---------------------------------------------------------------- Relógio (todos os PCs)
+    private void OnCloseAtChanged(double oldValue, double newValue) => UpdateClock(newValue);
+
+    /// <summary>Começa/para o relógio. O fim do som fica alinhado com o momento em que a igreja fecha.</summary>
+    private void UpdateClock(double end)
+    {
+        if (clockSource == null) return;
+        clockSource.Stop();
+        if (clockSound == null || end <= 0) return;
+
+        float remaining = (float)(end - NetworkManager.ServerTime.Time);
+        if (remaining <= 0f) return;
+
+        clockSource.clip = clockSound;
+        clockSource.volume = clockVolume;
+        clockSource.spatialBlend = clockSpatialBlend;
+
+        float offset = clockSound.length - remaining; // > 0: já passou tempo (entrou a meio / atraso da rede)
+        if (offset >= 0f)
+        {
+            if (offset >= clockSound.length) return;
+            clockSource.time = offset;
+            clockSource.Play();
+        }
+        else
+        {
+            clockSource.PlayDelayed(-offset); // som mais curto do que o tempo: começa mais tarde para acabar no fecho
+        }
+    }
+
+    // ---------------------------------------------------------------- Porta aberta (servidor)
     private void OnDoorOpened(ulong clientId)
     {
-        if (!IsServer || generated) return;
+        if (!IsServer) return;
+
+        StartCloseTimer();
+
+        if (generated) return;
         generated = true;
 
         if (clientId == NetworkManager.LocalClientId) // foi o host: os dados estão aqui
@@ -248,6 +336,110 @@ public class ChurchPropGenerator : NetworkBehaviour
         waitRoutine = StartCoroutine(WaitForStats(clientId));
     }
 
+    private void StartCloseTimer()
+    {
+        closeAt.Value = NetworkManager.ServerTime.Time + openDuration; // todos os PCs começam o relógio
+        if (closeRoutine != null) StopCoroutine(closeRoutine);
+        closeRoutine = StartCoroutine(CloseWhenTimeIsUp());
+    }
+
+    private IEnumerator CloseWhenTimeIsUp()
+    {
+        while (NetworkManager.ServerTime.Time < closeAt.Value) yield return null;
+        yield return CloseChurch();
+        closeRoutine = null;
+    }
+
+    /// <summary>Fim do tempo: jogadores para fora, zombies repostos, props apagados, porta fechada.</summary>
+    private IEnumerator CloseChurch()
+    {
+        if (closing) yield break;
+        closing = true;
+
+        // Se ainda estava à espera dos dados do jogador, já não interessa
+        pendingClient = ulong.MaxValue;
+        if (waitRoutine != null) { StopCoroutine(waitRoutine); waitRoutine = null; }
+
+        // 1) Jogadores dentro da igreja → pontos de saída
+        int moved = 0;
+        foreach (PlayerHealth player in PlayerHealth.All)
+        {
+            if (player == null || !IsInsideChurch(player.transform.position)) continue;
+
+            Transform exit = PickExitPoint(moved);
+            Vector3 position = exit != null ? exit.position : Vector3.zero;
+            Quaternion rotation = exit != null ? Quaternion.Euler(0f, exit.eulerAngles.y, 0f) : Quaternion.identity;
+
+            // O movimento é do dono (NetworkTransform do jogador): é ele que se teleporta (e ouve o som)
+            TeleportRpc(exit != null, position, rotation, RpcTarget.Single(player.OwnerClientId, RpcTargetUse.Temp));
+            moved++;
+        }
+
+        // 2) Dar tempo ao teleporte antes de fechar a porta (para ninguém ficar dentro do bloqueio)
+        yield return new WaitForSeconds(0.5f);
+
+        // 3) Zombies dentro → desaparecem e voltam a nascer noutra zona (como os perdidos)
+        int recycled = zombieSpawner != null ? zombieSpawner.RecycleZombiesWhere(IsInsideChurch) : 0;
+
+        // 4) Apagar os props em todos os PCs, parar o relógio e fechar a porta
+        int props = spawns.Count;
+        spawns.Clear();
+        generated = false;
+        closeAt.Value = 0;
+        if (door != null) door.CloseServer();
+
+        Debug.Log($"[ChurchProps] Igreja fechou: {moved} jogador(es) movido(s), {recycled} zombie(s) reposto(s), {props} prop(s) apagado(s).", this);
+        closing = false;
+    }
+
+    private Transform PickExitPoint(int index)
+    {
+        if (exitPoints == null || exitPoints.Length == 0) return null;
+        for (int i = 0; i < exitPoints.Length; i++)
+        {
+            Transform t = exitPoints[(index + i) % exitPoints.Length];
+            if (t != null) return t;
+        }
+        return null;
+    }
+
+    /// <summary>Só corre no PC do jogador que é teleportado: move-o e toca o som (só ele ouve).</summary>
+    [Rpc(SendTo.SpecifiedInParams)]
+    private void TeleportRpc(bool useExit, Vector3 position, Quaternion rotation, RpcParams rpcParams)
+    {
+        var nm = NetworkManager.Singleton;
+        var player = nm != null && nm.LocalClient != null ? nm.LocalClient.PlayerObject : null;
+        if (player == null) return;
+
+        if (useExit)
+        {
+            var cc = player.GetComponent<CharacterController>();
+            if (cc != null) cc.enabled = false;
+            player.transform.SetPositionAndRotation(position, rotation);
+            if (cc != null) cc.enabled = true;
+        }
+        else
+        {
+            // Sem pontos de saída: volta ao spawn inicial do mapa
+            var movement = player.GetComponent<PlayerMovement>();
+            if (movement != null) movement.MoveToSpawnPoint();
+        }
+
+        if (teleportSound != null && localSource != null)
+            localSource.PlayOneShot(teleportSound, teleportVolume);
+    }
+
+    /// <summary>Este ponto conta como "dentro da igreja"? (Inside Zones, ou as Areas se estiver vazio)</summary>
+    private bool IsInsideChurch(Vector3 position)
+    {
+        BoxCollider[] zones = insideZones != null && insideZones.Length > 0 ? insideZones : areas;
+        if (zones == null) return false;
+        foreach (var b in zones)
+            if (b != null && InsideBox(b, position)) return true;
+        return false;
+    }
+
+    // ---------------------------------------------------------------- Input do jogador
     [Rpc(SendTo.SpecifiedInParams)]
     private void AskStatsRpc(RpcParams rpcParams)
     {
@@ -357,7 +549,7 @@ public class ChurchPropGenerator : NetworkBehaviour
         int floorCount = 0, floatCount = 0, wallCount = 0, surfaceCount = 0;
 
         // 1) Plano: primeiro os garantidos pelo input, depois aleatórios pelos pesos (-1 = qualquer categoria).
-        //    Baralha-se tudo e os primeiros 'floatingProps' vão para o ar, o resto para o chão.
+        //    Baralha-se tudo e os primeiros vão para o ar, o resto para o chão.
         var plan = new List<int>();
         AddGuaranteed(plan, PropCategory.Ammo, needs.ammo);
         AddGuaranteed(plan, PropCategory.Medicine, needs.medicine);
@@ -1041,7 +1233,17 @@ public class ChurchPropGenerator : NetworkBehaviour
     [ContextMenu("Limpar props (em Play, como host)")]
     private void TestClear()
     {
-        if (IsServer) spawns.Clear();
+        if (!IsServer) return;
+        spawns.Clear();
+        generated = false;
+    }
+
+    [ContextMenu("Fechar a igreja agora (em Play, como host)")]
+    private void TestCloseNow()
+    {
+        if (!IsServer) return;
+        if (closeRoutine != null) { StopCoroutine(closeRoutine); closeRoutine = null; }
+        StartCoroutine(CloseChurch());
     }
 
     private IEnumerator Regenerate(Needs n)
@@ -1056,8 +1258,18 @@ public class ChurchPropGenerator : NetworkBehaviour
     // ---------------------------------------------------------------- Gizmos
     private void OnDrawGizmos()
     {
-        DrawBoxes(areas, new Color(0f, 0.8f, 1f));          // azul = onde pode gerar
-        DrawBoxes(exclusionZones, new Color(1f, 0.2f, 0.2f)); // vermelho = proibido
+        DrawBoxes(areas, new Color(0f, 0.8f, 1f));            // azul = onde pode gerar
+        DrawBoxes(exclusionZones, new Color(1f, 0.2f, 0.2f));   // vermelho = proibido
+        DrawBoxes(insideZones, new Color(1f, 0.85f, 0f));       // amarelo = conta como "dentro"
+
+        if (exitPoints == null) return;
+        Gizmos.color = Color.green;                             // verde = saída dos jogadores
+        foreach (Transform t in exitPoints)
+        {
+            if (t == null) continue;
+            Gizmos.DrawWireSphere(t.position + Vector3.up * 0.5f, 0.5f);
+            Gizmos.DrawRay(t.position + Vector3.up * 0.5f, t.forward * 1.5f);
+        }
     }
 
     private static void DrawBoxes(BoxCollider[] boxes, Color color)

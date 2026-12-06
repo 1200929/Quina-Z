@@ -112517,6 +112517,92 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!1001 &281517689
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 427445350}
+    m_Modifications:
+    - target: {fileID: 1215683609887858828, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1215683609887858828, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 2328964857
+      objectReference: {fileID: 0}
+    - target: {fileID: 1215683609887858828, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1215683609887858828, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2519222256
+      objectReference: {fileID: 0}
+    - target: {fileID: 3349514125949680224, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_Name
+      value: precocerto_wheel
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378078573608526214, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5000001
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378078573608526214, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5000001
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378078573608526214, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 9.93573
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378078573608526214, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378078573608526214, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -12.03804
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378078573608526214, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378078573608526214, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378078573608526214, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378078573608526214, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378078573608526214, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378078573608526214, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378078573608526214, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4d21753340074594290291220b09468c, type: 3}
+--- !u!4 &281517690 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8378078573608526214, guid: 4d21753340074594290291220b09468c, type: 3}
+  m_PrefabInstance: {fileID: 281517689}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &283702900
 GameObject:
   m_ObjectHideFlags: 0
@@ -195491,6 +195577,7 @@ Transform:
   - {fileID: 1635587018}
   - {fileID: 383071078}
   - {fileID: 811566646}
+  - {fileID: 281517690}
   - {fileID: 1711024729}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -210558,6 +210645,37 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &461512624
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 461512625}
+  m_Layer: 0
+  m_Name: ChurchSpawn3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &461512625
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 461512624}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 7.7300005}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1689606382}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &463265533
 GameObject:
   m_ObjectHideFlags: 0
@@ -460024,6 +460142,37 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!1 &1330437216
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1330437217}
+  m_Layer: 0
+  m_Name: ChurchSpawn1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1330437217
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1330437216}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -4.9599996, y: 0, z: 0.5699992}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1689606382}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &1335812237
 Mesh:
   m_ObjectHideFlags: 0
@@ -511626,6 +511775,37 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1596460260
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1596460261}
+  m_Layer: 0
+  m_Name: ChurchSpawn2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1596460261
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596460260}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -4.9600005, y: 0, z: 7.73}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1689606382}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1597328539
 GameObject:
   m_ObjectHideFlags: 0
@@ -534281,6 +534461,41 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1689606381
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1689606382}
+  m_Layer: 0
+  m_Name: ChurchSpawns
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1689606382
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689606381}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -68.64, y: 7.93, z: -34.69}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2011924284}
+  - {fileID: 461512625}
+  - {fileID: 1596460261}
+  - {fileID: 1330437217}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1690269541
 GameObject:
   m_ObjectHideFlags: 0
@@ -538790,6 +539005,7 @@ Transform:
   - {fileID: 1935298515}
   - {fileID: 1228656482}
   - {fileID: 735825279}
+  - {fileID: 1720635231}
   m_Father: {fileID: 427445350}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1711024730
@@ -538845,6 +539061,20 @@ MonoBehaviour:
     m_Bits: 1
   floorHeightTolerance: 0.6
   spawnPointClearance: 1.5
+  openDuration: 30
+  exitPoints:
+  - {fileID: 1330437217}
+  - {fileID: 1596460261}
+  - {fileID: 461512625}
+  - {fileID: 2011924284}
+  insideZones:
+  - {fileID: 1720635232}
+  zombieSpawner: {fileID: 0}
+  clockSound: {fileID: 8300000, guid: d6baf55b3a08d8f4192ddd6e75ca3c9a, type: 3}
+  clockVolume: 0.285
+  clockSpatialBlend: 0
+  teleportSound: {fileID: 8300000, guid: 27190009558d94a4890639616d31fdd7, type: 3}
+  teleportVolume: 0.436
   defaultModels:
   - {fileID: 919132149155446097, guid: a91e87a0a9a3d934994e19f30c6399b2, type: 3}
   - {fileID: 919132149155446097, guid: cf2221e23850cac4cb19a359cc8cda83, type: 3}
@@ -544752,6 +544982,59 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawnPoint
   minPlayerDistance: 9
   spreadRadius: 1
+--- !u!1 &1720635230
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1720635231}
+  - component: {fileID: 1720635232}
+  m_Layer: 0
+  m_Name: Area_Igreja
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1720635231
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720635230}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1711024729}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1720635232
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720635230}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 36.662086, y: 25.290497, z: 29.747543}
+  m_Center: {x: 0.0382576, y: 11.726063, z: -0.37322235}
 --- !u!1 &1721474346
 GameObject:
   m_ObjectHideFlags: 0
@@ -633561,6 +633844,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 9.825043, y: 17.119833, z: 28.856468}
   m_Center: {x: -1.9976654, y: 8.170133, z: -0.48579788}
+--- !u!1 &2011924283
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2011924284}
+  m_Layer: 0
+  m_Name: ChurchSpawn4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2011924284
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011924283}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1689606382}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2012119828
 GameObject:
   m_ObjectHideFlags: 0
@@ -656818,6 +657132,7 @@ SceneRoots:
   - {fileID: 212595422}
   - {fileID: 408523307}
   - {fileID: 965468116}
+  - {fileID: 1689606382}
   - {fileID: 43417758}
   - {fileID: 427445350}
   - {fileID: 335070187}

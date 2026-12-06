@@ -23,15 +23,24 @@ public class BuyableDoor : NetworkBehaviour
 
     public bool IsOpen => isOpen.Value;
 
-    //Só no servidor: avisa quem abriu a porta (para ChurchPropGenerator).
+    /// <summary>Só no servidor: avisa quem abriu a porta (ex: ChurchPropGenerator).</summary>
     public event Action<ulong> OpenedByServer;
 
-    private bool isLocalPlayerNearby;
+    private bool localInTrigger;       // o jogador local está no trigger da porta (aberta ou fechada)
+    private Transform localPlayer;
+    private Collider interactTrigger;  // o trigger desta porta, para confirmar que ainda estás perto
     private LocalPlayerHUD localHUD;
-    private bool promptShowedKey; // o aviso que está no ecrã já é o "com chave"?
+    private bool promptShowing;
+    private bool promptShowedKey;      // o aviso que está no ecrã já é o "com chave"?
 
     /// <summary>True se a porta não precisa de chave, ou se a equipa já a tem.</summary>
     private bool HasRequiredKey => !requiresKey || KeyPickup.TeamHasKey;
+
+    private void Awake()
+    {
+        foreach (Collider c in GetComponentsInChildren<Collider>(true))
+            if (c.isTrigger) { interactTrigger = c; break; }
+    }
 
     public override void OnNetworkSpawn()
     {
@@ -47,23 +56,59 @@ public class BuyableDoor : NetworkBehaviour
     private void OnOpenChanged(bool oldValue, bool newValue)
     {
         if (newValue) ApplyOpen(instant: false);
+        else ApplyClose();
     }
 
     private void ApplyOpen(bool instant)
     {
-        if (instant) animator.Play("DoorsOpen", 0, 1f); // jump straight to the end of the animation
-        else animator.SetTrigger("Open");
+        if (animator != null)
+        {
+            if (instant) animator.Play("DoorsOpen", 0, 1f); // jump straight to the end of the animation
+            else animator.SetTrigger("Open");
+        }
 
         if (blocker != null) blocker.enabled = false;
         if (navObstacle != null) navObstacle.enabled = false;
 
-        if (isLocalPlayerNearby && localHUD != null) localHUD.HidePrompt();
-        isLocalPlayerNearby = false;
+        HidePrompt();
+    }
+
+    private void ApplyClose()
+    {
+        if (animator != null)
+        {
+            if (HasParameter(animator, "Close"))
+            {
+                animator.ResetTrigger("Open");
+                animator.SetTrigger("Close");
+            }
+            else animator.Play("DefaultLocked", 0, 0f); // sem animação de fechar: fecha de repente
+        }
+
+        if (blocker != null) blocker.enabled = true;
+        if (navObstacle != null) navObstacle.enabled = true;
+
+        if (localInTrigger) ShowPrompt(); // quem está à porta pode voltar a comprar
+    }
+
+    /// <summary>Só no servidor: fecha a porta outra vez (volta a poder ser comprada).</summary>
+    public void CloseServer()
+    {
+        if (!IsServer || !isOpen.Value) return;
+        isOpen.Value = false; // syncs to everyone → ApplyClose runs on all
+    }
+
+    private static bool HasParameter(Animator a, string parameterName)
+    {
+        foreach (AnimatorControllerParameter p in a.parameters)
+            if (p.name == parameterName) return true;
+        return false;
     }
 
     // ---------------------------------------------------------------- Aviso no ecrã
     private void ShowPrompt()
     {
+        if (localHUD == null) localHUD = FindAnyObjectByType<LocalPlayerHUD>();
         if (localHUD == null) return;
 
         promptShowedKey = HasRequiredKey;
@@ -71,36 +116,60 @@ public class BuyableDoor : NetworkBehaviour
             localHUD.ShowPrompt($"Press [F] to open {doorName} [{cost}]");
         else
             localHUD.ShowPrompt($"{doorName} is locked. Find the Key");
+        promptShowing = true;
+    }
+
+    private void HidePrompt()
+    {
+        if (promptShowing && localHUD != null) localHUD.HidePrompt();
+        promptShowing = false;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (isOpen.Value) return;
         var weaponManager = other.GetComponentInParent<WeaponManager>();
-        if (weaponManager != null && weaponManager.IsOwner)
-        {
-            isLocalPlayerNearby = true;
-            localHUD = FindAnyObjectByType<LocalPlayerHUD>();
-            ShowPrompt();
-        }
+        if (weaponManager == null || !weaponManager.IsOwner) return;
+
+        localInTrigger = true;
+        localPlayer = weaponManager.transform;
+        if (!isOpen.Value) ShowPrompt();
     }
 
     private void OnTriggerExit(Collider other)
     {
         var weaponManager = other.GetComponentInParent<WeaponManager>();
-        if (weaponManager != null && weaponManager.IsOwner)
-        {
-            isLocalPlayerNearby = false;
-            if (localHUD != null) { localHUD.HidePrompt(); localHUD = null; }
-        }
+        if (weaponManager != null && weaponManager.IsOwner) LeaveTrigger();
+    }
+
+    private void LeaveTrigger()
+    {
+        localInTrigger = false;
+        localPlayer = null;
+        HidePrompt();
+    }
+
+    /// <summary>Se o jogador for teleportado, o OnTriggerExit pode não chegar: confirma pela distância.</summary>
+    private bool StillNear(Vector3 position)
+    {
+        if (interactTrigger == null) return true;
+        Vector3 closest = interactTrigger.ClosestPoint(position);
+        return (closest - position).sqrMagnitude < 1.5f * 1.5f;
     }
 
     private void Update()
     {
-        if (!isLocalPlayerNearby || isOpen.Value) return;
+        if (!localInTrigger) return;
+
+        if (localPlayer == null || !StillNear(localPlayer.position))
+        {
+            LeaveTrigger();
+            return;
+        }
+
+        if (isOpen.Value) return;
 
         // Alguém apanhou a chave enquanto estás à porta: o aviso muda logo
-        if (promptShowedKey != HasRequiredKey) ShowPrompt();
+        if (!promptShowing || promptShowedKey != HasRequiredKey) ShowPrompt();
 
         var kb = Keyboard.current;
         if (kb != null && kb.fKey.wasPressedThisFrame && HasRequiredKey)

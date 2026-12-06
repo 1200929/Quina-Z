@@ -44,7 +44,7 @@ public class ZombieSpawner : NetworkBehaviour
     public Transform[] spawnPoints;
     public TextMeshProUGUI waveText;
 
-    [Header("Zombies perdidos (como no COD)")]
+    [Header("Zombies perdidos/presos")]
     [Tooltip("Mais longe do que isto de TODOS os jogadores = perdido.")]
     public float lostDistance = 45f;
     [Tooltip("Sem caminho até ao jogador e mais longe do que isto = preso (metros).")]
@@ -308,5 +308,27 @@ public class ZombieSpawner : NetworkBehaviour
         return agent != null && agent.enabled && !agent.pathPending
             && agent.pathStatus != NavMeshPathStatus.PathComplete
             && closest > stuckDistance;
+    }
+
+    public int RecycleZombiesWhere(System.Func<Vector3, bool> isInside)
+    {
+        if (!IsServer || isInside == null) return 0;
+
+        int count = 0;
+        for (int i = activeZombies.Count - 1; i >= 0; i--)
+        {
+            GameObject zombie = activeZombies[i];
+            if (zombie == null) { activeZombies.RemoveAt(i); continue; }
+
+            var health = zombie.GetComponent<ZombieHealth>();
+            if (health != null && health.IsDead) continue;      // já morreu: deixa o corpo em paz
+            if (!isInside(zombie.transform.position)) continue;
+
+            activeZombies.RemoveAt(i);
+            zombie.GetComponent<NetworkObject>().Despawn();
+            zombiesLeftToSpawnInWave++;
+            count++;
+        }
+        return count;
     }
 }
