@@ -3,7 +3,12 @@ guid: c9726ed80a691314198f9342bd9b9230
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: table.001
+    second: {fileID: 2100000, guid: 8d04b800dfa68bd46bbc10e3fd26eade, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
@@ -21,6 +22,9 @@ public class BuyableDoor : NetworkBehaviour
     private NetworkVariable<bool> isOpen = new NetworkVariable<bool>(false);
 
     public bool IsOpen => isOpen.Value;
+
+    //Só no servidor: avisa quem abriu a porta (para ChurchPropGenerator).
+    public event Action<ulong> OpenedByServer;
 
     private bool isLocalPlayerNearby;
     private LocalPlayerHUD localHUD;
@@ -113,7 +117,10 @@ public class BuyableDoor : NetworkBehaviour
         {
             var points = client.PlayerObject.GetComponent<PlayerPoints>();
             if (points != null && points.TrySpendPoints(cost))
-                isOpen.Value = true; // syncs to everyone → OnOpenChanged runs on all
+            {
+                isOpen.Value = true;               // syncs to everyone → OnOpenChanged runs on all
+                OpenedByServer?.Invoke(clientId);  // ex: a igreja gera os props para este jogador
+            }
         }
     }
 }
