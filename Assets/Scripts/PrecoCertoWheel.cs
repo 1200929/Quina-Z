@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
 // Os valores numéricos são fixos para não estragar o que já está gravado no prefab.
@@ -139,6 +140,28 @@ public class PrecoCertoWheel : NetworkBehaviour
     [Tooltip("0 = pára sempre no centro da fatia. 1 = pode parar em qualquer ponto da fatia.")]
     [Range(0f, 0.9f)] public float landingJitter = 0.6f;
 
+    // ------------------------------------------------------------------ Som
+    [Header("Som")]
+    [Tooltip("Som tocado uma vez quando a roda é ativada (o jogador carrega em [F] e a roda começa a girar).")]
+    public AudioClip activateClip;
+    [Tooltip("Som em loop enquanto a roda gira. Tem de ser um clip que faça loop sem cortes.")]
+    public AudioClip spinLoopClip;
+    [Tooltip("Som tocado uma vez quando a roda pára.")]
+    public AudioClip stopClip;
+    [Tooltip("Opcional: grupo do AudioMixer (efeitos, ambiente...).")]
+    public AudioMixerGroup mixerGroup;
+    [Range(0f, 1f)] public float activateVolume = 0.8f;
+    [Range(0f, 1f)] public float spinVolume = 0.6f;
+    [Range(0f, 1f)] public float stopVolume = 0.8f;
+    [Tooltip("Até esta distância (metros) o som está ao volume máximo.")]
+    public float soundMinDistance = 2f;
+    [Tooltip("Além desta distância (metros) o som já não se ouve.")]
+    public float soundMaxDistance = 20f;
+    [Tooltip("Se ligado, o som do giro fica mais agudo quanto mais depressa a roda gira (e vai ficando grave ao travar).")]
+    public bool pitchFollowsSpeed = true;
+    [Tooltip("Tom (pitch) do som com a roda quase parada (X) e à velocidade máxima (Y).")]
+    public Vector2 pitchRange = new Vector2(0.6f, 1f);
+
     // ------------------------------------------------------------------ Textos
     [Header("Textos no ecrã")]
     public string spinPromptText = "Prima [F] para girar a Roda";
@@ -168,6 +191,11 @@ public class PrecoCertoWheel : NetworkBehaviour
     private string shownPrompt;
     private float nextRequestTime;
 
+    private AudioSource audioSrc;   // loop do giro
+    private AudioSource sfxSrc;     // sons pontuais (ativar / parar), para não herdarem o pitch do loop
+    private bool wasSpinning;
+    private float lastSoundAngle;
+
     private const float SpinStartDelay = 0.15f; // dá tempo aos clientes de receber o giro antes de começar
 
     // ================================================================== Ciclo de vida
@@ -175,11 +203,16 @@ public class PrecoCertoWheel : NetworkBehaviour
     {
         if (wheelPivot != null)
             baseRotation = hasSavedBase ? savedBaseRotation : wheelPivot.localRotation;
+
+        SetupAudio();
     }
 
     public override void OnNetworkDespawn()
     {
         SetPrompt(null);
+        if (audioSrc != null) audioSrc.Stop();
+        if (sfxSrc != null) sfxSrc.Stop();
+        wasSpinning = false;
     }
 
     private void Update()
@@ -187,6 +220,7 @@ public class PrecoCertoWheel : NetworkBehaviour
         if (!IsSpawned) return;
 
         UpdateWheelVisual();
+        UpdateSound();
         if (IsServer) ServerTick();
         LocalInteraction();
     }
@@ -199,6 +233,71 @@ public class PrecoCertoWheel : NetworkBehaviour
         float angle = spin.Value.AngleAt(NetworkManager.Singleton.ServerTime.Time);
         Vector3 axis = spinAxis.sqrMagnitude > 0.0001f ? spinAxis.normalized : Vector3.forward;
         wheelPivot.localRotation = baseRotation * Quaternion.AngleAxis(angle, axis);
+    }
+
+    // ================================================================== Som
+    private void SetupAudio()
+    {
+        audioSrc = gameObject.AddComponent<AudioSource>();
+        sfxSrc = gameObject.AddComponent<AudioSource>();
+        ConfigureSource(audioSrc);
+        ConfigureSource(sfxSrc);
+    }
+
+    private void ConfigureSource(AudioSource src)
+    {
+        src.playOnAwake = false;
+        src.loop = false;
+        src.spatialBlend = 1f; // som 3D
+        src.rolloffMode = AudioRolloffMode.Linear;
+        src.minDistance = soundMinDistance;
+        src.maxDistance = soundMaxDistance;
+        src.outputAudioMixerGroup = mixerGroup;
+    }
+
+    // Segue o mesmo relógio da animação, por isso o som começa e acaba exatamente com a roda,
+    // em todos os clientes.
+    private void UpdateSound()
+    {
+        if (audioSrc == null || sfxSrc == null) return;
+
+        WheelSpinData data = spin.Value;
+        double now = NetworkManager.Singleton.ServerTime.Time;
+        bool spinning = data.HasSpun && now >= data.startTime && now < data.EndTime;
+
+        if (spinning && !wasSpinning)
+        {
+            lastSoundAngle = data.AngleAt(now);
+
+            // Som de ativação. O limite de 1 s evita que quem entra a meio de um giro o ouça.
+            if (activateClip != null && now - data.startTime < 1.0)
+                sfxSrc.PlayOneShot(activateClip, activateVolume);
+
+            if (spinLoopClip != null)
+            {
+                audioSrc.clip = spinLoopClip;
+                audioSrc.loop = true;
+                audioSrc.volume = spinVolume;
+                audioSrc.pitch = pitchFollowsSpeed ? pitchRange.x : 1f;
+                audioSrc.Play();
+            }
+        }
+        else if (!spinning && wasSpinning)
+        {
+            audioSrc.Stop();
+            audioSrc.loop = false;
+            if (stopClip != null) sfxSrc.PlayOneShot(stopClip, stopVolume);
+        }
+
+        if (spinning && pitchFollowsSpeed && spinLoopClip != null)
+        {
+            float angle = data.AngleAt(now);
+            float speed = Mathf.Abs(angle - lastSoundAngle) / Mathf.Max(Time.deltaTime, 0.0001f);
+            lastSoundAngle = angle;
+            audioSrc.pitch = Mathf.Lerp(pitchRange.x, pitchRange.y, Mathf.Clamp01(speed / Mathf.Max(1f, data.maxSpeed)));
+        }
+
+        wasSpinning = spinning;
     }
 
     // ================================================================== Servidor
@@ -504,6 +603,8 @@ public class PrecoCertoWheel : NetworkBehaviour
         accelerationTime = Mathf.Max(0.1f, accelerationTime);
         constantSpeedTime = Mathf.Max(0f, constantSpeedTime);
         decelerationTime = Mathf.Max(0.5f, decelerationTime);
+        soundMinDistance = Mathf.Max(0.1f, soundMinDistance);
+        soundMaxDistance = Mathf.Max(soundMinDistance + 0.1f, soundMaxDistance);
         if (slices != null && slices.Length > 0) previewSlice = Mathf.Clamp(previewSlice, 0, slices.Length - 1);
     }
 
