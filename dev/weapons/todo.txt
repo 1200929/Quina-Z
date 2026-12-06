@@ -19,22 +19,22 @@ spear
 bow
 scarl
 p08
+lewis gun
 
 //missing sound
 
 //RIGGED
+fabarm stf 12
 
 //MODELS
-lewis gun
-fabarm stf 12
-m79 gl
-crossbow_pistol (crossbow anims)
-dagger
-sword (sword_puzzle anims)
 
 //UP NEXT
 
 //no
+m79 gl
+crossbow_pistol (crossbow anims)
+dagger
+sword (sword_puzzle anims)
 greatsword (puzzle sword anims)
 polearm
 
