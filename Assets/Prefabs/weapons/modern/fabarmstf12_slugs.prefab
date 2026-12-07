@@ -94,7 +94,7 @@ MonoBehaviour:
   fireTrigger: Fire
   drawTag: Draw
   drawEmptyTag: Draw_Empty
-  reloadTag: Reload
+  reloadTag: Reload_Mid
   slotIndex:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
