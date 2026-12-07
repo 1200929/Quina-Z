@@ -202,6 +202,17 @@ MonoBehaviour:
   accentColor: {r: 1, g: 0.78, b: 0.3, a: 1}
   cardSize: {x: 280, y: 400}
   iconSize: 150
+  keyLockedIcon: {fileID: -7342833946566481360, guid: a3e50bc31070bf246893e128f36afbd1, type: 3}
+  keyOwnedIcon: {fileID: 184824083571829807, guid: 949ba0f77044dc84ba01db4151e3d600, type: 3}
+  itemBoxColor: {r: 0.35, g: 0.35, b: 0.35, a: 0.9}
+  swordEmptyIcons:
+  - {fileID: 866152562471179998, guid: 58de97bdab5d6d74a9cf9503c6bc8be3, type: 3}
+  - {fileID: -7581876254495172986, guid: e5540996307919e4c9e47fcff0d79641, type: 3}
+  - {fileID: 8955885174659844690, guid: 0ed5933d0c61d724386a37fad826c619, type: 3}
+  swordFullIcons:
+  - {fileID: -3946329096574417953, guid: 85f433370fa11774c940316452f1886d, type: 3}
+  - {fileID: 8760552335968944284, guid: e6a06349d624a1948b08ed0c54e31f18, type: 3}
+  - {fileID: -6472854853457658580, guid: f3671645883520b47837d79c4d90f91c, type: 3}
   openDelay: 0.5
   fadeDuration: 0.35
 --- !u!1 &756725234038521880
@@ -1820,6 +1831,11 @@ MonoBehaviour:
   surfaceLayers:
     serializedVersion: 2
     m_Bits: 1
+  clipToSurface: 1
+  edgeCheckFraction: 0.5
+  edgeCheckSamples: 8
+  minFitScale: 0.35
+  surfaceTolerance: 0.05
   sizeRange: {x: 0.25, y: 0.6}
   customSpriteSizeRange: {x: 1.2, y: 2.2}
   poolSize: 1.1
@@ -2426,6 +2442,16 @@ MonoBehaviour:
   timeBetweenWaves: 8
   perkSelectionTime: 15
   spawnDelay: 1
+  camelPrefab: {fileID: 0}
+  enableCamelRounds: 1
+  camelFirstRound: 5
+  camelRoundInterval: 5
+  logRoundType: 1
+  camelsPerRoundMultiplier: 1
+  camelBonusCount: 0
+  camelMaxPerRound: 0
+  maxCamelsOnMap: 0
+  camelSpawnDelay: 1.5
   spawnPoints:
   - {fileID: 1135801972207037346}
   waveText: {fileID: 7897312794242495471}
