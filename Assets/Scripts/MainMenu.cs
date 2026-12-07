@@ -20,6 +20,22 @@ public class MainMenu : MonoBehaviour
     [Tooltip("Nome exato da cena de jogo (tem de estar em File > Build Profiles > Scene List).")]
     public string gameSceneName = "Castelo";
 
+    [System.Serializable]
+    public class MapOption
+    {
+        [Tooltip("Texto mostrado no botão do menu.")]
+        public string displayName;
+        [Tooltip("Nome exato da cena (tem de estar em Build Profiles > Scene List).")]
+        public string sceneName;
+    }
+
+    [Tooltip("Mapas que o host pode escolher. O Join usa gameSceneName como cena inicial e o host decide o mapa real.")]
+    public MapOption[] maps =
+    {
+        new MapOption { displayName = "CASTELO",      sceneName = "Castelo" },
+        new MapOption { displayName = "SAMPLE SCENE", sceneName = "SampleScene" },
+    };
+
     [Header("Visual")]
     [Tooltip("Arrasta aqui o QuinaZ_banner.jpg.")]
     public Texture backgroundImage;
@@ -73,6 +89,9 @@ public class MainMenu : MonoBehaviour
     private Button hostButton;
     private Button joinButton;
     private Button modeButton;
+    private Button mapButton;
+    private TMP_Text mapLabel;
+    private int selectedMap;
 
     // Intro
     private static bool introAlreadyPlayed;
@@ -321,6 +340,8 @@ public class MainMenu : MonoBehaviour
         AddLabel(p, "MULTIJOGADOR", 22, accentColor, FontStyles.Bold, 28f);
         modeButton = AddButton(p, "", ToggleMode, ButtonStyle.Secondary);
         modeLabel = modeButton.GetComponentInChildren<TMP_Text>();
+        mapButton = AddButton(p, "", CycleMap, ButtonStyle.Secondary);
+        mapLabel = mapButton.GetComponentInChildren<TMP_Text>();
         hostButton = AddButton(p, "CRIAR JOGO (HOST)", OnHost, ButtonStyle.Primary);
 
         AddSpacer(p, 8f);
@@ -356,6 +377,7 @@ public class MainMenu : MonoBehaviour
         logo.SetActive(introActive);
 
         RefreshMode();
+        RefreshMap();
     }
 
     // ------------------------------------------------------------------ Ações
@@ -381,13 +403,31 @@ public class MainMenu : MonoBehaviour
         addressField.SetTextWithoutNotify(lanMode ? lanIp : onlineCode);
     }
 
+    private string SelectedScene =>
+        (maps != null && maps.Length > 0) ? maps[selectedMap].sceneName : gameSceneName;
+
+    private void CycleMap()
+    {
+        if (maps == null || maps.Length == 0) return;
+        selectedMap = (selectedMap + 1) % maps.Length;
+        RefreshMap();
+    }
+
+    private void RefreshMap()
+    {
+        if (mapLabel == null) return;
+        mapLabel.text = (maps != null && maps.Length > 0)
+            ? "MAPA: " + maps[selectedMap].displayName
+            : "MAPA: " + gameSceneName;
+    }
+
     private void OnHost()
     {
         if (loading) return;
         SaveName(nameField.text);
         MenuLaunch.Mode = lanMode ? LaunchMode.HostLan : LaunchMode.HostOnline;
         MenuLaunch.Address = "";
-        LoadGame();
+        LoadGame(SelectedScene);
     }
 
     private void OnJoin()
@@ -404,17 +444,18 @@ public class MainMenu : MonoBehaviour
 
         MenuLaunch.Mode = lanMode ? LaunchMode.JoinLan : LaunchMode.JoinOnline;
         MenuLaunch.Address = address;
-        LoadGame();
+        LoadGame(gameSceneName);
     }
 
-    private void LoadGame()
+    private void LoadGame(string sceneName)
     {
         loading = true;
         hostButton.interactable = false;
         joinButton.interactable = false;
         modeButton.interactable = false;
+        mapButton.interactable = false;
         SetStatus("A carregar...", false);
-        LoadingScreen.Load(gameSceneName, loadingImage, font);
+        LoadingScreen.Load(sceneName, loadingImage, font);
     }
 
     private void OnQuit()
