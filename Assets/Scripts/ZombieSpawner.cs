@@ -46,6 +46,12 @@ public class ZombieSpawner : NetworkBehaviour
     [Tooltip("Fração dos zombies de cada ronda normal que são armored. 0.1 = 10%. Nunca há armored nas rondas de camelos.")]
     [Range(0f, 1f)] public float armoredFraction = 0.1f;
 
+    [Header("Zombies Crawler")]
+    [Tooltip("Prefab do zombie crawler (tem de estar nos Network Prefabs). Vazio = nunca aparecem.")]
+    public GameObject crawlerZombiePrefab;
+    [Tooltip("Fração dos zombies de cada ronda normal que são crawlers. 0.2 = 20%. Nunca há crawlers nas rondas de camelos.")]
+    [Range(0f, 1f)] public float crawlerFraction = 0.2f;
+
     [Header("Spawn Locations & UI")]
     public Transform[] spawnPoints;
     public TextMeshProUGUI waveText;
@@ -65,6 +71,7 @@ public class ZombieSpawner : NetworkBehaviour
 
     private int zombiesLeftToSpawnInWave = 0;
     private int armoredLeftToSpawnInWave = 0; // quantos dos zombiesLeftToSpawnInWave ainda têm de ser armored
+    private int crawlersLeftToSpawnInWave = 0; // quantos dos zombiesLeftToSpawnInWave ainda têm de ser crawlers
     private bool isCamelRound = false;
     private float spawnTimer;
     private bool isWaitingForNextWave = false;
@@ -182,7 +189,8 @@ public class ZombieSpawner : NetworkBehaviour
         {
             // Ronda de camelos: so camelos, e o numero vem da ronda (ver "Rondas de Camelos" no Inspector)
             zombiesLeftToSpawnInWave = GetCamelCount(currentWave.Value);
-            armoredLeftToSpawnInWave = 0; // camelos: nunca armored
+            armoredLeftToSpawnInWave = 0;  // camelos: nunca armored
+            crawlersLeftToSpawnInWave = 0; // nem crawlers
         }
         else
         {
@@ -192,9 +200,13 @@ public class ZombieSpawner : NetworkBehaviour
             else
                 zombiesLeftToSpawnInWave = zombiesPerWave[zombiesPerWave.Length - 1];
 
-            // 10% (arredondado) dos zombies da ronda são armored; a ordem em que aparecem é sorteada no SpawnZombie
+            // 10% armored e 20% crawlers (arredondado); a ordem em que aparecem é sorteada no SpawnZombie
+            int total = zombiesLeftToSpawnInWave;
             armoredLeftToSpawnInWave = armoredZombiePrefab != null
-                ? Mathf.RoundToInt(zombiesLeftToSpawnInWave * armoredFraction)
+                ? Mathf.Min(total, Mathf.RoundToInt(total * armoredFraction))
+                : 0;
+            crawlersLeftToSpawnInWave = crawlerZombiePrefab != null
+                ? Mathf.Min(total - armoredLeftToSpawnInWave, Mathf.RoundToInt(total * crawlerFraction))
                 : 0;
         }
 
@@ -245,23 +257,26 @@ public class ZombieSpawner : NetworkBehaviour
 
         GameObject prefab;
         bool armored = false;
+        bool crawler = false;
         if (isCamelRound)
         {
             prefab = camelPrefab;
         }
         else
         {
-            // Probabilidade = armored que faltam / zombies que faltam: o número por ronda é exato
-            // e a posição dos armored na ronda é aleatória
-            armored = armoredLeftToSpawnInWave > 0 &&
-                      (armoredLeftToSpawnInWave >= zombiesLeftToSpawnInWave ||
-                       Random.value < (float)armoredLeftToSpawnInWave / zombiesLeftToSpawnInWave);
-            prefab = armored ? armoredZombiePrefab : zombiePrefab;
+            // Sorteia entre os zombies que faltam: os primeiros "armored que faltam" números são armored,
+            // os seguintes "crawlers que faltam" são crawlers, o resto é normal.
+            // Assim o número de cada tipo por ronda é exato e a ordem em que aparecem é aleatória.
+            int roll = Random.Range(0, zombiesLeftToSpawnInWave);
+            armored = roll < armoredLeftToSpawnInWave;
+            crawler = !armored && roll < armoredLeftToSpawnInWave + crawlersLeftToSpawnInWave;
+            prefab = armored ? armoredZombiePrefab : crawler ? crawlerZombiePrefab : zombiePrefab;
         }
 
         GameObject newZombie = Instantiate(prefab, spawnPosition, point.transform.rotation);
         newZombie.GetComponent<NetworkObject>().Spawn(); // aparece em todos os jogadores
         if (armored) armoredLeftToSpawnInWave--;
+        if (crawler) crawlersLeftToSpawnInWave--;
         activeZombies.Add(newZombie);
         return true;
     }
@@ -317,11 +332,12 @@ public class ZombieSpawner : NetworkBehaviour
         }
     }
 
-    /// <summary>Devolve um zombie despawnado à fila de spawn (se era armored, volta a ser armored).</summary>
+    /// <summary>Devolve um zombie despawnado à fila de spawn (se era armored ou crawler, volta a sê-lo).</summary>
     private void RequeueZombie(GameObject zombie)
     {
         zombiesLeftToSpawnInWave++;
         if (zombie.GetComponent<ArmoredZombie>() != null) armoredLeftToSpawnInWave++;
+        if (zombie.GetComponent<CrawlerZombie>() != null) crawlersLeftToSpawnInWave++;
     }
 
     private bool IsLost(GameObject zombie)
