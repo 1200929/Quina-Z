@@ -17,12 +17,12 @@ MonoBehaviour:
   damage: 10
   impactForce: 1175
   movementSpeedMultiplier: 0.95
-  attackSound: {fileID: 8300000, guid: 4127f6e5eafa8c748945b72c90f23b41, type: 3}
-  drawSound: {fileID: 8300000, guid: 78d5a7afc9a58fa4b9fdbd46b2c4fb6f, type: 3}
+  attackSound: {fileID: 8300000, guid: 41f35b9cbea7f064392cc7d56c1275b3, type: 3}
+  drawSound: {fileID: 0}
   pellets: 32
-  range: 400
-  damageAtMaxRange: 0.15
-  falloffStartDistance: 75
+  range: 35
+  damageAtMaxRange: 0
+  falloffStartDistance: 5
   penetrableLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -50,7 +50,7 @@ MonoBehaviour:
   cycleTime: 0.7
   autoCycleAfterShot: 1
   cycleDelayAfterShot: 0.35
-  cycleSound: {fileID: 0}
+  cycleSound: {fileID: 8300000, guid: de47843418f209742a08b08f17873159, type: 3}
   spreadStationary: 2.5
   spreadMoving: 2.5
   spreadWorsenTime: 0.33
@@ -68,6 +68,6 @@ MonoBehaviour:
   fireDelay: 0
   reloadSound: {fileID: 0}
   shellReloadStartSound: {fileID: 0}
-  shellInsertSound: {fileID: 0}
-  shellReloadEndSound: {fileID: 0}
-  emptySound: {fileID: 8300000, guid: 37bd5abb19ed77a43b5bf0885205efb1, type: 3}
+  shellInsertSound: {fileID: 8300000, guid: 133a09dfb1ee9e64fbf4e80881fcd512, type: 3}
+  shellReloadEndSound: {fileID: 8300000, guid: 9d13f53bd7a90dc438989c1effde162e, type: 3}
+  emptySound: {fileID: 8300000, guid: 556d4aefdb794aa4d8c1ee7ad9582879, type: 3}

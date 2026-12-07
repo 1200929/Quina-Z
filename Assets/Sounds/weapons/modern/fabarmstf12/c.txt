@@ -1,0 +1,18 @@
+draw
+
+pump
+A SPAS 12 shotgun being loaded with 3 shells and cocked by serøutōnin--deprivəd -- https://freesound.org/s/882671/ -- License: Creative Commons 0
+
+reload_start
+
+reload_mid
+A SPAS 12 shotgun being loaded with 3 shells and cocked by serøutōnin--deprivəd -- https://freesound.org/s/882671/ -- License: Creative Commons 0
+
+reload_end
+
+reload_pump
+A SPAS 12 shotgun being loaded with 3 shells and cocked by serøutōnin--deprivəd -- https://freesound.org/s/882671/ -- License: Creative Commons 0
+
+fire
+Shotgun - Fire.wav by AbuNijmeh -- https://freesound.org/s/318973/ -- License: Creative Commons 0
+Shotgun 02.wav by Clueless79 -- https://freesound.org/s/544676/ -- License: Creative Commons 0
