@@ -175,7 +175,7 @@ public class PlayerMovement : NetworkBehaviour
     // ---------------------------------------------------------------- Noclip (cheat)
     private void HandleNoclipToggle()
     {
-        if (!allowNoclip || PerkMenu.IsOpen) return;
+        if (!allowNoclip || PerkMenu.IsOpen || PauseMenu.IsOpen) return;
 
         var kb = Keyboard.current;
         if (kb != null && kb.nKey.wasPressedThisFrame) SetNoclip(!noclip);
@@ -244,7 +244,7 @@ public class PlayerMovement : NetworkBehaviour
         var kb = Keyboard.current;
         Vector3 move = playerCamera.forward * moveInput.y + playerCamera.right * moveInput.x;
 
-        if (kb != null && !PerkMenu.IsOpen)
+        if (kb != null && !PerkMenu.IsOpen && !PauseMenu.IsOpen)
         {
             if (kb.spaceKey.isPressed) move += Vector3.up;
             if (kb.leftCtrlKey.isPressed) move += Vector3.down;
@@ -258,7 +258,7 @@ public class PlayerMovement : NetworkBehaviour
 
     private void HandleLook()
     {
-        if (PerkMenu.IsOpen) return; // menu de perks aberto: a camara fica quieta
+        if (PerkMenu.IsOpen || PauseMenu.IsOpen) return; // menu de perks / menu ESC aberto: a camara fica quieta
 
         float mouseX = lookInput.x * mouseSensitivity;
         float mouseY = lookInput.y * mouseSensitivity;
@@ -337,7 +337,7 @@ public class PlayerMovement : NetworkBehaviour
         // SALTO
         coyoteTimer = grounded ? coyoteTime : coyoteTimer - Time.deltaTime;
         var kb = Keyboard.current;
-        if (kb != null && kb.spaceKey.wasPressedThisFrame && coyoteTimer > 0f && !PerkMenu.IsOpen)
+        if (kb != null && kb.spaceKey.wasPressedThisFrame && coyoteTimer > 0f && !PerkMenu.IsOpen && !PauseMenu.IsOpen)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
             coyoteTimer = 0f; // no double jump

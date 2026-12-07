@@ -7,6 +7,10 @@ using UnityEngine.AI;
 
 public class ZombieSpawner : NetworkBehaviour
 {
+    [Header("Início da partida")]
+    [Tooltip("Tecla que o HOST carrega para começar as rondas. Até lá ninguém aparece e dá tempo aos outros jogadores de entrar.")]
+    public UnityEngine.InputSystem.Key startKey = UnityEngine.InputSystem.Key.B;
+
     [Header("Wave Settings")]
     [Tooltip("Index 0 is Wave 1. If wave exceeds list, it uses the last number.")]
     public int[] zombiesPerWave = new int[] { 6, 8, 12, 15, 23, 25, 26, 31 };
@@ -69,6 +73,12 @@ public class ZombieSpawner : NetworkBehaviour
     // Ronda partilhada: só o servidor escreve, todos leem
     private NetworkVariable<int> currentWave = new NetworkVariable<int>(0);
 
+    // As rondas só arrancam quando o host carregar na tecla (startKey)
+    private NetworkVariable<bool> gameStarted = new NetworkVariable<bool>(false);
+    public bool GameStarted => gameStarted.Value;
+    /// <summary>Só no servidor: Time.time em que o host começou as rondas (0 = ainda não começou).</summary>
+    public float StartedAt { get; private set; }
+
     private int zombiesLeftToSpawnInWave = 0;
     private int armoredLeftToSpawnInWave = 0; // quantos dos zombiesLeftToSpawnInWave ainda têm de ser armored
     private int crawlersLeftToSpawnInWave = 0; // quantos dos zombiesLeftToSpawnInWave ainda têm de ser crawlers
@@ -83,8 +93,48 @@ public class ZombieSpawner : NetworkBehaviour
     {
         currentWave.OnValueChanged += OnWaveChanged;
         OnWaveChanged(0, currentWave.Value); // para quem entra a meio da partida
+        // As rondas não começam aqui: esperam que o host carregue em startKey (ver BeginGame)
+    }
 
-        if (IsServer) StartCoroutine(StartNextWave());
+    private void BeginGame()
+    {
+        if (!IsServer || gameStarted.Value) return;
+        gameStarted.Value = true;
+        StartedAt = Time.time;
+        StartCoroutine(StartNextWave());
+    }
+
+    private void OnGUI()
+    {
+        if (!IsSpawned || gameStarted.Value) return;
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
+
+        string text;
+        if (IsHost)
+        {
+            int players = NetworkManager.Singleton != null ? NetworkManager.Singleton.ConnectedClientsIds.Count : 1;
+            text = $"Jogadores: {players}\nCarrega em [{startKey.ToString().ToUpper()}] para começar as rondas";
+        }
+        else
+        {
+            text = "À espera que o host comece as rondas...";
+        }
+
+        var style = new GUIStyle(GUI.skin.label)
+        {
+            alignment = TextAnchor.UpperCenter,
+            fontSize = Mathf.Max(18, Screen.height / 28),
+            fontStyle = FontStyle.Bold,
+            wordWrap = true
+        };
+        style.normal.textColor = Color.white;
+
+        var area = new Rect(0f, Screen.height * 0.12f, Screen.width, Screen.height * 0.25f);
+        // sombra simples para ler bem sobre qualquer fundo
+        var shadow = new GUIStyle(style);
+        shadow.normal.textColor = new Color(0f, 0f, 0f, 0.8f);
+        GUI.Label(new Rect(area.x + 2f, area.y + 2f, area.width, area.height), text, shadow);
+        GUI.Label(area, text, style);
     }
 
     public override void OnNetworkDespawn()
@@ -107,6 +157,14 @@ public class ZombieSpawner : NetworkBehaviour
     void Update()
     {
         if (!IsServer) return; // clientes não decidem nada
+
+        // Só o host (que é o servidor) pode começar as rondas
+        if (!gameStarted.Value)
+        {
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            if (IsHost && kb != null && kb[startKey].wasPressedThisFrame) BeginGame();
+            return;
+        }
 
         activeZombies.RemoveAll(z => z == null);
 

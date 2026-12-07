@@ -82,7 +82,7 @@ public class WeaponManager : NetworkBehaviour
     private void Update()
     {
         if (!IsOwner) return;
-        if (PerkMenu.IsOpen) return; // as teclas 1/2/3 escolhem perks, não armas
+        if (PerkMenu.IsOpen || PauseMenu.IsOpen) return; // 1/2/3 escolhem perks (ou nada com o menu ESC aberto), não armas
 
         var kb = Keyboard.current;
         if (kb == null) return;

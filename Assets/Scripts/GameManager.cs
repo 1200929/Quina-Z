@@ -31,6 +31,13 @@ public class GameManager : NetworkBehaviour
     private float nextCheckTime;
     private bool restarting;
 
+    private void Start()
+    {
+        // Cria o menu de ESC sozinho (não pausa o jogo). Não precisas de o pôr na cena.
+        if (FindFirstObjectByType<PauseMenu>() == null)
+            new GameObject("PauseMenu", typeof(PauseMenu));
+    }
+
     public override void OnNetworkSpawn()
     {
         Instance = this;
@@ -75,7 +82,9 @@ public class GameManager : NetworkBehaviour
         IsGameOver = true;
 
         int round = spawner != null ? spawner.CurrentWave : 0;
-        float secondsSurvived = Time.time - startTime;
+        // Conta só desde que o host começou as rondas (não o tempo de espera no lobby)
+        float runStart = (spawner != null && spawner.StartedAt > 0f) ? spawner.StartedAt : startTime;
+        float secondsSurvived = Time.time - runStart;
 
         if (spawner != null) spawner.enabled = false; // no more zombies
 

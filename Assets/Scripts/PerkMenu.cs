@@ -228,7 +228,7 @@ public class PerkMenu : MonoBehaviour
         icon.sprite = perk.icon;
         icon.enabled = perk.icon != null;   // sem sprite não desenha o quadrado branco
         card.Find("Name").GetComponent<TextMeshProUGUI>().text = $"{perk.perkName} Lvl {level + 1}";
-        card.Find("Stat").GetComponent<TextMeshProUGUI>().text = perk.statLabel;
+        card.Find("Stat").GetComponent<TextMeshProUGUI>().text = perk.DisplayStatLabel;
         card.Find("Current").GetComponent<TextMeshProUGUI>().text = $"Atual: {Format(current)}";
         card.Find("Next").GetComponent<TextMeshProUGUI>().text = $"Depois: {Format(next)}";
     }
@@ -285,7 +285,7 @@ public class PerkMenu : MonoBehaviour
             tabRows[i].icon.sprite = perk.icon;
             tabRows[i].icon.enabled = perk.icon != null;
             tabRows[i].label.text =
-                $"{perk.perkName} Lvl {level}   <color=#8CFF8C>{Format(perk.BonusAt(level))}</color> {perk.statLabel}";
+                $"{perk.perkName} Lvl {level}   <color=#8CFF8C>{Format(perk.BonusAt(level))}</color> {perk.DisplayStatLabel}";
             shown++;
         }
 
