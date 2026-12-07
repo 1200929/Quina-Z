@@ -220,7 +220,7 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
             ? $"Press [F] to revive ({Mathf.CeilToInt(target.BleedOutSecondsLeft)}s)"
             : null);
 
-        if (target != null && !PerkMenu.IsOpen)
+        if (target != null && !PerkMenu.IsOpen && !PauseMenu.IsOpen)
         {
             var kb = Keyboard.current;
             if (kb != null && kb.fKey.wasPressedThisFrame)

@@ -31,6 +31,13 @@ public class GameManager : NetworkBehaviour
     private float nextCheckTime;
     private bool restarting;
 
+    private void Start()
+    {
+        // Cria o menu de ESC sozinho (não pausa o jogo). Não precisas de o pôr na cena.
+        if (FindFirstObjectByType<PauseMenu>() == null)
+            new GameObject("PauseMenu", typeof(PauseMenu));
+    }
+
     public override void OnNetworkSpawn()
     {
         Instance = this;
