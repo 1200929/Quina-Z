@@ -30,9 +30,11 @@ public class PlayerPoints : NetworkBehaviour
         UpdateUI();
     }
 
-    public void AddPoints(int amount)
+    public void AddPoints(int amount, bool useZoneMultiplier = true)
     {
         if (!IsServer) return;
+        if (useZoneMultiplier && amount > 0)
+            amount = Mathf.RoundToInt(amount * PointsZone.MultiplierAt(transform.position));
         cachedPoints.Value += amount;
     }
 
