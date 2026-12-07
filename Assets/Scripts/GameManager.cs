@@ -75,7 +75,9 @@ public class GameManager : NetworkBehaviour
         IsGameOver = true;
 
         int round = spawner != null ? spawner.CurrentWave : 0;
-        float secondsSurvived = Time.time - startTime;
+        // Conta só desde que o host começou as rondas (não o tempo de espera no lobby)
+        float runStart = (spawner != null && spawner.StartedAt > 0f) ? spawner.StartedAt : startTime;
+        float secondsSurvived = Time.time - runStart;
 
         if (spawner != null) spawner.enabled = false; // no more zombies
 
