@@ -85,7 +85,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   weaponHolder: {fileID: 3242033293110724168}
   startingWeapons:
-  - {fileID: 8918846153190674870, guid: 7382289a9dc05d04592bbaaf551ad296, type: 3}
+  - {fileID: 696349025596042653, guid: 972b5d01cedb2154b879077b407d2e1e, type: 3}
   - {fileID: 8918846153190674870, guid: f2848b8dbd8fc2e418bcb2c0d4549af7, type: 3}
   - {fileID: 8918846153190674870, guid: 0fe8d58bb63f5014492ffe07a0f3e893, type: 3}
   roundEndAmmoPercent: 0.25
