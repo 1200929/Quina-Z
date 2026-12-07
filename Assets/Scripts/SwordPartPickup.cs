@@ -25,6 +25,8 @@ public class SwordPartPickup : NetworkBehaviour
     public Transform launchFrom;
     [Tooltip("Onde cai (a altura não importa: assenta no chão por baixo). Vazio = onde este objeto está.")]
     public Transform landAt;
+    [Tooltip("Ligado = assenta na superfície por baixo do Land At. Desligado = fica exatamente no Land At.")]
+    public bool snapToSurface = true;
     public float launchHeight = 4f;
     public float launchDuration = 1.4f;
     public float launchSpinSpeed = 720f;
@@ -103,11 +105,10 @@ public class SwordPartPickup : NetworkBehaviour
         return any;
     }
 
-    /// <summary>Onde fica à espera: o fundo da peça assente no chão por baixo do Land At, + Idle Height.</summary>
     private Vector3 FindRestPosition(float halfHeight)
     {
         Vector3 p = landAt != null ? landAt.position : transform.position;
-        if (Physics.Raycast(p + Vector3.up * 2f, Vector3.down, out RaycastHit hit, 10f, ~0, QueryTriggerInteraction.Ignore))
+         if (snapToSurface && Physics.Raycast(p + Vector3.up * 2f, Vector3.down, out RaycastHit hit, 10f, ~0, QueryTriggerInteraction.Ignore))
             p.y = hit.point.y;
         return p + Vector3.up * (halfHeight + idleHeight);
     }
