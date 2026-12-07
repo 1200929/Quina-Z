@@ -89,12 +89,12 @@ MonoBehaviour:
   drawTrigger: Draw
   drawStateName: Draw
   emptyBool: Empty
-  drawEmptyStateName: 
+  drawEmptyStateName: Draw_Empty
   reloadTrigger: Reload
   fireTrigger: Fire
   drawTag: Draw
   drawEmptyTag: Draw_Empty
-  reloadTag: Reload
+  reloadTag: Reload_Mid
   slotIndex:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
