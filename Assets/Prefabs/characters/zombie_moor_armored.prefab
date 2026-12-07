@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: -1089852650415070719}
   - component: {fileID: 2484102200420193302}
   - component: {fileID: -6947170576630399117}
+  - component: {fileID: -729021434883233890}
   m_Layer: 0
   m_Name: zombie_moor_armored
   m_TagString: Untagged
@@ -74,7 +75,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 2.2
+  m_Speed: 2
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -128,7 +129,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   attackDamage: 30
   attackRange: 2
-  attackCooldown: 1.5
+  attackCooldown: 0.5
 --- !u!95 &9094906220574353339
 Animator:
   serializedVersion: 7
@@ -268,7 +269,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 617187f791fe6d645a259306b19214ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArmoredZombie
-  animationSpeed: 0.65
+--- !u!114 &-729021434883233890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2607550574637162052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cea8edcc076f85949a52e13e15bec3d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAnimation
+  ShowTopMostFoldoutHeaderGroup: 1
+  moveState: Walk
+  attackStates:
+  - Attack1
+  - Attack2
+  - Attack3
+  - Attack4
+  attackHitPoints:
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  attackSpeed: 1.5
+  crossFadeTime: 0.15
 --- !u!1001 &1039161983254922988
 PrefabInstance:
   m_ObjectHideFlags: 0

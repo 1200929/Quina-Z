@@ -624920,6 +624920,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2607550574637162052, guid: e7bb1b224fb975c4f984c03509023d93, type: 3}
     - target: {fileID: 8297864968870495099, guid: 7f248d4561078cd4e919f4e67b640318, type: 3}
+      propertyPath: crawlerZombiePrefab
+      value: 
+      objectReference: {fileID: 5506402188309650138, guid: 79d30921388e12841b5b45dd1843e914, type: 3}
+    - target: {fileID: 8297864968870495099, guid: 7f248d4561078cd4e919f4e67b640318, type: 3}
       propertyPath: 'spawnPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 1400903691}
