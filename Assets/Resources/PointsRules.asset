@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd3eb7977970b9246b55d704c650a0bc, type: 3}
+  m_Name: PointsRules
+  m_EditorClassIdentifier: Assembly-CSharp::PointsRules
+  bodyHitPoints: 5
+  legHitPoints: 10
+  headHitPoints: 15
+  headshotKillMultiplier: 1.3
+  bodyKillMultiplier: 0.9
+  legKillMultiplier: 0.9
+  meleeHitPoints: 20
+  meleeKillPoints: 140
+  hitTiers:
+  - maxHits: 1
+    multiplier: 1.3
+  - maxHits: 3
+    multiplier: 1.2
+  - maxHits: 8
+    multiplier: 1.1
+  killAlsoGivesHitPoints: 0
+  sameShotWindow: 0.05
+  pelletsGiveHitPointsEach: 0

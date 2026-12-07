@@ -127,10 +127,7 @@ MonoBehaviour:
   maxHealth: 800
   headName: head
   headMultiplier: 2
-  headPoints: 150
-  legPoints: 30
-  torsoPoints: 15
-  killBonus: 120
+  killReward: 250
   hitboxLayerName: ZombieHitbox
   corpseLayerName: Corpse
   playerLayerName: Player
