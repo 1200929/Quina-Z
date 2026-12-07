@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 621233261
+  GlobalObjectIdHash: 911961412
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -80,6 +80,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   cost: 750
   doorName: Tower Door
+  requiresKey: 0
   animator: {fileID: 7835954143605044581}
   blocker: {fileID: 9214774304572073861}
   navObstacle: {fileID: 9097153634065415851}
@@ -241,9 +242,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -842869771622502655, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
       propertyPath: m_Name
       value: DoubleDoor_Spawn
+      objectReference: {fileID: 0}
+    - target: {fileID: 4066427991111344828, guid: 285b46e7fdda1ca43b3c5ad7fde90fa5, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

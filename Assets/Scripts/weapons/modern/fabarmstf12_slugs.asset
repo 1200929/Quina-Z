@@ -21,8 +21,8 @@ MonoBehaviour:
   drawSound: {fileID: 8300000, guid: 78d5a7afc9a58fa4b9fdbd46b2c4fb6f, type: 3}
   pellets: 1
   range: 900
-  damageAtMaxRange: 0.8
-  falloffStartDistance: 55
+  damageAtMaxRange: 0.7
+  falloffStartDistance: 30
   penetrableLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -31,7 +31,7 @@ MonoBehaviour:
   maxTargetPenetrations: 3
   targetDamageRetained: 0.7
   fireMode: 0
-  fireRate: 600
+  fireRate: 200
   burstCount: 3
   burstCooldown: 0.25
   autoReload: 1
@@ -41,12 +41,12 @@ MonoBehaviour:
   maxSpareMagazines: 6
   reloadMode: 1
   reloadTime: -1
-  shellReloadStartTime: -1
-  shellInsertTime: -1
-  shellReloadEndTime: -1
+  shellReloadStartTime: 0.7
+  shellInsertTime: 1.3
+  shellReloadEndTime: 1
   canFireInterruptReload: 1
   interruptAfterCurrentShell: 0
-  requiresCycling: 1
+  requiresCycling: 0
   cycleTime: -1
   autoCycleAfterShot: 1
   cycleDelayAfterShot: 0.35
@@ -62,7 +62,7 @@ MonoBehaviour:
   recoilPitchMax: 14
   recoilYawMin: -3
   recoilYawMax: 3
-  recoilRecoverySpeed: 5
+  recoilRecoverySpeed: 30
   recoilRecoveryDelay: 0.25
   useFireDelay: 0
   fireDelay: 0

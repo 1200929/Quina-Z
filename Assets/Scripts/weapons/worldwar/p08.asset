@@ -31,7 +31,7 @@ MonoBehaviour:
   maxTargetPenetrations: 1
   targetDamageRetained: 0.15
   fireMode: 0
-  fireRate: 200
+  fireRate: 215
   burstCount: 3
   burstCooldown: 0.25
   autoReload: 1

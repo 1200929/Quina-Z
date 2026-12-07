@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FirearmData
   weaponName: Fabarm STF 12
   icon: {fileID: 21300000, guid: 1a7642285af15404a9102b65018e2bab, type: 3}
-  damage: 15
+  damage: 16
   impactForce: 1175
   movementSpeedMultiplier: 0.95
   attackSound: {fileID: 8300000, guid: 4127f6e5eafa8c748945b72c90f23b41, type: 3}
   drawSound: {fileID: 8300000, guid: 78d5a7afc9a58fa4b9fdbd46b2c4fb6f, type: 3}
-  pellets: 14
+  pellets: 12
   range: 550
   damageAtMaxRange: 0.2
-  falloffStartDistance: 200
+  falloffStartDistance: 20
   penetrableLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -31,7 +31,7 @@ MonoBehaviour:
   maxTargetPenetrations: 5
   targetDamageRetained: 0.65
   fireMode: 1
-  fireRate: 600
+  fireRate: 250
   burstCount: 3
   burstCooldown: 0.25
   autoReload: 1
@@ -41,18 +41,18 @@ MonoBehaviour:
   maxSpareMagazines: 6
   reloadMode: 1
   reloadTime: -1
-  shellReloadStartTime: -1
-  shellInsertTime: -1
-  shellReloadEndTime: -1
+  shellReloadStartTime: 0.7
+  shellInsertTime: 1.3
+  shellReloadEndTime: 1
   canFireInterruptReload: 1
   interruptAfterCurrentShell: 0
-  requiresCycling: 1
+  requiresCycling: 0
   cycleTime: -1
   autoCycleAfterShot: 1
   cycleDelayAfterShot: 0.35
   cycleSound: {fileID: 0}
-  spreadStationary: 0.5
-  spreadMoving: 0.75
+  spreadStationary: 0.75
+  spreadMoving: 1
   spreadWorsenTime: 0.33
   spreadRecoverTime: 0.33
   bloomPerShot: 0.3
@@ -62,7 +62,7 @@ MonoBehaviour:
   recoilPitchMax: 14
   recoilYawMin: -3
   recoilYawMax: 3
-  recoilRecoverySpeed: 5
+  recoilRecoverySpeed: 45
   recoilRecoveryDelay: 0.25
   useFireDelay: 0
   fireDelay: 0
