@@ -30,10 +30,8 @@ public class ZombieHealth : NetworkBehaviour, IDamageable
     public float headMultiplier = 2.5f;
 
     [Header("Points System")]
-    public int headPoints = 50;
-    public int legPoints = 20;
-    public int torsoPoints = 10;
-    public int killBonus = 90;
+    [Tooltip("Recompensa base da kill (sem bónus de headshot ou perks).")]
+    public int killReward = 80;
 
     [Header("Layers (leave a name empty to skip that step)")]
     [Tooltip("Layer for the bone colliders while the zombie is alive.")]
@@ -65,6 +63,10 @@ public class ZombieHealth : NetworkBehaviour, IDamageable
     private Rigidbody[] ragdollBodies;
     private float nextBloodTime;
     private ZombieAudio zombieAudio;
+
+    private int hitsTaken;          // acertos que levou até agora (de todos os jogadores)
+    private Weapon lastHitSource;
+    private float lastHitTime = -1f;
 
     private void Awake()
     {
@@ -142,11 +144,37 @@ public class ZombieHealth : NetworkBehaviour, IDamageable
     CurrentHealth -= info.damage * multiplier * damageTakenMultiplier;
     bool kill = CurrentHealth <= 0f;
 
-    int pointsEarned = torsoPoints; // Default for now, any part that is not the legs or head is considered the torso for testing purposes.
-    if (headshot) pointsEarned = headPoints;
-    else if (bodyPartHit && IsLeg(info.collider)) pointsEarned = legPoints;
+    PointsRules rules = PointsRules.Current;
 
-    if (kill) pointsEarned += killBonus;
+    // Vários acertos da mesma arma quase ao mesmo tempo (chumbos de caçadeira) contam como um só
+    bool sameShot = info.source != null && info.source == lastHitSource
+                    && Time.time - lastHitTime <= rules.sameShotWindow;
+    if (!sameShot) hitsTaken++;
+    lastHitSource = info.source;
+    lastHitTime = Time.time;
+
+    bool melee = info.type == DamageType.Melee;
+    bool leg = bodyPartHit && !headshot && IsLeg(info.collider);
+    int pointsEarned = 0;
+
+    // Pontos de acerto
+    if ((!kill || rules.killAlsoGivesHitPoints) && (!sameShot || rules.pelletsGiveHitPointsEach))
+    {
+        pointsEarned += melee ? rules.meleeHitPoints
+                      : headshot ? rules.headHitPoints
+                      : leg ? rules.legHitPoints
+                      : rules.bodyHitPoints;
+    }
+
+    // Recompensa da kill: base do inimigo x parte do corpo (melee é fixo) x bónus por poucos acertos
+    if (kill)
+    {
+        float killPoints = melee ? rules.meleeKillPoints
+                         : killReward * (headshot ? rules.headshotKillMultiplier
+                                        : leg ? rules.legKillMultiplier
+                                        : rules.bodyKillMultiplier);
+        pointsEarned += Mathf.RoundToInt(killPoints * rules.HitCountMultiplier(hitsTaken));
+    }
 
     // Sangue em todas as máquinas. Caçadeiras acertam com muitos pellets no mesmo frame:
     // limita a ~16 efeitos por segundo por zombie (a morte passa sempre)
