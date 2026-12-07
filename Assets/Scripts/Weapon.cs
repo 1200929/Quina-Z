@@ -194,7 +194,7 @@ public abstract class Weapon : NetworkBehaviour
     {
         if (BaseData == null || aimOrigin == null) return;
         if (IsSpawned && !IsOwner) return; // only the owning player controls this weapon
-        if (PerkMenu.IsOpen || PauseMenu.IsOpen) return; // menu de perks / menu ESC aberto: nada de disparar
+        if (PerkMenu.IsOpen || PauseMenu.IsOpen || ChatBox.IsTyping) return; // menu de perks / menu ESC aberto: nada de disparar
         SyncEmptyParameter();
         Tick();
     }

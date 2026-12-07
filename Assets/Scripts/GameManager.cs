@@ -25,6 +25,9 @@ public class GameManager : NetworkBehaviour
     /// <summary>Total zombies killed by the team. Synced to everyone, so you can use it for a live HUD too.</summary>
     public NetworkVariable<int> zombiesKilled = new NetworkVariable<int>(0);
 
+    /// <summary>Fires on every machine when a chat message arrives: sender name, text, sender client id.</summary>
+    public static event Action<string, string, ulong> ChatReceived;
+
     public bool IsGameOver { get; private set; }
 
     private float startTime;
@@ -36,6 +39,10 @@ public class GameManager : NetworkBehaviour
         // Cria o menu de ESC sozinho (não pausa o jogo). Não precisas de o pôr na cena.
         if (FindFirstObjectByType<PauseMenu>() == null)
             new GameObject("PauseMenu", typeof(PauseMenu));
+
+        // Cria o chat (ENTER para escrever) sozinho. Não precisas de o pôr na cena.
+        if (FindFirstObjectByType<ChatBox>() == null)
+            new GameObject("ChatBox", typeof(ChatBox));
     }
 
     public override void OnNetworkSpawn()
@@ -74,6 +81,70 @@ public class GameManager : NetworkBehaviour
             if (player.currentHealth.Value > 0f) return; // someone is still alive
 
         EndGame();
+    }
+
+    // ---------------------------------------------------------------- Chat
+    private const int MaxChatLength = 120;
+    private const float ChatCooldown = 0.4f; // anti-spam: segundos mínimos entre mensagens do mesmo jogador
+    private readonly Dictionary<ulong, float> lastChatTime = new Dictionary<ulong, float>();
+
+    /// <summary>Qualquer jogador pode chamar (o ChatBox chama). O servidor assina com o nome e envia a todos.</summary>
+    public void SendChat(string message)
+    {
+        if (string.IsNullOrWhiteSpace(message)) return;
+
+        if (IsServer) HandleChat(NetworkManager.LocalClientId, message);
+        else ChatServerRpc(message);
+    }
+
+    [Rpc(SendTo.Server, RequireOwnership = false)]
+    private void ChatServerRpc(string message, RpcParams rpcParams = default)
+    {
+        HandleChat(rpcParams.Receive.SenderClientId, message);
+    }
+
+    private void HandleChat(ulong senderId, string message)
+    {
+        message = CleanChatText(message, MaxChatLength);
+        if (message.Length == 0) return;
+
+        float now = Time.time;
+        if (lastChatTime.TryGetValue(senderId, out float last) && now - last < ChatCooldown) return;
+        lastChatTime[senderId] = now;
+
+        // O nome vem do servidor (não do cliente), por isso ninguém consegue falar com o nome de outro
+        string senderName = "Jogador";
+        NetworkObject playerObject = NetworkManager.SpawnManager.GetPlayerNetworkObject(senderId);
+        if (playerObject != null && playerObject.TryGetComponent(out PlayerNameTag tag))
+        {
+            string clean = CleanChatText(tag.PlayerName, PlayerProfile.MaxNameLength);
+            if (clean.Length > 0) senderName = clean;
+        }
+
+        ChatClientRpc(senderName, message, senderId);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ChatClientRpc(string senderName, string message, ulong senderId)
+    {
+        ChatReceived?.Invoke(senderName, message, senderId);
+    }
+
+    /// <summary>Tira caracteres de controlo e os &lt; &gt; (para ninguém meter tags de texto formatado no chat) e corta ao tamanho máximo.</summary>
+    private static string CleanChatText(string raw, int maxLength)
+    {
+        if (string.IsNullOrEmpty(raw)) return "";
+
+        var sb = new System.Text.StringBuilder(raw.Length);
+        foreach (char c in raw)
+        {
+            if (char.IsControl(c) || c == '<' || c == '>') continue;
+            sb.Append(c);
+        }
+
+        string clean = sb.ToString().Trim();
+        if (clean.Length > maxLength) clean = clean.Substring(0, maxLength);
+        return clean;
     }
 
     // ---------------------------------------------------------------- Game over

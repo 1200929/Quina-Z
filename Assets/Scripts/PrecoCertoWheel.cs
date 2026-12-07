@@ -523,7 +523,7 @@ public class PrecoCertoWheel : NetworkBehaviour
         if (!inRange || Time.time < nextRequestTime) return;
 
         var kb = Keyboard.current;
-        if (kb == null || !kb.fKey.wasPressedThisFrame) return;
+        if (kb == null || ChatBox.IsTyping || !kb.fKey.wasPressedThisFrame) return;
 
         if (state.Value == WheelState.Idle)
         {

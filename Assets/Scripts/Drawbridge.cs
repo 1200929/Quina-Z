@@ -206,7 +206,7 @@ public class Drawbridge : NetworkBehaviour
     private void UpdateLocalPrompt()
     {
         var player = NetworkManager.LocalClient != null ? NetworkManager.LocalClient.PlayerObject : null;
-        bool canUse = player != null && lever != null && !PerkMenu.IsOpen && !PauseMenu.IsOpen
+        bool canUse = player != null && lever != null && !PerkMenu.IsOpen && !PauseMenu.IsOpen && !ChatBox.IsTyping
                       && Vector3.Distance(player.transform.position, lever.position) <= maxUseDistance;
         if (canUse && player.TryGetComponent(out PlayerHealth health) && health.IsDowned) canUse = false;
 
@@ -219,7 +219,7 @@ public class Drawbridge : NetworkBehaviour
         }
 
         var kb = Keyboard.current;
-        if (kb != null && kb.fKey.wasPressedThisFrame) PullRpc();
+        if (kb != null && !ChatBox.IsTyping && kb.fKey.wasPressedThisFrame) PullRpc();
     }
 
     private void HidePrompt()

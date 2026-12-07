@@ -72,7 +72,7 @@ public class ForgeStation : NetworkBehaviour
         }
 
         var kb = Keyboard.current;
-        if (wanted == forgePrompt && kb != null && kb.fKey.wasPressedThisFrame) ForgeRpc();
+        if (wanted == forgePrompt && kb != null && !ChatBox.IsTyping && kb.fKey.wasPressedThisFrame) ForgeRpc();
     }
 
     private void OnTriggerEnter(Collider other)

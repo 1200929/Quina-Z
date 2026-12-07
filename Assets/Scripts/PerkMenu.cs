@@ -108,7 +108,7 @@ public class PerkMenu : MonoBehaviour
             countdownText.color = left <= 5f ? new Color(1f, 0.35f, 0.3f) : Color.white;
         }
 
-        if (!IsOpen) return;
+        if (!IsOpen || ChatBox.IsTyping) return; // a escrever no chat, 1/2/3 não escolhem perks
 
         var kb = Keyboard.current;
         if (kb == null) return;
@@ -239,7 +239,7 @@ public class PerkMenu : MonoBehaviour
     private void HandleTabList()
     {
         var kb = Keyboard.current;
-        bool held = kb != null && kb.tabKey.isPressed;
+        bool held = kb != null && !ChatBox.IsTyping && kb.tabKey.isPressed;
 
         if (held && !tabPanel.activeSelf)
         {

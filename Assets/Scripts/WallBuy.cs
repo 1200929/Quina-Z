@@ -213,7 +213,7 @@ public class WallBuy : NetworkBehaviour
         RefreshPrompt(); // muda sozinho para "já tens esta arma" quando for o caso
 
         var kb = Keyboard.current;
-        if (kb != null && kb.fKey.wasPressedThisFrame)
+        if (kb != null && !ChatBox.IsTyping && kb.fKey.wasPressedThisFrame)
         {
             if (blockIfAlreadyOwned && OwnsWeapon(localWeaponManager)) return;
             RequestBuyServerRpc();
