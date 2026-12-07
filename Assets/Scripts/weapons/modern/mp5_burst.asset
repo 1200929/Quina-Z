@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3307da69b2220484883eb2787d41eb74, type: 3}
   m_Name: mp5_burst
   m_EditorClassIdentifier: Assembly-CSharp::FirearmData
-  weaponName: MP5
+  weaponName: MP5 | Rajada
   icon: {fileID: 21300000, guid: 580f36c8cfb05a948b45d2025f811412, type: 3}
   damage: 16
   impactForce: 180

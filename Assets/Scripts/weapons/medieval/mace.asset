@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeleeData
   weaponName: Facha de Armas
   icon: {fileID: 21300000, guid: ae0970f9fb6caf54089eab8424d1df93, type: 3}
-  damage: 45
+  damage: 47
   impactForce: 225
   movementSpeedMultiplier: 1
   attackSound: {fileID: 8300000, guid: 0a745b361ef159d4e8869f3cb925d000, type: 3}
   drawSound: {fileID: 8300000, guid: d3edc977b12fa7b4b8bd7660a4701322, type: 3}
-  range: 2.15
+  range: 2.2
   rayRadius: 0.1
   arcStartYaw: 20
   arcEndYaw: -20

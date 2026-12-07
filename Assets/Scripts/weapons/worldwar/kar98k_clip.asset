@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3307da69b2220484883eb2787d41eb74, type: 3}
   m_Name: kar98k_clip
   m_EditorClassIdentifier: Assembly-CSharp::FirearmData
-  weaponName: Kar98k
+  weaponName: Kar98k | Clipes
   icon: {fileID: 21300000, guid: a09826ef65e06ff46bcd665407a86461, type: 3}
   damage: 110
   impactForce: 920
