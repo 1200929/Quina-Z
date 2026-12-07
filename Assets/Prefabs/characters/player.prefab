@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 5372832893864505681}
   - component: {fileID: 2914093457857176955}
   - component: {fileID: -346608826072537060}
+  - component: {fileID: 798711772415031433}
   m_Layer: 6
   m_Name: player
   m_TagString: Untagged
@@ -321,6 +322,24 @@ MonoBehaviour:
   breathingMaxVolume: 1
   breathingPitchAtLowest: 1.1
   breathingFadeTime: 1.5
+--- !u!114 &798711772415031433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26941056054781758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f63a786435b829f4ab9629868a57ea8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerNameTag
+  ShowTopMostFoldoutHeaderGroup: 1
+  heightOffset: 2.3
+  fontSize: 3
+  aliveColor: {r: 1, g: 1, b: 1, a: 1}
+  deadColor: {r: 1, g: 0, b: 0, a: 1}
+  maxDistance: 40
 --- !u!1 &2634800420087634411
 GameObject:
   m_ObjectHideFlags: 0
