@@ -73,7 +73,7 @@ public class KeyPickup : NetworkBehaviour
         {
             isLocalPlayerNearby = true;
             localHUD = FindAnyObjectByType<LocalPlayerHUD>();
-            if (localHUD != null) localHUD.ShowPrompt($"Press [F] to pick up {keyName}");
+            if (localHUD != null) localHUD.ShowPrompt($"Pressione [F] para apanhar {keyName}");
         }
     }
 

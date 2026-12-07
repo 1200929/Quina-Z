@@ -40,7 +40,7 @@ public class PerkMenu : MonoBehaviour
     private Image keyImage;
 
     private readonly Image[] swordImages = new Image[3];
-    private static readonly string[] SwordPartNames = { "Blade", "Guard", "Handle" };
+    private static readonly string[] SwordPartNames = { "Lâmina", "Guarda", "Punho" };
 
     private class PerkRow
     {
@@ -424,7 +424,7 @@ public class PerkMenu : MonoBehaviour
         var itemsFitter = itemsPanel.GetComponent<ContentSizeFitter>();
         itemsFitter.horizontalFit = itemsFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-        var itemsTitle = MakeText(itemsPanel.transform, "Title", "ITEMS", 28, accentColor);
+        var itemsTitle = MakeText(itemsPanel.transform, "Title", "ITENS", 28, accentColor);
         itemsTitle.fontStyle = FontStyles.Bold;
         itemsTitle.textWrappingMode = TextWrappingModes.NoWrap;
         itemsTitle.raycastTarget = false;

@@ -17,8 +17,16 @@ PrefabInstance:
       value: 1500
       objectReference: {fileID: 0}
     - target: {fileID: 1873472190182145089, guid: 7fc3f8c190bdd5e4599ba7bdc70c0730, type: 3}
+      propertyPath: buyPrompt
+      value: 'Pressione [F] para comprar {0} [{1}]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1873472190182145089, guid: 7fc3f8c190bdd5e4599ba7bdc70c0730, type: 3}
       propertyPath: weaponName
       value: Spear
+      objectReference: {fileID: 0}
+    - target: {fileID: 1873472190182145089, guid: 7fc3f8c190bdd5e4599ba7bdc70c0730, type: 3}
+      propertyPath: ownedPrompt
+      value: "J\xE1 tens {0}"
       objectReference: {fileID: 0}
     - target: {fileID: 1873472190182145089, guid: 7fc3f8c190bdd5e4599ba7bdc70c0730, type: 3}
       propertyPath: weaponPrefab
@@ -26,7 +34,7 @@ PrefabInstance:
       objectReference: {fileID: 8551582316687321658, guid: 72488d385afaf114e8c5df8981f88926, type: 3}
     - target: {fileID: 4273816160455613726, guid: 7fc3f8c190bdd5e4599ba7bdc70c0730, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 2254632606
+      value: 4152649910
       objectReference: {fileID: 0}
     - target: {fileID: 8102755920593135952, guid: 7fc3f8c190bdd5e4599ba7bdc70c0730, type: 3}
       propertyPath: m_LocalPosition.x

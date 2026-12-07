@@ -201,8 +201,8 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
         if (IsDowned)
         {
             SetPrompt(IsDead
-                ? "You bled out"
-                : $"Downed! Bleeding out in {Mathf.CeilToInt(BleedOutSecondsLeft)}s");
+                ? "Morreste! Espera pela próxima ronda"
+                : $"Estás a sangrar! Tempo até morreres {Mathf.CeilToInt(BleedOutSecondsLeft)}s");
             return;
         }
 
@@ -217,7 +217,7 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
         }
 
         SetPrompt(target != null
-            ? $"Press [F] to revive ({Mathf.CeilToInt(target.BleedOutSecondsLeft)}s)"
+            ? $"Pressione [F] para reanimar ({Mathf.CeilToInt(target.BleedOutSecondsLeft)}s)"
             : null);
 
         if (target != null && !PerkMenu.IsOpen)

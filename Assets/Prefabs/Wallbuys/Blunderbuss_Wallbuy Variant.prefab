@@ -17,8 +17,16 @@ PrefabInstance:
       value: 2100
       objectReference: {fileID: 0}
     - target: {fileID: 1873472190182145089, guid: 7fc3f8c190bdd5e4599ba7bdc70c0730, type: 3}
+      propertyPath: buyPrompt
+      value: 'Pressione [F] para comprar {0} [{1}]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1873472190182145089, guid: 7fc3f8c190bdd5e4599ba7bdc70c0730, type: 3}
       propertyPath: weaponName
       value: Blunderbuss
+      objectReference: {fileID: 0}
+    - target: {fileID: 1873472190182145089, guid: 7fc3f8c190bdd5e4599ba7bdc70c0730, type: 3}
+      propertyPath: ownedPrompt
+      value: "J\xE1 tens {0}"
       objectReference: {fileID: 0}
     - target: {fileID: 1873472190182145089, guid: 7fc3f8c190bdd5e4599ba7bdc70c0730, type: 3}
       propertyPath: weaponPrefab
@@ -26,7 +34,7 @@ PrefabInstance:
       objectReference: {fileID: 5712255810809184627, guid: 17e7fa63f19c1ab488c429101edc55de, type: 3}
     - target: {fileID: 4273816160455613726, guid: 7fc3f8c190bdd5e4599ba7bdc70c0730, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 570326093
+      value: 1428434352
       objectReference: {fileID: 0}
     - target: {fileID: 8102755920593135952, guid: 7fc3f8c190bdd5e4599ba7bdc70c0730, type: 3}
       propertyPath: m_LocalPosition.x

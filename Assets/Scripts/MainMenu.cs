@@ -33,7 +33,7 @@ public class MainMenu : MonoBehaviour
     public MapOption[] maps =
     {
         new MapOption { displayName = "CASTELO",      sceneName = "Castelo" },
-        new MapOption { displayName = "SAMPLE SCENE", sceneName = "SampleScene" },
+        new MapOption { displayName = "CAMPO DE TIRO", sceneName = "SampleScene" },
     };
 
     [Header("Visual")]

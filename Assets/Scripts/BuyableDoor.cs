@@ -113,9 +113,9 @@ public class BuyableDoor : NetworkBehaviour
 
         promptShowedKey = HasRequiredKey;
         if (promptShowedKey)
-            localHUD.ShowPrompt($"Press [F] to open {doorName} [{cost}]");
+            localHUD.ShowPrompt($"Pressione [F] para abrir {doorName} [{cost}]");
         else
-            localHUD.ShowPrompt($"{doorName} is locked. Find the Key");
+            localHUD.ShowPrompt($"{doorName} está trancada. Encontre a Chave para abrir.");
         promptShowing = true;
     }
 

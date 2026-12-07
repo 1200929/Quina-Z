@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3307da69b2220484883eb2787d41eb74, type: 3}
   m_Name: lewis
   m_EditorClassIdentifier: Assembly-CSharp::FirearmData
-  weaponName: Lewis Gun
+  weaponName: Arma Lewis
   icon: {fileID: 21300000, guid: d4031fab38fc07840bf462a7a3063e60, type: 3}
   damage: 38
   impactForce: 650

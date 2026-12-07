@@ -39,9 +39,9 @@ public class GameOverScreen : MonoBehaviour
 
     private void Show(int zombiesKilled, int round, float secondsSurvived)
     {
-        if (killsText != null) killsText.text = "Zombies killed: " + zombiesKilled;
-        if (roundText != null) roundText.text = "Round reached: " + round;
-        if (timeText != null) timeText.text = "Time survived: " + FormatTime(secondsSurvived);
+        if (killsText != null) killsText.text = "Zombies mortos : " + zombiesKilled;
+        if (roundText != null) roundText.text = "Ronda alcançada: " + round;
+        if (timeText != null) timeText.text = "Tempo sobrevivido: " + FormatTime(secondsSurvived);
 
         if (panel != null) panel.SetActive(true);
 

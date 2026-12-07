@@ -71,6 +71,6 @@ public bool TrySpendPoints(int cost)
     private void UpdateUI()
     {
         if (pointsText != null)
-            pointsText.text = $"Points: {totalPoints.Value}";
+            pointsText.text = $"Pontos: {totalPoints.Value}";
     }
 }

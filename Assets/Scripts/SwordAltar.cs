@@ -44,9 +44,9 @@ public class SwordAltar : NetworkBehaviour
 
     [Header("Avisos")]
     public float maxUseDistance = 4f;
-    public string placePrompt = "Press [F] to place the sword pieces";
-    public string missingPrompt = "The altar needs the 3 sword pieces";
-    public string takePrompt = "Press [F] to take the Sword";
+    public string placePrompt = "Pressione [F] para colocar as partes da espada";
+    public string missingPrompt = "O altar precisa das 3 peças da espada";
+    public string takePrompt = "Pressione [F] para pegar a espada";
 
     private const byte Locked = 0, Assembling = 1, Ready = 2, Taken = 3;
     private readonly NetworkVariable<byte> state = new NetworkVariable<byte>(Locked);

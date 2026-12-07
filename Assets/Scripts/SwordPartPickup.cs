@@ -173,7 +173,7 @@ public class SwordPartPickup : NetworkBehaviour
         if (show && !promptShown)
         {
             if (localHUD == null) localHUD = FindAnyObjectByType<LocalPlayerHUD>();
-            if (localHUD != null) { localHUD.ShowPrompt($"Press [F] to pick up {partName}"); promptShown = true; }
+            if (localHUD != null) { localHUD.ShowPrompt($"Pressione [F] para apanhar {partName}"); promptShown = true; }
         }
         else if (!show && promptShown) HidePrompt();
 

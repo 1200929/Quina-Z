@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2223237054
+  GlobalObjectIdHash: 3226110473
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -79,8 +79,8 @@ MonoBehaviour:
   cost: 1300
   equipWhenBoughtInEmptySlot: 1
   blockIfAlreadyOwned: 1
-  buyPrompt: 'Press [F] to buy {0} [{1}]'
-  ownedPrompt: You already have {0}
+  buyPrompt: 'Pressione [F] para comprar {0} [{1}]'
+  ownedPrompt: "J\xE1 tens {0}"
   showWeaponImage: 1
   outlineMaterial: {fileID: 2100000, guid: 4edee97029867784c8a8acc0b86d3046, type: 2}
   imageWidth: 1.2

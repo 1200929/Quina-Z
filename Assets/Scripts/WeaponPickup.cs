@@ -81,7 +81,7 @@ public class WeaponPickup : NetworkBehaviour
         if (show && !promptShown)
         {
             if (localHUD == null) localHUD = FindAnyObjectByType<LocalPlayerHUD>();
-            if (localHUD != null) { localHUD.ShowPrompt($"Press [F] to pick up {displayName}"); promptShown = true; }
+            if (localHUD != null) { localHUD.ShowPrompt($"Pressione [F] para apanhar {displayName}"); promptShown = true; }
         }
         else if (!show && promptShown) HidePrompt();
 

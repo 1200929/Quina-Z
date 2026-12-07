@@ -26,9 +26,9 @@ public class WallBuy : NetworkBehaviour
 
     [Header("Texto no ecrã")]
     [Tooltip("{0} = nome da arma, {1} = custo")]
-    public string buyPrompt = "Press [F] to buy {0} [{1}]";
+    public string buyPrompt = "Pressione [F] para comprar {0} [{1}]";
     [Tooltip("{0} = nome da arma")]
-    public string ownedPrompt = "You already have {0}";
+    public string ownedPrompt = "Já tens {0}";
 
     [Header("Imagem da arma na parede")]
     public bool showWeaponImage = true;

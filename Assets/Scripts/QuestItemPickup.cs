@@ -87,7 +87,7 @@ public class QuestItemPickup : NetworkBehaviour
         if (!promptShown)
         {
             if (localHUD == null) localHUD = FindAnyObjectByType<LocalPlayerHUD>();
-            if (localHUD != null) { localHUD.ShowPrompt($"Press [F] to pick up {displayName}"); promptShown = true; }
+            if (localHUD != null) { localHUD.ShowPrompt($"Pressione [F] para apanhar {displayName}"); promptShown = true; }
         }
 
         var kb = Keyboard.current;

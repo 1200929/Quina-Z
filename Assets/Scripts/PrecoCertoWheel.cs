@@ -554,8 +554,8 @@ public class PrecoCertoWheel : NetworkBehaviour
     {
         switch (c)
         {
-            case WheelCategory.WorldWar: return "World War";
-            case WheelCategory.ColdWar: return "Cold War";
+            case WheelCategory.WorldWar: return "Guerra Mundial";
+            case WheelCategory.ColdWar: return "Guerra Fria";
             default: return c.ToString();
         }
     }

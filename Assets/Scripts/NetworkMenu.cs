@@ -102,7 +102,7 @@ public class NetworkMenu : MonoBehaviour
         }
         catch (Exception e)
         {
-            status = "Login failed: " + e.Message;
+            status = "Falha no login: " + e.Message;
             Debug.LogException(e);
             return false;
         }
@@ -112,7 +112,7 @@ public class NetworkMenu : MonoBehaviour
     private async void HostRelay()
     {
         busy = true;
-        status = "Creating game...";
+        status = "Criando jogo...";
         try
         {
             if (!await SignInAsync()) return;
@@ -129,7 +129,7 @@ public class NetworkMenu : MonoBehaviour
         }
         catch (Exception e)
         {
-            status = "Host failed: " + e.Message;
+            status = "Falha no host: " + e.Message;
             Debug.LogException(e);
         }
         finally { busy = false; }
@@ -139,7 +139,7 @@ public class NetworkMenu : MonoBehaviour
     private async void JoinRelay(string code)
     {
         busy = true;
-        status = "Joining...";
+        status = "A juntar...";
         try
         {
             if (!await SignInAsync()) return;
@@ -154,7 +154,7 @@ public class NetworkMenu : MonoBehaviour
         }
         catch (Exception e)
         {
-            status = "Join failed: " + e.Message;
+            status = "Falha ao juntar-se: " + e.Message;
             Debug.LogException(e);
         }
         finally { busy = false; }
@@ -172,8 +172,8 @@ public class NetworkMenu : MonoBehaviour
             if (nm.IsHost && !string.IsNullOrEmpty(currentJoinCode))
             {
                 GUILayout.BeginArea(new Rect(20, 20, 220, 60));
-                GUILayout.Label("Join code: " + currentJoinCode);
-                if (GUILayout.Button("Copy code")) GUIUtility.systemCopyBuffer = currentJoinCode;
+                GUILayout.Label("Código para convidar: " + currentJoinCode);
+                if (GUILayout.Button("Copiar código")) GUIUtility.systemCopyBuffer = currentJoinCode;
                 GUILayout.EndArea();
             }
             return;
@@ -199,20 +199,20 @@ public class NetworkMenu : MonoBehaviour
         GUILayout.BeginArea(new Rect(20, 20, 240, 260));
         GUI.enabled = !busy;
 
-        GUILayout.Label("— Online (Relay) —");
-        if (GUILayout.Button("Host online")) HostRelay();
+        GUILayout.Label("— Rede Online (Relay) —");
+        if (GUILayout.Button("Hospedar online")) HostRelay();
         joinCodeInput = GUILayout.TextField(joinCodeInput);
-        if (GUILayout.Button("Join with code")) JoinRelay(joinCodeInput);
+        if (GUILayout.Button("Juntar-se com código")) JoinRelay(joinCodeInput);
 
         GUILayout.Space(10);
-        GUILayout.Label("— Local network (IP) —");
-        if (GUILayout.Button("Host LAN"))
+        GUILayout.Label("— Rede Local (IP) —");
+        if (GUILayout.Button("Hospedar LAN"))
         {
             nm.GetComponent<UnityTransport>().SetConnectionData("127.0.0.1", 7777, "0.0.0.0");
             nm.StartHost();
         }
         ip = GUILayout.TextField(ip);
-        if (GUILayout.Button("Join LAN"))
+        if (GUILayout.Button("Juntar-se ao servidor LAN"))
         {
             nm.GetComponent<UnityTransport>().SetConnectionData(ip, 7777);
             nm.StartClient();

@@ -26,8 +26,8 @@ public class ForgeStation : NetworkBehaviour
     public float hammerDuration = 0f;
 
     [Header("Avisos")]
-    public string forgePrompt = "Press [F] to forge the blade";
-    public string missingPrompt = "You need a Metal Bar";
+    public string forgePrompt = "Pressione [F] para forjar a lâmina";
+    public string missingPrompt = "Precisa de uma Barra de Ferro";
     public float maxUseDistance = 4f;
 
     private const byte Idle = 0, Forging = 1, Done = 2;
