@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 551c7f46ce97eb24cab648efb3bdf7b0, type: 3}
+  m_Name: kar98k_carnation
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileData
+  weaponName: Kar98k com Cravo
+  icon: {fileID: 0}
+  damage: 0
+  impactForce: 1
+  movementSpeedMultiplier: 1.15
+  attackSound: {fileID: 8300000, guid: 1ed2d2d1a1b761e43b41fd2a4b2a5576, type: 3}
+  drawSound: {fileID: 8300000, guid: 23cfa6859f405094ab61f42bd8e2cf57, type: 3}
+  projectilePrefab: {fileID: 9041377995015859347, guid: 894baa88c1cde8d46bb69388c2a8b257, type: 3}
+  projectileSpeed: 65
+  gravityScale: 1
+  launchUpAngle: 0
+  spread: 0
+  lifetime: 15
+  alignToVelocity: 1
+  stickInSurfaces: 0
+  stuckLifetime: 20
+  bounciness: 0
+  surfaceFriction: 0.3
+  restSpeed: 0.6
+  pierceTargets: 0
+  stickInTargets: 0
+  initialRotation: {x: 0, y: 0, z: 0}
+  initialSpin: {x: 360, y: 0, z: 0}
+  spinRandomness: 120
+  bounceSpinTransfer: 0.8
+  bounceSpinKick: 90
+  spinDrag: 0.3
+  maxSpinSpeed: 1080
+  retrieveProjectiles: 0
+  ammoType: 
+  hitEnemySound: {fileID: 0}
+  hitWallSound: {fileID: 0}
+  minHitSoundSpeed: 1.5
+  explosionTrigger: 1
+  fuseTime: 3
+  explosionRadius: 25
+  explosionDamage: 350
+  explosionDamageAtEdge: 0
+  explosionForce: 5000
+  explosionNeedsLineOfSight: 1
+  startingAmmo: 5
+  maxAmmo: 5
+  canEquipWhenEmpty: 1
+  redrawAfterThrow: 0
+  releaseDelay: 0
+  cooldown: 1
+  requiresReload: 1
+  reloadTime: 1.6
+  reloadSound: {fileID: 8300000, guid: 1b10ebec56a4f8c4da9b2c03c693576d, type: 3}
