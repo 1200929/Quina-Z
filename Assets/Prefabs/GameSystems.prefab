@@ -1914,7 +1914,7 @@ MonoBehaviour:
     - weapon: {fileID: 1965139093139232967, guid: a811ac46e3b0d80439ab8f92ab50e127, type: 3}
       description: Granada de impacto, quantidade e raio de dano limitado.
       weight: 1
-  choicesShown: 5
+  choicesShown: 3
   slot: 0
   showDelay: 1
   debugLogs: 1
