@@ -115,7 +115,11 @@ public class PerkMenu : MonoBehaviour
         }
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         if (!IsOpen || ChatBox.IsTyping) return; // a escrever no chat, 1/2/3 não escolhem perks
+=======
+        if (!perkSelectionOpen) return;
+>>>>>>> Stashed changes
 =======
         if (!perkSelectionOpen) return;
 >>>>>>> Stashed changes
