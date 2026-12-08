@@ -70,6 +70,7 @@ public class NetworkMenu : MonoBehaviour
     public void BackToMenu()
     {
         MenuLaunch.Error = string.IsNullOrEmpty(status) ? "A ligação falhou." : status;
+        HostDisconnectHandler.Suppress = true;
 
         var nm = NetworkManager.Singleton;
         if (nm != null)

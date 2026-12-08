@@ -138,6 +138,8 @@ public class PauseMenu : MonoBehaviour
         MenuLaunch.Clear();
         MenuLaunch.Error = ""; // voltar por vontade própria não é um erro de ligação
 
+        HostDisconnectHandler.Suppress = true; // saída voluntária: não mostrar "o host abandonou"
+
         var nm = NetworkManager.Singleton;
         if (nm != null)
         {

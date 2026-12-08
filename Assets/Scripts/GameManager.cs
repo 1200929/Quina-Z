@@ -41,6 +41,10 @@ public class GameManager : NetworkBehaviour
         if (FindFirstObjectByType<PauseMenu>() == null)
             new GameObject("PauseMenu", typeof(PauseMenu));
 
+        // Se o host sair, os clientes voltam ao Menu Principal com uma mensagem. Também se cria sozinho.
+        if (FindFirstObjectByType<HostDisconnectHandler>() == null)
+            new GameObject("HostDisconnectHandler", typeof(HostDisconnectHandler));
+
         // Cria o chat (ENTER para escrever) sozinho. Não precisas de o pôr na cena.
         if (FindFirstObjectByType<ChatBox>() == null)
             new GameObject("ChatBox", typeof(ChatBox));
