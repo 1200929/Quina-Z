@@ -20,11 +20,11 @@ bow
 scarl
 p08
 lewis gun
+fabarm stf 12
 
 //missing sound
 
 //RIGGED
-fabarm stf 12
 
 //MODELS
 
