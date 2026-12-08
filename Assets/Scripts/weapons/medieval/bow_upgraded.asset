@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 551c7f46ce97eb24cab648efb3bdf7b0, type: 3}
+  m_Name: bow_upgraded
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileData
+  weaponName: Arco e Flecha Melhorado
+  icon: {fileID: 21300000, guid: 714ee7c8ccc621a45a84aa7278ebc9e1, type: 3}
+  damage: 70
+  impactForce: 375
+  movementSpeedMultiplier: 1
+  attackSound: {fileID: 8300000, guid: d241ec57c2095204b917ad7587ae4be1, type: 3}
+  drawSound: {fileID: 8300000, guid: ae730d03d4c96b446b391372119c8e5d, type: 3}
+  projectilePrefab: {fileID: 6907981159327520475, guid: 483b76f90b6c3cc4bb1c6db82de40563, type: 3}
+  projectileSpeed: 90
+  gravityScale: 1
+  launchUpAngle: 0
+  spread: 0.05
+  lifetime: 30
+  alignToVelocity: 1
+  stickInSurfaces: 1
+  stuckLifetime: 45
+  bounciness: 0
+  surfaceFriction: 0.3
+  restSpeed: 0.6
+  pierceTargets: 2
+  stickInTargets: 1
+  initialRotation: {x: 0, y: 0, z: 0}
+  initialSpin: {x: 0, y: 0, z: 0}
+  spinRandomness: 120
+  bounceSpinTransfer: 0.8
+  bounceSpinKick: 90
+  spinDrag: 0.3
+  maxSpinSpeed: 1080
+  retrieveProjectiles: 1
+  ammoType: Arrow
+  hitEnemySound: {fileID: 8300000, guid: 43a4cfb5871b89c4ab9af6edaee603d2, type: 3}
+  hitWallSound: {fileID: 8300000, guid: 5929db6d21e3fdc4a976a73fe89339ca, type: 3}
+  minHitSoundSpeed: 1.5
+  explosionTrigger: 0
+  fuseTime: 3
+  explosionRadius: 3.75
+  explosionDamage: 115
+  explosionDamageAtEdge: 0.2
+  explosionForce: 700
+  explosionNeedsLineOfSight: 1
+  startingAmmo: 15
+  maxAmmo: 20
+  canEquipWhenEmpty: 1
+  redrawAfterThrow: 0
+  releaseDelay: 1.17
+  cooldown: 0.05
+  requiresReload: 1
+  reloadTime: 1.67
+  reloadSound: {fileID: 8300000, guid: 24dff20a547045c45bc3150082aaade2, type: 3}

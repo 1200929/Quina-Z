@@ -1907,13 +1907,16 @@ MonoBehaviour:
     weapons:
     - weapon: {fileID: 5685023107342810759, guid: 56143726dd5eb6748948ac07ae570db1, type: 3}
       description: "Arma de fogo que dispara v\xE1rios proj\xE9teis a curto alcance. "
-      weight: 5
+      weight: 3
     - weapon: {fileID: 5712255810809184627, guid: 17e7fa63f19c1ab488c429101edc55de, type: 3}
       description: "Arma de fogo que dispara v\xE1rios proj\xE9teis a m\xE9dio alcance."
-      weight: 4
+      weight: 2
     - weapon: {fileID: 1965139093139232967, guid: a811ac46e3b0d80439ab8f92ab50e127, type: 3}
       description: Granada de impacto, quantidade e raio de dano limitado.
       weight: 1
+    - weapon: {fileID: 2378279613410687096, guid: 6b247e1fd65935f41b6c1e93122d4149, type: 3}
+      description: Arma de corpo-a-corpo equilibrada em termos de alcance e dano.
+      weight: 4
   choicesShown: 3
   slot: 0
   showDelay: 1

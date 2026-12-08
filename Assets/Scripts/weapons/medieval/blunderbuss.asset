@@ -19,10 +19,10 @@ MonoBehaviour:
   movementSpeedMultiplier: 0.85
   attackSound: {fileID: 8300000, guid: 4127f6e5eafa8c748945b72c90f23b41, type: 3}
   drawSound: {fileID: 8300000, guid: 78d5a7afc9a58fa4b9fdbd46b2c4fb6f, type: 3}
-  pellets: 12
-  range: 125
+  pellets: 16
+  range: 50
   damageAtMaxRange: 0.35
-  falloffStartDistance: 25
+  falloffStartDistance: 10
   penetrableLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -51,8 +51,8 @@ MonoBehaviour:
   autoCycleAfterShot: 1
   cycleDelayAfterShot: 0.35
   cycleSound: {fileID: 0}
-  spreadStationary: 3.5
-  spreadMoving: 5.5
+  spreadStationary: 2.5
+  spreadMoving: 4
   spreadWorsenTime: 0.15
   spreadRecoverTime: 0.2
   bloomPerShot: 3

@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 551c7f46ce97eb24cab648efb3bdf7b0, type: 3}
+  m_Name: spear_upgraded
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileData
+  weaponName: "Lan\xE7a Melhorada"
+  icon: {fileID: 21300000, guid: 7d68e7349fe624d478cac26e7762f4e3, type: 3}
+  damage: 120
+  impactForce: 1350
+  movementSpeedMultiplier: 0.8
+  attackSound: {fileID: 8300000, guid: 9c5d4941b5eec8042811aab8e3a2a68c, type: 3}
+  drawSound: {fileID: 8300000, guid: 0218ba07c939a9b4eacc57f681c74850, type: 3}
+  projectilePrefab: {fileID: 4281097995286903805, guid: 4a5d9270c5dd9f24bae66c1a97c408dd, type: 3}
+  projectileSpeed: 25
+  gravityScale: 1
+  launchUpAngle: 2
+  spread: 0.05
+  lifetime: 45
+  alignToVelocity: 1
+  stickInSurfaces: 1
+  stuckLifetime: 60
+  bounciness: 0
+  surfaceFriction: 0.3
+  restSpeed: 0.6
+  pierceTargets: 3
+  stickInTargets: 1
+  initialRotation: {x: 0, y: 0, z: 0}
+  initialSpin: {x: 0, y: 0, z: 0}
+  spinRandomness: 120
+  bounceSpinTransfer: 0.8
+  bounceSpinKick: 90
+  spinDrag: 0.3
+  maxSpinSpeed: 1080
+  retrieveProjectiles: 1
+  ammoType: Spear
+  hitEnemySound: {fileID: 8300000, guid: 17429417b9af543409e6fd485b9004af, type: 3}
+  hitWallSound: {fileID: 8300000, guid: 41679d0bcb301c14b9defe0dc5ff079b, type: 3}
+  minHitSoundSpeed: 1.5
+  explosionTrigger: 0
+  fuseTime: 3
+  explosionRadius: 3
+  explosionDamage: 30
+  explosionDamageAtEdge: 0
+  explosionForce: 20
+  explosionNeedsLineOfSight: 1
+  startingAmmo: 7
+  maxAmmo: 10
+  canEquipWhenEmpty: 0
+  redrawAfterThrow: 1
+  releaseDelay: 0.45
+  cooldown: 0.8
+  requiresReload: 0
+  reloadTime: 1.2
+  reloadSound: {fileID: 0}

@@ -20,7 +20,7 @@ MonoBehaviour:
   attackSound: {fileID: 8300000, guid: 0a745b361ef159d4e8869f3cb925d000, type: 3}
   drawSound: {fileID: 8300000, guid: d3edc977b12fa7b4b8bd7660a4701322, type: 3}
   range: 2.2
-  rayRadius: 0.1
+  rayRadius: 0.15
   arcStartYaw: 20
   arcEndYaw: -20
   arcStartPitch: -42
