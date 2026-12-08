@@ -1581,7 +1581,7 @@ MonoBehaviour:
   timeBetweenWaves: 8
   perkSelectionTime: 15
   spawnDelay: 2
-  extraZombiesPerPlayer: 0.7
+  extraZombiesPerPlayer: 0.5
   scaleCamelRounds: 1
   scaleMapLimit: 0
   camelPrefab: {fileID: 2607550574637162052, guid: 6e11b12fb27a3a544b3b7a5e4ca7581e, type: 3}
