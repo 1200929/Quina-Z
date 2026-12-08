@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Castelo.unity
     guid: e4cb25e35a9fd1246bed22adacfb0f12
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
+    path: Assets/Scenes/Masmorra.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

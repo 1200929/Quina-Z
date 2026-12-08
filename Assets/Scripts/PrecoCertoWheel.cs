@@ -87,7 +87,7 @@ public struct WheelSpinData : INetworkSerializable, System.IEquatable<WheelSpinD
 /// Roda do Preço Certo. Põe este script na raiz do prefab "precocerto_wheel".
 /// O jogador carrega em [F], a roda gira (de graça), e para num número (aleatório).
 /// Cada número tem uma categoria de armas; sai uma arma à sorte dessa categoria.
-/// Ao interagir outra vez, o jogador que girou troca a arma que tem na mão pelo prémio.
+/// Ao interagir outra vez, o jogador que girou recebe o prémio num slot livre (se não houver, troca a arma que tem na mão).
 ///
 /// Multijogador: o servidor decide tudo (pagamento, número, arma); os clientes só animam.
 /// </summary>
@@ -367,8 +367,8 @@ public class PrecoCertoWheel : NetworkBehaviour
         Weapon prize = GetPrizeWeapon();
         if (weaponManager == null || prize == null) { ResetWheel(); return; }
 
-        // Troca a arma que o jogador tem na mão (mesma lógica da WallBuy).
-        weaponManager.GiveWeapon(prize, weaponManager.activeSlotIndex.Value);
+        // Slot livre primeiro; com os slots todos cheios, troca a arma que o jogador tem na mão
+        weaponManager.PickUpWeapon(prize);
         ResetWheel();
     }
 

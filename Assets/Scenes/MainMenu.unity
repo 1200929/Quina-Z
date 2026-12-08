@@ -368,6 +368,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   gameSceneName: Castelo
+  maps:
+  - displayName: CASTELO
+    sceneName: Castelo
+  - displayName: MASMORRA
+    sceneName: Masmorra
   backgroundImage: {fileID: 2800000, guid: 3176f075fac11c448840f5824c63f16d, type: 3}
   loadingImage: {fileID: 2800000, guid: b055e0fd088d98547b2346caada4fce3, type: 3}
   font: {fileID: 0}

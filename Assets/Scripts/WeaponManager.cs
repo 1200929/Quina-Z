@@ -189,6 +189,30 @@ public class WeaponManager : NetworkBehaviour
         newWeapon.slotIndex.Value = slotIndex;
     }
 
+    /// <summary>Primeiro slot vazio, ou -1 se estiverem todos ocupados.</summary>
+    public int FindEmptySlot()
+    {
+        for (int i = 0; i < inventory.Length; i++)
+            if (inventory[i] == null) return i;
+        return -1;
+    }
+
+    /// <summary>
+    /// Dá uma arma apanhada: vai para o primeiro slot livre; só se estiverem todos ocupados
+    /// é que substitui a arma que o jogador tem na mão. Só no servidor.
+    /// </summary>
+    public void PickUpWeapon(Weapon weaponPrefab, bool equip = true)
+    {
+        if (!IsServer || weaponPrefab == null) return;
+
+        int slot = FindEmptySlot();
+        if (slot < 0) slot = activeSlotIndex.Value;
+
+        GiveWeapon(weaponPrefab, slot);
+
+        if (equip) activeSlotIndex.Value = slot;
+    }
+
     public void RegisterWeapon(Weapon newWeapon, int slotIndex)
     {
         if (slotIndex < 0 || slotIndex >= inventory.Length) return;
