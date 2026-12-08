@@ -76,7 +76,7 @@ public class Projectile : NetworkBehaviour
     public Vector3 Center => CenterWorld;
 
     private static readonly RaycastHit[] sweepBuffer = new RaycastHit[16];
-    private static readonly Collider[] overlapBuffer = new Collider[64];
+    private static readonly Collider[] overlapBuffer = new Collider[1024];
 
     // ---------------------------------------------------------------- Network / pickup
     public override void OnNetworkSpawn()
