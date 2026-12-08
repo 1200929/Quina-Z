@@ -47,6 +47,7 @@ public class GameOverScreen : MonoBehaviour
     {
         GameManager.GameOver -= Show;
         if (restartButton != null) restartButton.onClick.RemoveListener(OnRestartClicked);
+        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
     private void Show(int zombiesKilled, int round, float secondsSurvived)
