@@ -6,3 +6,10 @@ Wheel Spin sound.mp3 by roulettevision -- https://freesound.org/s/420891/ -- Lic
 
 wheel_end
 Serene ding ding.wav by ConBlast -- https://freesound.org/s/562975/ -- License: Creative Commons 0
+
+well_use
+metal bucket kicked 02 by deathpunk -- https://freesound.org/s/795711/ -- License: Attribution 4.0
+ChainWrapping.wav by richardemoore -- https://freesound.org/s/362859/ -- License: Attribution NonCommercial 4.0
+
+well_done
+Dropping stone in well 3 by jorickhoofd -- https://freesound.org/s/160115/ -- License: Attribution 4.0

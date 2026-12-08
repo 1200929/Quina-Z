@@ -190,7 +190,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2179611743
+  GlobalObjectIdHash: 2519222256
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -303,7 +303,7 @@ MonoBehaviour:
   pitchFollowsSpeed: 1
   pitchRange: {x: 0.6, y: 1}
   spinPromptText: Prima [F] para girar a Roda
-  swapPrompt: 'Saiu o {1}! Prima [F] para Trocar Arma: {0}'
+  swapPrompt: 'Saiu {1}! Prima [F] para Trocar Arma: {0}'
   busyPrompt: "A roda est\xE1 a ser usada"
   debugLog: 0
   previewSlice: 0

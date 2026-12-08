@@ -96,7 +96,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2353699038
+  GlobalObjectIdHash: 2375341974
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -124,7 +124,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieHealth
   ShowTopMostFoldoutHeaderGroup: 1
-  maxHealth: 800
+  maxHealth: 600
   headName: head
   headMultiplier: 2
   killReward: 250
@@ -225,6 +225,9 @@ MonoBehaviour:
   trotSpeed: 5
   rageAttackCooldownMultiplier: 0.6
   rageAttackAnimSpeed: 1.4
+  chargeSound: {fileID: 8300000, guid: fdef9ec208a36f7488cf781f2ea6e1bd, type: 3}
+  chargeSoundVolume: 1
+  chargeSoundMaxDistance: 40
   debugLogs: 0
 --- !u!114 &-377027302055575844
 MonoBehaviour:

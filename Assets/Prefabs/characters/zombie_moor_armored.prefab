@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieAI
   ShowTopMostFoldoutHeaderGroup: 1
-  attackDamage: 30
+  attackDamage: 25
   attackRange: 2
   attackCooldown: 0.5
 --- !u!95 &9094906220574353339

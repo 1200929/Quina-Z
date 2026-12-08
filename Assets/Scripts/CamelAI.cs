@@ -80,6 +80,13 @@ public class CamelAI : ZombieAI
     [Tooltip("Velocidade da animacao Head_But na fase 2.")]
     public float rageAttackAnimSpeed = 1.4f;
 
+    [Header("Som")]
+    [Tooltip("Tocado em todas as máquinas quando o camelo arranca para a charge (depois do aviso).")]
+    public AudioClip chargeSound;
+    [Range(0f, 1f)] public float chargeSoundVolume = 1f;
+    [Tooltip("Além desta distância (metros) o som já não se ouve.")]
+    [Min(1f)] public float chargeSoundMaxDistance = 40f;
+
     [Header("Debug")]
     [Tooltip("Escreve na Console cada mudanca de estado (para ver se a Head_But e pedida).")]
     public bool debugLogs = false;
@@ -88,6 +95,7 @@ public class CamelAI : ZombieAI
 
     private Animator animator;
     private ZombieHealth health;
+    private AudioSource chargeSource;
 
     private Mode mode = Mode.Chase;
     private bool enraged;
@@ -116,6 +124,14 @@ public class CamelAI : ZombieAI
         animator = GetComponentInChildren<Animator>(true);
         health = GetComponent<ZombieHealth>();
 
+        chargeSource = gameObject.AddComponent<AudioSource>();
+        chargeSource.playOnAwake = false;
+        chargeSource.loop = false;
+        chargeSource.spatialBlend = 1f; // som 3D, sai do camelo
+        chargeSource.rolloffMode = AudioRolloffMode.Linear;
+        chargeSource.minDistance = 2f;
+        chargeSource.maxDistance = chargeSoundMaxDistance;
+
         // Avisos uteis na Console
         if (GetComponents<ZombieAI>().Length > 1)
             Debug.LogError($"{name}: ha mais do que um ZombieAI/CamelAI neste objeto. Remove o ZombieAI antigo (o CamelAI ja e um ZombieAI), senao os dois controlam o agente e o ZombieAI da dano sem animacao.", this);
@@ -143,7 +159,7 @@ public class CamelAI : ZombieAI
         base.OnNetworkSpawn(); // o ZombieAI desliga o agente e este script nos clientes
 
         animState.OnValueChanged += OnAnimStateChanged;
-        PlayAnim((AnimState)animState.Value); // para quem entra a meio
+        PlayAnim((AnimState)animState.Value, false); // para quem entra a meio (sem repetir o som de uma charge que já vai a meio)
 
         if (IsServer && agent != null)
         {
@@ -465,8 +481,11 @@ public class CamelAI : ZombieAI
         PlayAnim((AnimState)current);
     }
 
-    private void PlayAnim(AnimState s)
+    private void PlayAnim(AnimState s, bool playSound = true)
     {
+        if (playSound && s == AnimState.Charge && chargeSound != null)
+            chargeSource.PlayOneShot(chargeSound, chargeSoundVolume);
+
         if (animator == null) return;
 
         string clip = walkState;

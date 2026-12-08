@@ -87,8 +87,8 @@ MonoBehaviour:
   weaponHolder: {fileID: 3242033293110724168}
   startingWeapons:
   - {fileID: 0}
-  - {fileID: 4490126374879593060, guid: 050b70822a04f6845ba8e841fd5c54a5, type: 3}
-  - {fileID: 6136893295068095737, guid: 0b7cafe78747c274383d3fb8b3e62132, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
   roundEndAmmoPercent: 0.25
   playerAudioSource: {fileID: 4579064891515738}
   playerCamera: {fileID: 7382705827130587788}
@@ -229,11 +229,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   ShowTopMostFoldoutHeaderGroup: 1
   maxHealth: 100
-  regenCapPercent: 0.25
+  regenCapPercent: 0.35
   regenCapPerLevel: 0.05
-  regenPerSecond: 1
+  regenPerSecond: 2
   regenDelay: 3
-  roundEndHealPercent: 0.25
+  roundEndHealPercent: 0.35
   bleedOutTime: 45
   reviveRange: 2.5
   reviveHealthPercent: 0.5

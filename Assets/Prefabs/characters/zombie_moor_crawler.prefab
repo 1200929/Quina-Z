@@ -36,6 +36,10 @@ PrefabInstance:
       propertyPath: attackStates.Array.size
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1941017884186306127, guid: 8c493b76c10affc448c52a52acb46408, type: 3}
+      propertyPath: attackDamage
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 2607550574637162052, guid: 8c493b76c10affc448c52a52acb46408, type: 3}
       propertyPath: m_Name
       value: zombie_moor_crawler

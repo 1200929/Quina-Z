@@ -126,7 +126,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieAI
   ShowTopMostFoldoutHeaderGroup: 1
-  attackDamage: 30
+  attackDamage: 18
   attackRange: 2
   attackCooldown: 0.5
 --- !u!95 &9094906220574353339
@@ -167,10 +167,7 @@ MonoBehaviour:
   maxHealth: 100
   headName: spine.005
   headMultiplier: 2.5
-  headPoints: 50
-  legPoints: 20
-  torsoPoints: 10
-  killBonus: 90
+  killReward: 80
   hitboxLayerName: ZombieHitbox
   corpseLayerName: Corpse
   playerLayerName: Player
