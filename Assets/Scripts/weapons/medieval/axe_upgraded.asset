@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeleeData
   weaponName: Machado de Guerra Melhorado
   icon: {fileID: 21300000, guid: 77cbe6867d6a5f240a901ea725057353, type: 3}
-  damage: 80
+  damage: 90
   impactForce: 315
   movementSpeedMultiplier: 1
   attackSound: {fileID: 8300000, guid: b325ff321441f544f8cca2566cbf8506, type: 3}
   drawSound: {fileID: 8300000, guid: 01c1db63e8609964381af6a055272601, type: 3}
-  range: 2.5
+  range: 2.6
   rayRadius: 0.15
   arcStartYaw: 38
   arcEndYaw: -38

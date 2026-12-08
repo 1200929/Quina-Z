@@ -19,17 +19,17 @@ MonoBehaviour:
   movementSpeedMultiplier: 0.92
   attackSound: {fileID: 8300000, guid: ed26632e9041be64689690c36cf66583, type: 3}
   drawSound: {fileID: 8300000, guid: 9a8e90ae6898c424a94c76d0e7e7a0ac, type: 3}
-  range: 2.55
+  range: 2.6
   rayRadius: 0.15
   arcStartYaw: 45
   arcEndYaw: -45
   arcStartPitch: -5.5
   arcEndPitch: 5.5
-  hitDelay: 0.6
+  hitDelay: 0.55
   swingDuration: 0.2
   rayInterval: 0.04
   cooldown: 1
-  maxTargetsPerSwing: 3
+  maxTargetsPerSwing: 4
   holdToAttack: 1
   stopSwingOnHit: 0
   hitEnemySound: {fileID: 8300000, guid: 95e34772ccc06e646b5288a13c2a1a60, type: 3}

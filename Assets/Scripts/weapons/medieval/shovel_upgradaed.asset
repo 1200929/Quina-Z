@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeleeData
   weaponName: "P\xE1 da Padeira de Aljubarrota Melhorada"
   icon: {fileID: 21300000, guid: a2deb3c9adfe7084083aa0fb473b10e1, type: 3}
-  damage: 100
+  damage: 115
   impactForce: 625
   movementSpeedMultiplier: 0.85
   attackSound: {fileID: 8300000, guid: 5b7ff72c06e30cd488510645ef693399, type: 3}
@@ -25,7 +25,7 @@ MonoBehaviour:
   arcEndYaw: -1
   arcStartPitch: 8
   arcEndPitch: 1
-  hitDelay: 0.54
+  hitDelay: 0.5
   swingDuration: 0.16
   rayInterval: 0.04
   cooldown: 0.55
