@@ -197,13 +197,39 @@ public class WeaponManager : NetworkBehaviour
         return -1;
     }
 
+    /// <summary>Slot onde o jogador já tem esta arma, ou -1 se não a tiver.</summary>
+    public int FindOwnedSlot(Weapon weaponPrefab)
+    {
+        if (weaponPrefab == null || weaponPrefab.BaseData == null) return -1;
+
+        for (int i = 0; i < inventory.Length; i++)
+            if (inventory[i] != null && inventory[i].BaseData == weaponPrefab.BaseData) return i;
+        return -1;
+    }
+
+    // A munição vive na cópia das armas do dono, por isso é ele que a recebe
+    [Rpc(SendTo.Owner)]
+    private void RefillAmmoRpc(int slot)
+    {
+        Weapon weapon = GetWeapon(slot);
+        if (weapon != null) weapon.AddReserveAmmoFraction(1f); // enche a reserva
+    }
+
     /// <summary>
-    /// Dá uma arma apanhada: vai para o primeiro slot livre; só se estiverem todos ocupados
+    /// Dá uma arma apanhada. Se o jogador já a tiver, recebe munição. Senão vai para o primeiro slot livre; só se estiverem todos ocupados
     /// é que substitui a arma que o jogador tem na mão. Só no servidor.
     /// </summary>
     public void PickUpWeapon(Weapon weaponPrefab, bool equip = true)
     {
         if (!IsServer || weaponPrefab == null) return;
+
+        int owned = FindOwnedSlot(weaponPrefab);
+        if (owned >= 0)
+        {
+            RefillAmmoRpc(owned);
+            if (equip) activeSlotIndex.Value = owned;
+            return;
+        }
 
         int slot = FindEmptySlot();
         if (slot < 0) slot = activeSlotIndex.Value;

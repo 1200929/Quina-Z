@@ -165,8 +165,12 @@ public class PrecoCertoWheel : NetworkBehaviour
     // ------------------------------------------------------------------ Textos
     [Header("Textos no ecrã")]
     public string spinPromptText = "Prima [F] para girar a Roda";
-    [Tooltip("{0} = nome da arma, {1} = número, {2} = categoria")]
-    public string swapPrompt = "Saiu o {1}! Prima [F] para Trocar Arma: {0}";
+    [Tooltip("Arma nova. {0} = nome da arma, {1} = categoria")]
+    public string prizePrompt = "Saiu {1}! Prima [F] para Apanhar: {0}";
+    [Tooltip("Arma repetida. {0} = nome da arma, {1} = categoria")]
+    public string ammoPrompt = "Saiu {1}! Prima [F] para receber Munição: {0}";
+    [Tooltip("Arma corpo-a-corpo repetida (não usa munição). {0} = nome da arma, {1} = categoria")]
+    public string ownedMeleePrompt = "Saiu {1}! Já tens {0}. Prima [F] para a equipar";
     public string busyPrompt = "A roda está a ser usada";
 
     // ------------------------------------------------------------------ Debug / calibração
@@ -544,10 +548,18 @@ public class PrecoCertoWheel : NetworkBehaviour
             ? (prize.BaseData != null ? prize.BaseData.weaponName : prize.name)
             : "?";
 
-        int slice = resultSlice.Value;
-        string number = slice >= 0 && slice < slices.Length ? slices[slice].number.ToString() : "?";
         string category = prizeCategory.Value >= 0 ? CategoryDisplayName((WheelCategory)prizeCategory.Value) : "?";
-        return string.Format(swapPrompt, weaponName, number, category);
+
+        // Escolhe o texto conforme o jogador local já tenha ou não esta arma
+        var nm = NetworkManager.Singleton;
+        NetworkObject player = nm.LocalClient != null ? nm.LocalClient.PlayerObject : null;
+        var weaponManager = player != null ? player.GetComponent<WeaponManager>() : null;
+
+        string format = prizePrompt;
+        if (weaponManager != null && weaponManager.FindOwnedSlot(prize) >= 0)
+            format = prize is WeaponMelee ? ownedMeleePrompt : ammoPrompt;
+
+        return string.Format(format, weaponName, category);
     }
 
     private static string CategoryDisplayName(WheelCategory c)
@@ -556,6 +568,8 @@ public class PrecoCertoWheel : NetworkBehaviour
         {
             case WheelCategory.WorldWar: return "Guerra Mundial";
             case WheelCategory.ColdWar: return "Guerra Fria";
+            case WheelCategory.Modern: return "Arma Moderna";
+            case WheelCategory.Mythic: return "Arma Mítica";
             default: return c.ToString();
         }
     }
