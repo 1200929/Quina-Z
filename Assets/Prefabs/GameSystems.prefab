@@ -1577,10 +1577,13 @@ MonoBehaviour:
   startKey: 16
   zombiesPerWave: 05000000080000000c00000013000000180000001e000000i
   zombiePrefab: {fileID: 2607550574637162052, guid: 8c493b76c10affc448c52a52acb46408, type: 3}
-  maxZombiesOnMap: 30
+  maxZombiesOnMap: 25
   timeBetweenWaves: 8
   perkSelectionTime: 15
   spawnDelay: 2
+  extraZombiesPerPlayer: 0.7
+  scaleCamelRounds: 1
+  scaleMapLimit: 0
   camelPrefab: {fileID: 2607550574637162052, guid: 6e11b12fb27a3a544b3b7a5e4ca7581e, type: 3}
   enableCamelRounds: 1
   camelFirstRound: 5
