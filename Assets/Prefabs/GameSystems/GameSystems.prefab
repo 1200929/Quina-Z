@@ -2436,6 +2436,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawner
   ShowTopMostFoldoutHeaderGroup: 1
+  startKey: 16
   zombiesPerWave: 060000000a0000000f00000014000000180000001e000000i
   zombiePrefab: {fileID: 2607550574637162052, guid: 8c493b76c10affc448c52a52acb46408, type: 3}
   maxZombiesOnMap: 30
@@ -2452,6 +2453,10 @@ MonoBehaviour:
   camelMaxPerRound: 0
   maxCamelsOnMap: 0
   camelSpawnDelay: 1.5
+  armoredZombiePrefab: {fileID: 0}
+  armoredFraction: 0.1
+  crawlerZombiePrefab: {fileID: 0}
+  crawlerFraction: 0.2
   spawnPoints:
   - {fileID: 1135801972207037346}
   waveText: {fileID: 7897312794242495471}

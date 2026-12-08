@@ -91,7 +91,7 @@ public class QuestItemPickup : NetworkBehaviour
         }
 
         var kb = Keyboard.current;
-        if (kb != null && kb.fKey.wasPressedThisFrame) PickUpRpc();
+        if (kb != null && !ChatBox.IsTyping && kb.fKey.wasPressedThisFrame) PickUpRpc();
     }
 
     private void HidePrompt()

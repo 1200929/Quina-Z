@@ -162,7 +162,7 @@ public class ZombieSpawner : NetworkBehaviour
         if (!gameStarted.Value)
         {
             var kb = UnityEngine.InputSystem.Keyboard.current;
-            if (IsHost && kb != null && kb[startKey].wasPressedThisFrame) BeginGame();
+            if (IsHost && kb != null && !ChatBox.IsTyping && kb[startKey].wasPressedThisFrame) BeginGame();
             return;
         }
 

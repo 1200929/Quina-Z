@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3307da69b2220484883eb2787d41eb74, type: 3}
   m_Name: glock17_fullauto
   m_EditorClassIdentifier: Assembly-CSharp::FirearmData
-  weaponName: Glock 17
+  weaponName: "Glock 17 | Autom\xE1tico"
   icon: {fileID: 21300000, guid: 2bd9ddf40d3a7e3438ad276a4925deba, type: 3}
   damage: 14
   impactForce: 90

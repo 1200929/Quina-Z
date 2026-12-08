@@ -1,17 +1,22 @@
 draw
+Whoosh (Clothing Drag) by JonasTisell -- https://freesound.org/s/496188/ -- License: Creative Commons 0
 
 pump
 A SPAS 12 shotgun being loaded with 3 shells and cocked by serøutōnin--deprivəd -- https://freesound.org/s/882671/ -- License: Creative Commons 0
 
 reload_start
+Whoosh (Clothing Drag) by JonasTisell -- https://freesound.org/s/496188/ -- License: Creative Commons 0
 
 reload_mid
 A SPAS 12 shotgun being loaded with 3 shells and cocked by serøutōnin--deprivəd -- https://freesound.org/s/882671/ -- License: Creative Commons 0
+Whoosh (Clothing Drag) by JonasTisell -- https://freesound.org/s/496188/ -- License: Creative Commons 0
 
 reload_end
+Punches and hits by DSPena -- https://freesound.org/s/241950/ -- License: Creative Commons 0
 
 reload_pump
 A SPAS 12 shotgun being loaded with 3 shells and cocked by serøutōnin--deprivəd -- https://freesound.org/s/882671/ -- License: Creative Commons 0
+Punches and hits by DSPena -- https://freesound.org/s/241950/ -- License: Creative Commons 0
 
 fire
 Shotgun - Fire.wav by AbuNijmeh -- https://freesound.org/s/318973/ -- License: Creative Commons 0

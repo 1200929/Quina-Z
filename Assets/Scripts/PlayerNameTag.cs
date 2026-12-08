@@ -26,6 +26,9 @@ public class PlayerNameTag : NetworkBehaviour
             NetworkVariableReadPermission.Everyone,
             NetworkVariableWritePermission.Owner);
 
+    /// <summary>Nome deste jogador (o servidor usa-o para assinar as mensagens do chat).</summary>
+    public string PlayerName => playerName.Value.ToString();
+
     private PlayerHealth health;
     private TextMeshPro label;
     private Camera cam;

@@ -68,6 +68,7 @@ public class PauseMenu : MonoBehaviour
     {
         var kb = Keyboard.current;
         if (kb == null || !kb.escapeKey.wasPressedThisFrame || leaving) return;
+        if (ChatBox.IsTyping || ChatBox.ClosedThisFrame) return; // este ESC é para fechar o chat
 
         if (IsOpen) Close(true);
         else Open();

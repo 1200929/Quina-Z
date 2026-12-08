@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3307da69b2220484883eb2787d41eb74, type: 3}
   m_Name: g3a3_upgraded
   m_EditorClassIdentifier: Assembly-CSharp::FirearmData
-  weaponName: 'G3A3 '
+  weaponName: 'G3A3 | Rajada '
   icon: {fileID: 21300000, guid: 753a2797de60fc446b549a4489e80d95, type: 3}
   damage: 34
   impactForce: 350

@@ -172,7 +172,7 @@ public class BuyableDoor : NetworkBehaviour
         if (!promptShowing || promptShowedKey != HasRequiredKey) ShowPrompt();
 
         var kb = Keyboard.current;
-        if (kb != null && kb.fKey.wasPressedThisFrame && HasRequiredKey)
+        if (kb != null && !ChatBox.IsTyping && kb.fKey.wasPressedThisFrame && HasRequiredKey)
             RequestOpenServerRpc(NetworkManager.Singleton.LocalClientId);
     }
 

@@ -12,17 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3307da69b2220484883eb2787d41eb74, type: 3}
   m_Name: blunderbuss
   m_EditorClassIdentifier: Assembly-CSharp::FirearmData
-  weaponName: Blunderbuss
+  weaponName: Bacamarte
   icon: {fileID: 21300000, guid: 1b21a275d820eb549afaa8b3503926b3, type: 3}
   damage: 12
   impactForce: 1050
   movementSpeedMultiplier: 0.85
   attackSound: {fileID: 8300000, guid: 4127f6e5eafa8c748945b72c90f23b41, type: 3}
   drawSound: {fileID: 8300000, guid: 78d5a7afc9a58fa4b9fdbd46b2c4fb6f, type: 3}
-  pellets: 12
-  range: 125
+  pellets: 16
+  range: 50
   damageAtMaxRange: 0.35
-  falloffStartDistance: 25
+  falloffStartDistance: 10
   penetrableLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -45,8 +45,14 @@ MonoBehaviour:
   shellInsertTime: 0.5
   shellReloadEndTime: 0.4
   canFireInterruptReload: 0
-  spreadStationary: 3.5
-  spreadMoving: 5.5
+  interruptAfterCurrentShell: 1
+  requiresCycling: 0
+  cycleTime: 1
+  autoCycleAfterShot: 1
+  cycleDelayAfterShot: 0.35
+  cycleSound: {fileID: 0}
+  spreadStationary: 2.5
+  spreadMoving: 4
   spreadWorsenTime: 0.15
   spreadRecoverTime: 0.2
   bloomPerShot: 3
@@ -61,4 +67,7 @@ MonoBehaviour:
   useFireDelay: 0
   fireDelay: 0.44
   reloadSound: {fileID: 8300000, guid: 52501087f483cc6489b31a7bb87086fc, type: 3}
+  shellReloadStartSound: {fileID: 0}
+  shellInsertSound: {fileID: 0}
+  shellReloadEndSound: {fileID: 0}
   emptySound: {fileID: 8300000, guid: 37bd5abb19ed77a43b5bf0885205efb1, type: 3}

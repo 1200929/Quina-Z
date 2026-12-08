@@ -20,9 +20,9 @@ MonoBehaviour:
   attackSound: {fileID: 8300000, guid: 182163d498c5ce843a58e9fdaa1b070c, type: 3}
   drawSound: {fileID: 8300000, guid: 290529b6e4f52bb4c8c97c40a0820fa1, type: 3}
   pellets: 18
-  range: 80
+  range: 50
   damageAtMaxRange: 0
-  falloffStartDistance: 15
+  falloffStartDistance: 1
   penetrableLayers:
     serializedVersion: 2
     m_Bits: 4294967295

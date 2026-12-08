@@ -92,7 +92,7 @@ public class KeyPickup : NetworkBehaviour
         if (!isLocalPlayerNearby || pickedUp.Value) return;
 
         var kb = Keyboard.current;
-        if (kb != null && kb.fKey.wasPressedThisFrame)
+        if (kb != null && !ChatBox.IsTyping && kb.fKey.wasPressedThisFrame)
             PickUpRpc();
     }
 

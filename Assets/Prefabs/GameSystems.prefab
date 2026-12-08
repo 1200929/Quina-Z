@@ -885,7 +885,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1367529054
+  GlobalObjectIdHash: 565125332
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -1546,7 +1546,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2303322380
+  GlobalObjectIdHash: 2494482708
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -1574,6 +1574,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawner
   ShowTopMostFoldoutHeaderGroup: 1
+  startKey: 16
   zombiesPerWave: 060000000a0000000f00000014000000180000001e000000i
   zombiePrefab: {fileID: 2607550574637162052, guid: 8c493b76c10affc448c52a52acb46408, type: 3}
   maxZombiesOnMap: 30
@@ -1646,7 +1647,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1060751245
+  GlobalObjectIdHash: 3145280537
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -1797,6 +1798,129 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaminaHUD
   slider: {fileID: 6499952524254027327}
   fadeSpeed: 8
+--- !u!1 &4927377935977454810
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2314791303179049513}
+  - component: {fileID: 4832058925764858122}
+  - component: {fileID: 390305437475570156}
+  m_Layer: 0
+  m_Name: StartingWeaponManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2314791303179049513
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4927377935977454810}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -533.1311, y: 0, z: 134.25208}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3177073098616195631}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4832058925764858122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4927377935977454810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 3348893835
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
+--- !u!114 &390305437475570156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4927377935977454810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ef96d995010cba46971f5f22f90d56a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StartingWeaponManager
+  ShowTopMostFoldoutHeaderGroup: 1
+  tiers:
+  - name: Bad
+    chance: 65
+    effectiveChance: 65%
+    weapons:
+    - weapon: {fileID: -4636647440872908025, guid: 9c70af2dcd36c60488baee665339a9e1, type: 3}
+      description: "Arma de corpo-a-corpo com pouco alcance e ataque r\xE1pido."
+      weight: 3
+    - weapon: {fileID: 6328442887167635146, guid: 0255e1b56431164428024c99abe7fedd, type: 3}
+      description: "Arma de corpo-a-corpo com grande alcance mas dif\xEDcil de usar."
+      weight: 3
+    - weapon: {fileID: 379392234764328857, guid: 3bed82c808da6854483f67c70cd12f45, type: 3}
+      description: Dispara flechas que podem ser recolhidos.
+      weight: 4
+  - name: Average
+    chance: 30
+    effectiveChance: 30%
+    weapons:
+    - weapon: {fileID: 6136893295068095737, guid: c79d99e0d8fbdef4a894a3e55a6818d1, type: 3}
+      description: Dispara virotes poderosos que podem ser recolhidos.
+      weight: 3
+    - weapon: {fileID: 8551582316687321658, guid: 72488d385afaf114e8c5df8981f88926, type: 3}
+      description: "Pode ser recolhida ap\xF3s o lan\xE7amento."
+      weight: 3
+    - weapon: {fileID: 1699595963234178282, guid: 34624edd00b3e784a944328bd4957a33, type: 3}
+      description: "Arma de corpo-a-corpo com dano e alcance m\xE9dio."
+      weight: 3
+    - weapon: {fileID: 1965139093139232967, guid: d312a5a48550938419f6c653a18eb62e, type: 3}
+      description: "Granada de fuso com grande dano e raio de explos\xE3o."
+      weight: 1
+  - name: Good
+    chance: 5
+    effectiveChance: 5%
+    weapons:
+    - weapon: {fileID: 5685023107342810759, guid: 56143726dd5eb6748948ac07ae570db1, type: 3}
+      description: "Arma de fogo que dispara v\xE1rios proj\xE9teis a curto alcance. "
+      weight: 3
+    - weapon: {fileID: 5712255810809184627, guid: 17e7fa63f19c1ab488c429101edc55de, type: 3}
+      description: "Arma de fogo que dispara v\xE1rios proj\xE9teis a m\xE9dio alcance."
+      weight: 2
+    - weapon: {fileID: 1965139093139232967, guid: a811ac46e3b0d80439ab8f92ab50e127, type: 3}
+      description: Granada de impacto, quantidade e raio de dano limitado.
+      weight: 1
+    - weapon: {fileID: 2378279613410687096, guid: 6b247e1fd65935f41b6c1e93122d4149, type: 3}
+      description: Arma de corpo-a-corpo equilibrada em termos de alcance e dano.
+      weight: 4
+  choicesShown: 3
+  slot: 0
+  showDelay: 1
+  debugLogs: 1
 --- !u!1 &5123978111224056422
 GameObject:
   m_ObjectHideFlags: 0
@@ -2925,6 +3049,7 @@ Transform:
   - {fileID: 1904989911917487595}
   - {fileID: 252375568734373813}
   - {fileID: 8206110706391781100}
+  - {fileID: 2314791303179049513}
   - {fileID: 1445618248075583205}
   - {fileID: 3840108478992375420}
   - {fileID: 5535915455250393340}
@@ -3459,6 +3584,7 @@ GameObject:
   - component: {fileID: 3855049371152865513}
   - component: {fileID: 6456108301496792680}
   - component: {fileID: 2020117755378178717}
+  - component: {fileID: 5985211350604818873}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -3658,6 +3784,26 @@ MonoBehaviour:
   - {fileID: -6472854853457658580, guid: f3671645883520b47837d79c4d90f91c, type: 3}
   openDelay: 0.5
   fadeDuration: 0.35
+--- !u!114 &5985211350604818873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8558763883982109854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbc905bed2324d840b8307ddd813d037, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StartingWeaponMenu
+  title: ESCOLHE A TUA ARMA
+  dimColor: {r: 0, g: 0, b: 0, a: 0.65}
+  cardColor: {r: 0.16, g: 0.11, b: 0.08, a: 0.96}
+  cardHoverColor: {r: 0.3, g: 0.2, b: 0.12, a: 1}
+  accentColor: {r: 1, g: 0.78, b: 0.3, a: 1}
+  cardSize: {x: 280, y: 400}
+  iconSize: 170
+  maxRowWidth: 1600
 --- !u!1 &8799772831893970043
 GameObject:
   m_ObjectHideFlags: 0

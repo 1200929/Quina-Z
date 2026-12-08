@@ -2541,7 +2541,7 @@ MonoBehaviour:
   positionJitter: 0.03
   emissiveRenderer: {fileID: 0}
   emissionBase: 2
-  fireLoopClip: {fileID: 0}
+  fireLoopClip: {fileID: 8300000, guid: c06f74f236a18c14185c0cbf04fae224, type: 3}
   mixerGroup: {fileID: 0}
   volume: 0.5
   minDistance: 1

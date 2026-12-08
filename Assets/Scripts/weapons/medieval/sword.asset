@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e97a3a088d45184ba5f7150c1cf50f2, type: 3}
+  m_Name: sword
+  m_EditorClassIdentifier: Assembly-CSharp::MeleeData
+  weaponName: Espada
+  icon: {fileID: 21300000, guid: a0852f89b21870b4d830e1f35223e34c, type: 3}
+  damage: 92
+  impactForce: 380
+  movementSpeedMultiplier: 0.92
+  attackSound: {fileID: 8300000, guid: ed26632e9041be64689690c36cf66583, type: 3}
+  drawSound: {fileID: 8300000, guid: 9a8e90ae6898c424a94c76d0e7e7a0ac, type: 3}
+  range: 2.55
+  rayRadius: 0.15
+  arcStartYaw: 45
+  arcEndYaw: -45
+  arcStartPitch: -5.5
+  arcEndPitch: 5.5
+  hitDelay: 0.6
+  swingDuration: 0.2
+  rayInterval: 0.04
+  cooldown: 1
+  maxTargetsPerSwing: 3
+  holdToAttack: 1
+  stopSwingOnHit: 0
+  hitEnemySound: {fileID: 8300000, guid: 95e34772ccc06e646b5288a13c2a1a60, type: 3}
+  hitWallSound: {fileID: 8300000, guid: 56f776eee9e4e5b47985c7ea23bd866f, type: 3}

@@ -96,7 +96,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2375341974
+  GlobalObjectIdHash: 2353699038
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -622,10 +622,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.00116625
-  m_Height: 0.0028323215
+  m_Radius: 0.0013192178
+  m_Height: 0.0033487757
   m_Direction: 1
-  m_Center: {x: 0.0000000015803396, y: 0.00078456895, z: -0.00028000012}
+  m_Center: {x: 0.0005081409, y: 0.00078457, z: 0.000075169344}
 --- !u!54 &7959046850061926158
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -728,10 +728,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.0015395652
-  m_Height: 0.0030791303
+  m_Radius: 0.004245884
+  m_Height: 0.013435223
   m_Direction: 1
-  m_Center: {x: 4.837305e-11, y: 0.00076972164, z: 0.000009684573}
+  m_Center: {x: -0.0000019839406, y: -0.0021133977, z: 0.00056061696}
 --- !u!54 &5664073986278003126
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -783,10 +783,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.0030463368
-  m_Height: 0.0081235645
+  m_Radius: 0.001477186
+  m_Height: 0.0058033024
   m_Direction: 2
-  m_Center: {x: 0.00049778604, y: 0.000413823, z: -0.0024546937}
+  m_Center: {x: -0.0005050297, y: 0.0009801594, z: -0.0012945601}
 --- !u!54 &5049947435354696754
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -884,10 +884,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.0011321058
-  m_Height: 0.0027493997
+  m_Radius: 0.0013748438
+  m_Height: 0.0035718593
   m_Direction: 1
-  m_Center: {x: 0.0000000037848817, y: 0.0006613375, z: -0.0004653415}
+  m_Center: {x: 0.0002427429, y: 0.00027916775, z: -0.00046534438}
 --- !u!54 &3829087046170898868
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -985,10 +985,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.0020691087
-  m_Height: 0.0041382173
+  m_Radius: 0.0015191778
+  m_Height: 0.004653202
   m_Direction: 1
-  m_Center: {x: -0.000000001629683, y: 0.0009664502, z: 0.0003691566}
+  m_Center: {x: -0.00025540232, y: 0.00070896355, z: 0.0006636878}
 --- !u!54 &4676596075255028928
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1086,10 +1086,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.0014043595
-  m_Height: 0.0034105873
+  m_Radius: 0.0018673954
+  m_Height: 0.0041246726
   m_Direction: 1
-  m_Center: {x: 0.0000000015029828, y: 0.0009998034, z: -0.00008142889}
+  m_Center: {x: -0.00010382383, y: 0.0006427626, z: 0.00048543006}
 --- !u!54 &3260496182725342784
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1187,10 +1187,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.002689557
+  m_Radius: 0.0010645235
   m_Height: 0.013447785
   m_Direction: 1
-  m_Center: {x: -0.00015449831, y: 0.004503443, z: -0.0029376857}
+  m_Center: {x: -0.002004981, y: 0.0045034625, z: -0.0027122456}
 --- !u!54 &6831426573481901735
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1288,10 +1288,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.0032821295
-  m_Height: 0.006564259
+  m_Radius: 0.0022980839
+  m_Height: 0.00961092
   m_Direction: 1
-  m_Center: {x: -0.000000016363167, y: 0.0013747774, z: 0.00089614774}
+  m_Center: {x: -0.000000016391056, y: -0.0001485321, z: 0.0018801903}
 --- !u!54 &6008188995768090678
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1692,10 +1692,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.0011914396
-  m_Height: 0.0023828791
+  m_Radius: 0.0021452133
+  m_Height: 0.00589563
   m_Direction: 1
-  m_Center: {x: 0.0000000040641868, y: 0.0005947518, z: 0.000033947006}
+  m_Center: {x: 0.00035074682, y: 0.0006277372, z: -0.00060142804}
 --- !u!54 &3533611591325531061
 Rigidbody:
   m_ObjectHideFlags: 0

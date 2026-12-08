@@ -261,7 +261,7 @@ public class SwordAltar : NetworkBehaviour
         }
 
         var kb = Keyboard.current;
-        if ((wanted == placePrompt || wanted == takePrompt) && kb != null && kb.fKey.wasPressedThisFrame)
+        if ((wanted == placePrompt || wanted == takePrompt) && kb != null && !ChatBox.IsTyping && kb.fKey.wasPressedThisFrame)
             UseRpc();
     }
 

@@ -86,7 +86,7 @@ public class WeaponPickup : NetworkBehaviour
         else if (!show && promptShown) HidePrompt();
 
         var kb = Keyboard.current;
-        if (show && kb != null && kb.fKey.wasPressedThisFrame) PickUpRpc();
+        if (show && kb != null && !ChatBox.IsTyping && kb.fKey.wasPressedThisFrame) PickUpRpc();
     }
 
     private void HidePrompt()
