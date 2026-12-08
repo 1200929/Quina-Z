@@ -3017,6 +3017,11 @@ MonoBehaviour:
   roundText: {fileID: 111125787527557527}
   timeText: {fileID: 8815442913744443007}
   restartButton: {fileID: 5037979041019502694}
+  titleText: {fileID: 0}
+  panelBackground: {fileID: 0}
+  winTitle: Ganharam!
+  winTitleColor: {r: 0.2, g: 0.9, b: 0.2, a: 1}
+  winPanelColor: {r: 0, g: 0.3, b: 0.05, a: 0.81}
 --- !u!1 &6969606682150260041
 GameObject:
   m_ObjectHideFlags: 0
@@ -4011,5 +4016,5 @@ MonoBehaviour:
   - {fileID: -9064171782786313346, guid: d5cdfc45861d9b54d924858f3476c47d, type: 3}
   - {fileID: -4477165540952680840, guid: 092a87f82c4cef64fbb49a06ff7dfde7, type: 3}
   - {fileID: -5026696354519800537, guid: 0f6c06abdc077e948b8f28119250a00b, type: 3}
-  stainMaterial: {fileID: 0}
+  stainMaterial: {fileID: 2100000, guid: d755fc21c2cdde1438994fbf94a0457f, type: 2}
   maxStains: 250

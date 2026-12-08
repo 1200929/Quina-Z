@@ -101,9 +101,9 @@ public class CamelAI : ZombieAI
     private bool enraged;
 
     private PlayerHealth chaseTarget;
-    private float nextRetarget;
+    private float camelNextRetarget;
     private float nextRepath;
-    private float nextAttackTime;
+    private float camelNextAttackTime;
     private float nextChargeTime;
 
     private float chargeStart;
@@ -219,10 +219,10 @@ public class CamelAI : ZombieAI
 
     private void UpdateChase()
     {
-        if (Time.time >= nextRetarget || (chaseTarget != null && chaseTarget.IsDowned))
+        if (Time.time >= camelNextRetarget || (chaseTarget != null && chaseTarget.IsDowned))
         {
             chaseTarget = FindClosestPlayer();
-            nextRetarget = Time.time + 0.5f;
+            camelNextRetarget = Time.time + 0.5f;
         }
 
         if (chaseTarget == null)
@@ -240,7 +240,7 @@ public class CamelAI : ZombieAI
         {
             agent.isStopped = true;
             FaceDirection(toTarget);
-            if (Time.time >= nextAttackTime) StartAttack();
+            if (Time.time >= camelNextAttackTime) StartAttack();
             return;
         }
 
@@ -437,7 +437,7 @@ public class CamelAI : ZombieAI
         if (t >= attackDuration)
         {
             mode = Mode.Chase;
-            nextAttackTime = Time.time + attackCooldown * (enraged ? rageAttackCooldownMultiplier : 1f);
+            camelNextAttackTime = Time.time + attackCooldown * (enraged ? rageAttackCooldownMultiplier : 1f);
             agent.isStopped = false;
             SetChaseState();
         }

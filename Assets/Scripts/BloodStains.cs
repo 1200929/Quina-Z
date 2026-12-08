@@ -56,14 +56,30 @@ public class BloodStains : MonoBehaviour
     public float surfaceOffset = 0.012f;
     [Tooltip("Opcional. Imagens tuas de manchas (com Mesh Type em Full Rect). Se ficar vazio, são desenhadas 4 variantes por código.")]
     public Sprite[] stainSprites;
-    [Tooltip("Opcional. Se ficar vazio, usa o shader Sprites/Default.")]
+    [Tooltip("Material com o shader 'Universal Render Pipeline/Lit' em Surface Type = Transparent, Blending = Alpha, " +
+             "Smoothness 0 e Specular Highlights/Environment Reflections desligados. Assim as manchas recebem luz e sombras. " +
+             "Se ficar vazio (ou se o material não for Lit), o script tenta criar um por código.")]
     public Material stainMaterial;
 
     [Header("Limite")]
     [Tooltip("Máximo de manchas ao mesmo tempo. Ao passar este número, a mais antiga é reutilizada.")]
     public int maxStains = 250;
 
-    private SpriteRenderer[] pool;
+    private class Stain
+    {
+        public Transform transform;
+        public GameObject gameObject;
+        public MeshRenderer renderer;
+    }
+
+    private static readonly int BaseMapId = Shader.PropertyToID("_BaseMap");
+    private static readonly int BaseMapStId = Shader.PropertyToID("_BaseMap_ST");
+    private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+
+    private Stain[] pool;
+    private Mesh quadMesh;
+    private MaterialPropertyBlock block;
+    private bool createdMaterial;
     private int next;
     private Sprite[] sprites;
     private bool usingCustomSprites;
@@ -99,22 +115,79 @@ public class BloodStains : MonoBehaviour
         if (instance == this) instance = null;
         foreach (var tex in generatedTextures)
             if (tex != null) Destroy(tex);
+        if (quadMesh != null) Destroy(quadMesh);
+        if (createdMaterial && material != null) Destroy(material);
     }
 
     private Material ResolveMaterial()
     {
-        if (stainMaterial != null) return stainMaterial;
+        if (stainMaterial != null)
+        {
+            if (stainMaterial.HasProperty(BaseMapId) && stainMaterial.HasProperty(BaseColorId))
+                return stainMaterial;
+
+            Debug.LogWarning("BloodStains: o Stain Material não usa um shader URP Lit/Simple Lit (falta _BaseMap/_BaseColor), " +
+                             "por isso não recebia luz nem sombras. A usar um material criado por código. " +
+                             "Cria um material com 'Universal Render Pipeline/Lit' (Transparent + Alpha) e arrasta-o para o campo Stain Material.");
+        }
 
         if (fallbackMaterial == null)
         {
-            Shader shader = Shader.Find("Sprites/Default");
-            if (shader != null)
-                fallbackMaterial = new Material(shader);
-            else
-                Debug.LogWarning("BloodStains: shader 'Sprites/Default' não encontrado. " +
-                                 "Cria um material com esse shader e arrasta-o para o campo Stain Material.");
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null)
+            {
+                Debug.LogError("BloodStains: shader 'Universal Render Pipeline/Lit' não encontrado. " +
+                               "Cria um material com esse shader e arrasta-o para o campo Stain Material.");
+                return null;
+            }
+
+            // Configura o Lit como Transparent + Alpha (o mesmo que fazer isto no Inspector)
+            var m = new Material(shader) { name = "BloodStain (runtime)" };
+            m.SetFloat("_Surface", 1f);
+            m.SetFloat("_Blend", 0f);
+            m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            m.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            m.SetFloat("_SrcBlendAlpha", (float)BlendMode.One);
+            m.SetFloat("_DstBlendAlpha", (float)BlendMode.OneMinusSrcAlpha);
+            m.SetFloat("_ZWrite", 0f);
+            m.SetFloat("_Cull", 2f);
+            m.SetFloat("_Smoothness", 0f);
+            m.SetFloat("_Metallic", 0f);
+            m.SetFloat("_SpecularHighlights", 0f);
+            m.SetFloat("_EnvironmentReflections", 0f);
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
+            m.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
+            m.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+            m.SetShaderPassEnabled("ShadowCaster", false);
+            m.renderQueue = (int)RenderQueue.Transparent;
+
+            fallbackMaterial = m;
+            createdMaterial = true;
         }
         return fallbackMaterial;
+    }
+
+    private static Mesh BuildQuad()
+    {
+        // Quad de 1x1 virado para -Z (o lado visível, como o Quad do Unity)
+        var mesh = new Mesh { name = "BloodStainQuad" };
+        mesh.vertices = new[]
+        {
+            new Vector3(-0.5f, -0.5f, 0f), new Vector3(0.5f, -0.5f, 0f),
+            new Vector3(-0.5f, 0.5f, 0f),  new Vector3(0.5f, 0.5f, 0f)
+        };
+        mesh.normals = new[] { Vector3.back, Vector3.back, Vector3.back, Vector3.back };
+        mesh.tangents = new[]
+        {
+            new Vector4(1f, 0f, 0f, -1f), new Vector4(1f, 0f, 0f, -1f),
+            new Vector4(1f, 0f, 0f, -1f), new Vector4(1f, 0f, 0f, -1f)
+        };
+        mesh.uv = new[] { new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 1), new Vector2(1, 1) };
+        mesh.triangles = new[] { 0, 2, 3, 0, 3, 1 };
+        mesh.RecalculateBounds();
+        return mesh;
     }
 
     private void Splatter(Vector3 point, Vector3 direction, bool headshot, bool kill)
@@ -214,40 +287,64 @@ public class BloodStains : MonoBehaviour
 
     private void Place(Vector3 point, Vector3 normal, float size, System.Random rng)
     {
-        if (pool == null) pool = new SpriteRenderer[Mathf.Max(1, maxStains)];
+        if (material == null) return;
+
+        if (pool == null) pool = new Stain[Mathf.Max(1, maxStains)];
         if (pool[next] == null) pool[next] = CreateStain();
 
-        SpriteRenderer sr = pool[next];
+        Stain stain = pool[next];
         next = (next + 1) % pool.Length;
 
         Sprite s = sprites[rng.Next(sprites.Length)];
-        sr.sprite = s;
-        sr.flipX = rng.NextDouble() < 0.5;
+        bool flip = rng.NextDouble() < 0.5;
+
         // Os PNGs já são vermelhos: multiplicar pelo vermelho escuro deixava-os quase pretos.
         // Só variamos o brilho (cinzento -> branco) e mantemos a transparência.
-        sr.color = usingCustomSprites
+        Color color = usingCustomSprites
             ? new Color(1f, 1f, 1f, 1f) * Mathf.Lerp(0.6f, 1f, (float)rng.NextDouble())
             : Color.Lerp(darkBlood, brightBlood, (float)rng.NextDouble());
-        if (usingCustomSprites) sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, 0.95f);
+        if (usingCustomSprites) color.a = 0.95f;
 
-        Transform t = sr.transform;
+        // Parte da textura que corresponde ao sprite (e espelhamento horizontal pelas UVs)
+        Texture2D tex = s.texture;
+        Rect r = s.textureRect;
+        float sx = r.width / tex.width;
+        float sy = r.height / tex.height;
+        float ox = r.x / tex.width;
+        float oy = r.y / tex.height;
+        Vector4 st = flip ? new Vector4(-sx, sy, ox + sx, oy) : new Vector4(sx, sy, ox, oy);
+
+        block.Clear();
+        block.SetTexture(BaseMapId, tex);
+        block.SetVector(BaseMapStId, st);
+        block.SetColor(BaseColorId, color);
+        stain.renderer.SetPropertyBlock(block);
+
+        Transform t = stain.transform;
         t.position = point + normal * surfaceOffset;
         t.rotation = Quaternion.LookRotation(-normal) * Quaternion.Euler(0f, 0f, (float)rng.NextDouble() * 360f);
-        t.localScale = Vector3.one * (size / s.bounds.size.x);
+        float width = size;
+        float height = size * (s.bounds.size.y / s.bounds.size.x);
+        t.localScale = new Vector3(width, height, 1f);
 
-        sr.gameObject.SetActive(true);
+        stain.gameObject.SetActive(true);
     }
 
-    private SpriteRenderer CreateStain()
+    private Stain CreateStain()
     {
+        if (quadMesh == null) quadMesh = BuildQuad();
+        if (block == null) block = new MaterialPropertyBlock();
+
         var go = new GameObject("BloodStain");
         go.transform.SetParent(transform, false);
 
-        var sr = go.AddComponent<SpriteRenderer>();
-        if (material != null) sr.sharedMaterial = material;
-        sr.shadowCastingMode = ShadowCastingMode.Off;
-        sr.receiveShadows = false;
-        return sr;
+        go.AddComponent<MeshFilter>().sharedMesh = quadMesh;
+        var mr = go.AddComponent<MeshRenderer>();
+        mr.sharedMaterial = material;
+        mr.shadowCastingMode = ShadowCastingMode.Off; // a mancha não faz sombra...
+        mr.receiveShadows = true;                     // ...mas recebe-as (e a luz da sala)
+
+        return new Stain { transform = go.transform, gameObject = go, renderer = mr };
     }
 
     private static Vector3 RandomDirection(System.Random rng)
