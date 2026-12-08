@@ -22,6 +22,14 @@ public class ZombieSpawner : NetworkBehaviour
     public float perkSelectionTime = 15f;
     public float spawnDelay = 1.5f;
 
+    [Header("Escala com o número de jogadores")]
+    [Tooltip("Zombies extra por cada jogador além do primeiro, em fração da ronda. 0.5 = 2 jogadores têm 1.5x, 3 têm 2x, 4 têm 2.5x. 0 = desligado.")]
+    [Min(0f)] public float extraZombiesPerPlayer = 0.5f;
+    [Tooltip("Aplica também a escala às rondas de camelos.")]
+    public bool scaleCamelRounds = true;
+    [Tooltip("Aplica também a escala ao Max Zombies On Map (mais zombies vivos ao mesmo tempo).")]
+    public bool scaleMapLimit = true;
+
     [Header("Rondas de Camelos")]
     [Tooltip("Prefab do camelo (tem de estar nos Network Prefabs).")]
     public GameObject camelPrefab;
@@ -182,6 +190,7 @@ public class ZombieSpawner : NetworkBehaviour
 
         // Cria zombies ao longo do tempo
         int mapLimit = (isCamelRound && maxCamelsOnMap > 0) ? maxCamelsOnMap : maxZombiesOnMap;
+        if (scaleMapLimit) mapLimit = Mathf.RoundToInt(mapLimit * PlayerScale());
         float currentSpawnDelay = isCamelRound ? camelSpawnDelay : spawnDelay;
 
         if (zombiesLeftToSpawnInWave > 0 && activeZombies.Count < mapLimit && !isWaitingForNextWave)
@@ -258,6 +267,9 @@ public class ZombieSpawner : NetworkBehaviour
             else
                 zombiesLeftToSpawnInWave = zombiesPerWave[zombiesPerWave.Length - 1];
 
+            // Mais jogadores = mais zombies (os 10% armored / 20% crawlers são calculados já com este total)
+            zombiesLeftToSpawnInWave = Mathf.RoundToInt(zombiesLeftToSpawnInWave * PlayerScale());
+
             // 10% armored e 20% crawlers (arredondado); a ordem em que aparecem é sorteada no SpawnZombie
             int total = zombiesLeftToSpawnInWave;
             armoredLeftToSpawnInWave = armoredZombiePrefab != null
@@ -271,10 +283,17 @@ public class ZombieSpawner : NetworkBehaviour
         spawnTimer = 0f;
 
         if (logRoundType)
-            Debug.Log($"ZombieSpawner: ronda {currentWave.Value} -> {(isCamelRound ? "CAMELOS" : "zombies")} ({zombiesLeftToSpawnInWave})", this);
+            Debug.Log($"ZombieSpawner: ronda {currentWave.Value} -> {(isCamelRound ? "CAMELOS" : "zombies")} ({zombiesLeftToSpawnInWave}, escala x{PlayerScale():0.##})", this);
 
         PlayRoundSoundRpc(true);
         isWaitingForNextWave = false;
+    }
+
+    /// <summary>Multiplicador pelo número de jogadores ligados (1 jogador = 1x).</summary>
+    private float PlayerScale()
+    {
+        int players = NetworkManager.Singleton != null ? Mathf.Max(1, NetworkManager.Singleton.ConnectedClientsIds.Count) : 1;
+        return 1f + extraZombiesPerPlayer * (players - 1);
     }
 
     /// <summary>True se esta ronda e so de camelos (ex.: 5, 10, 15...).</summary>
@@ -293,6 +312,7 @@ public class ZombieSpawner : NetworkBehaviour
     private int GetCamelCount(int round)
     {
         int count = Mathf.RoundToInt(round * camelsPerRoundMultiplier) + camelBonusCount;
+        if (scaleCamelRounds) count = Mathf.RoundToInt(count * PlayerScale());
         if (camelMaxPerRound > 0) count = Mathf.Min(count, camelMaxPerRound);
         return Mathf.Max(1, count);
     }
