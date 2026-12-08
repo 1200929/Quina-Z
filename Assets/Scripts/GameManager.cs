@@ -29,6 +29,7 @@ public class GameManager : NetworkBehaviour
     public static event Action<string, string, ulong> ChatReceived;
 
     public bool IsGameOver { get; private set; }
+    public bool PlayersWon { get; private set; }
 
     private float startTime;
     private float nextCheckTime;
@@ -148,7 +149,14 @@ public class GameManager : NetworkBehaviour
     }
 
     // ---------------------------------------------------------------- Game over
-    private void EndGame()
+        /// <summary>Só no servidor: a equipa ganhou (ex: o VictoryBank chegou ao objetivo).</summary>
+    public void WinGameServer()
+    {
+        if (!IsServer || IsGameOver) return;
+        EndGame(won: true);
+    }
+
+    private void EndGame(bool won = false)
     {
         IsGameOver = true;
 
@@ -158,13 +166,15 @@ public class GameManager : NetworkBehaviour
         float secondsSurvived = Time.time - runStart;
 
         if (spawner != null) spawner.enabled = false; // no more zombies
+        if (won) DespawnAllZombies();                  // vitória: os zombies que restam desaparecem
 
-        ShowGameOverClientRpc(zombiesKilled.Value, round, secondsSurvived);
+        ShowGameOverClientRpc(zombiesKilled.Value, round, secondsSurvived, won);
     }
 
     [Rpc(SendTo.ClientsAndHost)]
-    private void ShowGameOverClientRpc(int kills, int round, float secondsSurvived)
+    private void ShowGameOverClientRpc(int kills, int round, float secondsSurvived, bool won)
     {
+        PlayersWon = won; // antes do evento, para o GameOverScreen saber se é vitória
         IsGameOver = true;
         GameOver?.Invoke(kills, round, secondsSurvived);
     }

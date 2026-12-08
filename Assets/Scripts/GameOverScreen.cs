@@ -20,8 +20,18 @@ public class GameOverScreen : MonoBehaviour
     [Header("Restart")]
     public Button restartButton;
 
+    [Header("Vitória (mesmo ecrã, mas verde)")]
+    [Tooltip("O texto grande 'Game Over'.")]
+    public TextMeshProUGUI titleText;
+    [Tooltip("A imagem de fundo do painel. Vazio = a ImageM do próprio painel.")]
+    public Image panelBackground;
+    public string winTitle = "Ganharam!";
+    public Color winTitleColor = new Color(0.2f, 0.9f, 0.2f, 1f);
+    public Color winPanelColor = new Color(0f, 0.3f, 0.05f, 0.81f);
+
     private void Awake()
     {
+        if (panelBackground == null && panel != null) panelBackground = panel.GetComponent<Image>();
         if (panel != null) panel.SetActive(false);
     }
 
@@ -39,6 +49,11 @@ public class GameOverScreen : MonoBehaviour
 
     private void Show(int zombiesKilled, int round, float secondsSurvived)
     {
+        if (GameManager.Instance != null && GameManager.Instance.PlayersWon)
+        {
+            if (titleText != null) { titleText.text = winTitle; titleText.color = winTitleColor; }
+            if (panelBackground != null) panelBackground.color = winPanelColor;
+        }
         if (killsText != null) killsText.text = "Zombies mortos : " + zombiesKilled;
         if (roundText != null) roundText.text = "Ronda alcançada: " + round;
         if (timeText != null) timeText.text = "Tempo sobrevivido: " + FormatTime(secondsSurvived);
