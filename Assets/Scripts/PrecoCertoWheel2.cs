@@ -149,6 +149,8 @@ public class PrecoCertoWheel2 : NetworkBehaviour
 
     // ------------------------------------------------------------------ Textos
     [Header("Textos no ecrã")]
+    [Tooltip("Custo em pontos de cada giro. 0 = grátis. Define-o na roda de cada cena.")]
+    public int spinCost = 0;
     public string spinPromptText = "Prima [F] para girar a Roda";
     [Tooltip("{0} = nome da arma, {1} = número da fatia")]
     public string swapPrompt = "Saiu o {1}! Prima [F] para Trocar Arma: {0}";
@@ -343,6 +345,13 @@ public class PrecoCertoWheel2 : NetworkBehaviour
             return;
         }
 
+        // Cobra o giro (só o servidor mexe nos pontos). Sem pontos suficientes, a roda não gira.
+        if (spinCost > 0)
+        {
+            var points = player.GetComponent<PlayerPoints>();
+            if (points == null || !points.TrySpendPoints(spinCost)) return;
+        }
+
         spin.Value = BuildSpin(slice);
         resultSlice.Value = slice;
         prizeOwner.Value = sender;
@@ -489,7 +498,7 @@ public class PrecoCertoWheel2 : NetworkBehaviour
             switch (CurrentPhase)
             {
                 case Phase.Idle:
-                    wanted = spinPromptText;
+                    wanted = spinCost > 0 ? $"{spinPromptText} [{spinCost}]" : spinPromptText;
                     break;
                 case Phase.Spinning:
                     wanted = isOwnerOfPrize ? null : busyPrompt;

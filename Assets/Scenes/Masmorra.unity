@@ -12341,6 +12341,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1001493671235708507, guid: 4d21753340074594290291220b09468c, type: 3}
+      propertyPath: spinCost
+      value: 3000
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001493671235708507, guid: 4d21753340074594290291220b09468c, type: 3}
       propertyPath: mythic.Array.size
       value: 4
       objectReference: {fileID: 0}
