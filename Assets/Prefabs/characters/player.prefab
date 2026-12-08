@@ -93,6 +93,7 @@ MonoBehaviour:
   playerAudioSource: {fileID: 4579064891515738}
   playerCamera: {fileID: 7382705827130587788}
   viewmodelLayerName: Viewmodel
+  remoteViewmodelOffset: {x: 0, y: 0.15, z: 0}
   activeSlotIndex:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
