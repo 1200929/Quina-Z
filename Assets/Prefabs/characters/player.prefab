@@ -87,7 +87,7 @@ MonoBehaviour:
   weaponHolder: {fileID: 3242033293110724168}
   startingWeapons:
   - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 4490126374879593060, guid: 050b70822a04f6845ba8e841fd5c54a5, type: 3}
   - {fileID: 0}
   roundEndAmmoPercent: 0.25
   playerAudioSource: {fileID: 4579064891515738}
