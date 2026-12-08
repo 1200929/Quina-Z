@@ -126,7 +126,7 @@ MonoBehaviour:
   effectReferenceRadius: 20
   collisionRadius: 0.1
   collisionCenter: {x: 0, y: 0, z: 0}
-  embedDepth: 0.05
+  embedDepth: 0
   retrieveRadius: 1.5
   drawDebug: 1
   debugDuration: 5
