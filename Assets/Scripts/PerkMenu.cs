@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,7 +12,8 @@ using TMPro;
 ///  - No fim de cada ronda aparecem 3 cartas (icone, "Nome Lvl N", bonus atual e bonus depois de escolher).
 ///    Também se pode escolher com as teclas 1, 2 e 3.
 ///  - Um contador no meio, no topo do ecra, mostra quanto tempo falta para a próxima ronda.
-///  - Segurar TAB, a qualquer altura, mostra os perks que tens (à esquerda) e os itens da equipa (em baixo).
+///  - Segurar TAB, a qualquer altura, mostra os perks que tens (à esquerda), os itens da equipa (em baixo)
+///    e os perks dos outros jogadores (à direita: ícone + "Lvl.N" de cada perk).
 /// </summary>
 public class PerkMenu : MonoBehaviour
 {
@@ -78,6 +80,20 @@ public class PerkMenu : MonoBehaviour
     private TextMeshProUGUI tabEmptyText;
     private PerkRow[] tabRows = new PerkRow[0];
 
+    // Perks dos outros jogadores (TAB): à direita
+    private class OtherPlayerBlock
+    {
+        public GameObject root;
+        public TextMeshProUGUI nameText;
+        public TextMeshProUGUI emptyText;
+        public PerkRow[] entries = new PerkRow[0];
+    }
+
+    private GameObject othersPanel;
+    private readonly List<OtherPlayerBlock> otherBlocks = new List<OtherPlayerBlock>();
+    private readonly List<PlayerHealth> otherPlayers = new List<PlayerHealth>();
+    private float nextOthersRefresh;
+
     private void Awake()
     {
         BuildUI();
@@ -85,6 +101,7 @@ public class PerkMenu : MonoBehaviour
         countdownText.gameObject.SetActive(false);
         tabPanel.SetActive(false);
         itemsPanel.SetActive(false);
+        othersPanel.SetActive(false);
         IsOpen = false;
     }
 
@@ -269,6 +286,20 @@ public class PerkMenu : MonoBehaviour
                     swordImages[i].sprite = SwordParts.Has(i) ? swordFullIcons[i] : swordEmptyIcons[i];
         }
 
+        // Perks dos outros jogadores: atualiza ao abrir e 4x por segundo enquanto o TAB está premido
+        if (held)
+        {
+            if (Time.unscaledTime >= nextOthersRefresh)
+            {
+                RefreshOthersList();
+                nextOthersRefresh = Time.unscaledTime + 0.25f;
+            }
+        }
+        else
+        {
+            if (othersPanel.activeSelf) othersPanel.SetActive(false);
+            nextOthersRefresh = 0f;
+        }
     }
 
     private void RefreshTabList()
@@ -297,6 +328,141 @@ public class PerkMenu : MonoBehaviour
         }
 
         tabEmptyText.gameObject.SetActive(shown == 0);
+    }
+
+    // ---------------------------------------------------------------- Perks dos outros jogadores (TAB)
+    private void RefreshOthersList()
+    {
+        var manager = PerkManager.Instance;
+
+        otherPlayers.Clear();
+        if (manager != null && manager.catalog != null)
+        {
+            foreach (PlayerHealth p in PlayerHealth.All)
+                if (p != null && !p.IsOwner) otherPlayers.Add(p);
+            otherPlayers.Sort((a, b) => a.OwnerClientId.CompareTo(b.OwnerClientId));
+        }
+
+        if (otherPlayers.Count == 0)
+        {
+            if (othersPanel.activeSelf) othersPanel.SetActive(false);
+            return;
+        }
+
+        while (otherBlocks.Count < otherPlayers.Count) otherBlocks.Add(BuildOtherBlock(otherBlocks.Count));
+
+        for (int i = 0; i < otherBlocks.Count; i++)
+        {
+            OtherPlayerBlock block = otherBlocks[i];
+            bool used = i < otherPlayers.Count;
+            block.root.SetActive(used);
+            if (used) FillOtherBlock(block, otherPlayers[i], manager.catalog);
+        }
+
+        if (!othersPanel.activeSelf) othersPanel.SetActive(true);
+    }
+
+    private void FillOtherBlock(OtherPlayerBlock block, PlayerHealth player, PerkData[] catalog)
+    {
+        var tag = player.GetComponent<PlayerNameTag>();
+        string playerName = tag != null ? tag.PlayerName : "";
+        if (string.IsNullOrWhiteSpace(playerName)) playerName = "Jogador " + player.OwnerClientId;
+        block.nameText.text = playerName;
+        block.nameText.color = player.IsDowned ? new Color(1f, 0.35f, 0.3f) : Color.white;
+
+        var perks = player.GetComponent<PlayerPerks>();
+
+        // Garante uma entrada de UI por perk do catálogo
+        if (block.entries.Length < catalog.Length)
+        {
+            var entries = new PerkRow[catalog.Length];
+            for (int i = 0; i < entries.Length; i++)
+                entries[i] = i < block.entries.Length ? block.entries[i] : BuildOtherEntry(block, i);
+            block.entries = entries;
+        }
+
+        int shown = 0;
+        for (int i = 0; i < block.entries.Length; i++)
+        {
+            PerkData perk = i < catalog.Length ? catalog[i] : null;
+            int level = perk != null && perks != null ? perks.GetLevel(perk.type) : 0;
+            bool has = level > 0;
+
+            block.entries[i].root.SetActive(has);
+            if (!has) continue;
+
+            block.entries[i].icon.sprite = perk.icon;
+            block.entries[i].icon.enabled = perk.icon != null;
+            block.entries[i].label.text = $"Lvl.{level}";
+            shown++;
+        }
+
+        block.emptyText.gameObject.SetActive(shown == 0);
+    }
+
+    private OtherPlayerBlock BuildOtherBlock(int index)
+    {
+        var root = new GameObject("Player" + index, typeof(RectTransform), typeof(VerticalLayoutGroup));
+        root.transform.SetParent(othersPanel.transform, false);
+        var v = root.GetComponent<VerticalLayoutGroup>();
+        v.spacing = 6f;
+        v.childAlignment = TextAnchor.UpperLeft;
+        v.childControlWidth = v.childControlHeight = true;
+        v.childForceExpandWidth = v.childForceExpandHeight = false;
+
+        var block = new OtherPlayerBlock { root = root };
+
+        block.nameText = MakeText(root.transform, "Name", "", 24, Color.white);
+        block.nameText.fontStyle = FontStyles.Bold;
+        block.nameText.alignment = TextAlignmentOptions.MidlineLeft;
+        block.nameText.textWrappingMode = TextWrappingModes.NoWrap;
+        block.nameText.raycastTarget = false;
+
+        block.emptyText = MakeText(root.transform, "Empty", "Sem perks.", 20, new Color(1f, 1f, 1f, 0.6f));
+        block.emptyText.alignment = TextAlignmentOptions.MidlineLeft;
+        block.emptyText.textWrappingMode = TextWrappingModes.NoWrap;
+        block.emptyText.raycastTarget = false;
+
+        // Grelha: 6 perks por linha, cada um com o ícone e "Lvl.N" por baixo
+        var grid = new GameObject("Perks", typeof(RectTransform), typeof(GridLayoutGroup));
+        grid.transform.SetParent(root.transform, false);
+        var g = grid.GetComponent<GridLayoutGroup>();
+        g.cellSize = new Vector2(70f, 86f);
+        g.spacing = new Vector2(8f, 8f);
+        g.startCorner = GridLayoutGroup.Corner.UpperLeft;
+        g.startAxis = GridLayoutGroup.Axis.Horizontal;
+        g.childAlignment = TextAnchor.UpperLeft;
+        g.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        g.constraintCount = 6;
+
+        return block;
+    }
+
+    private PerkRow BuildOtherEntry(OtherPlayerBlock block, int index)
+    {
+        Transform grid = block.root.transform.Find("Perks");
+
+        var entry = new GameObject("Perk" + index, typeof(RectTransform), typeof(VerticalLayoutGroup));
+        entry.transform.SetParent(grid, false);
+        var v = entry.GetComponent<VerticalLayoutGroup>();
+        v.spacing = 2f;
+        v.childAlignment = TextAnchor.UpperCenter;
+        v.childControlWidth = v.childControlHeight = true;
+        v.childForceExpandWidth = v.childForceExpandHeight = false;
+
+        var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+        iconGo.transform.SetParent(entry.transform, false);
+        var icon = iconGo.GetComponent<Image>();
+        icon.preserveAspect = true;
+        icon.raycastTarget = false;
+        iconGo.GetComponent<LayoutElement>().preferredHeight = 52f;
+
+        var label = MakeText(entry.transform, "Level", "", 20, Color.white);
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        label.raycastTarget = false;
+        label.gameObject.AddComponent<LayoutElement>().preferredHeight = 26f;
+
+        return new PerkRow { root = entry, icon = icon, label = label };
     }
 
     private void EnsureTabRows(int count)
@@ -444,6 +610,31 @@ public class PerkMenu : MonoBehaviour
         rowLayout.childAlignment = TextAnchor.UpperCenter;
         rowLayout.childControlWidth = rowLayout.childControlHeight = true;
         rowLayout.childForceExpandWidth = rowLayout.childForceExpandHeight = false;
+
+        // ---- Perks dos outros jogadores (TAB): à direita, ao meio
+        othersPanel = new GameObject("OthersPerksPanel", typeof(RectTransform), typeof(Image),
+                                     typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
+        othersPanel.transform.SetParent(canvas.transform, false);
+        var othersRt = (RectTransform)othersPanel.transform;
+        othersRt.anchorMin = othersRt.anchorMax = othersRt.pivot = new Vector2(1f, 0.5f);
+        othersRt.anchoredPosition = new Vector2(-30f, 0f);
+        var othersImage = othersPanel.GetComponent<Image>();
+        othersImage.color = new Color(0f, 0f, 0f, 0.72f);
+        othersImage.raycastTarget = false;
+        var othersLayout = othersPanel.GetComponent<VerticalLayoutGroup>();
+        othersLayout.padding = new RectOffset(20, 20, 16, 16);
+        othersLayout.spacing = 16f;
+        othersLayout.childAlignment = TextAnchor.UpperLeft;
+        othersLayout.childControlWidth = othersLayout.childControlHeight = true;
+        othersLayout.childForceExpandWidth = othersLayout.childForceExpandHeight = false;
+        var othersFitter = othersPanel.GetComponent<ContentSizeFitter>();
+        othersFitter.horizontalFit = othersFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        var othersTitle = MakeText(othersPanel.transform, "Title", "PERKS DA EQUIPA", 28, accentColor);
+        othersTitle.fontStyle = FontStyles.Bold;
+        othersTitle.alignment = TextAlignmentOptions.MidlineLeft;
+        othersTitle.textWrappingMode = TextWrappingModes.NoWrap;
+        othersTitle.raycastTarget = false;
 
         keyImage = BuildItemBox(itemsRow.transform, "Key", keyLockedIcon);
         for (int i = 0; i < swordImages.Length; i++)
