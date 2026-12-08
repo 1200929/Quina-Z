@@ -52,8 +52,8 @@ MonoBehaviour:
   explosionDamageAtEdge: 0.25
   explosionForce: 1150
   explosionNeedsLineOfSight: 1
-  startingAmmo: 3
-  maxAmmo: 5
+  startingAmmo: 5
+  maxAmmo: 8
   canEquipWhenEmpty: 0
   redrawAfterThrow: 1
   releaseDelay: 0.89
