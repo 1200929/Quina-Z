@@ -16,7 +16,13 @@ using TMPro;
 public class PerkMenu : MonoBehaviour
 {
     /// <summary>True enquanto o menu está aberto: o rato livre, sem disparar nem rodar a câmara.</summary>
-    public static bool IsOpen { get; private set; }
+    private static bool perkSelectionOpen;
+    public static bool IsOpen
+    {
+        // Also true while the starting weapon menu is open, so every script that checks PerkMenu.IsOpen stops input
+        get => perkSelectionOpen || StartingWeaponMenu.IsOpen;
+        private set => perkSelectionOpen = value;
+    }
 
     [Header("Aspeto")]
     public Color dimColor = new Color(0f, 0f, 0f, 0.65f);
@@ -108,7 +114,11 @@ public class PerkMenu : MonoBehaviour
             countdownText.color = left <= 5f ? new Color(1f, 0.35f, 0.3f) : Color.white;
         }
 
+<<<<<<< Updated upstream
         if (!IsOpen || ChatBox.IsTyping) return; // a escrever no chat, 1/2/3 não escolhem perks
+=======
+        if (!perkSelectionOpen) return;
+>>>>>>> Stashed changes
 
         var kb = Keyboard.current;
         if (kb == null) return;
@@ -204,7 +214,7 @@ public class PerkMenu : MonoBehaviour
 
     private void Choose(int slot)
     {
-        if (!IsOpen || slot < 0 || slot >= currentOffers.Length) return;
+        if (!perkSelectionOpen || slot < 0 || slot >= currentOffers.Length) return;
 
         PerkManager.Instance.ChoosePerkRpc(currentOffers[slot]);
         Close(true);   // o contador continua até a próxima ronda começar
@@ -261,7 +271,7 @@ public class PerkMenu : MonoBehaviour
                 if (swordImages[i] != null)
                     swordImages[i].sprite = SwordParts.Has(i) ? swordFullIcons[i] : swordEmptyIcons[i];
         }
-            
+
     }
 
     private void RefreshTabList()
@@ -468,7 +478,7 @@ public class PerkMenu : MonoBehaviour
         v.padding = new RectOffset(16, 16, 20, 16);
         v.spacing = 8f;
         v.childAlignment = TextAnchor.UpperCenter;
-        v.childControlWidth = true;  v.childControlHeight = false;
+        v.childControlWidth = true; v.childControlHeight = false;
         v.childForceExpandWidth = true; v.childForceExpandHeight = false;
 
         // Icone
