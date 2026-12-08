@@ -22,6 +22,10 @@ public class WeaponManager : NetworkBehaviour
     [Tooltip("Layer name for YOUR OWN weapon/arms (e.g. 'Viewmodel'), drawn by a separate viewmodel camera so they don't clip into walls. Leave empty to skip.")]
     public string viewmodelLayerName = "";
 
+    [Header("Visto pelos outros jogadores")]
+    [Tooltip("Desvio (no espaço da câmara) da arma+braços nos jogadores dos OUTROS, para os braços saírem dos ombros do corpo sem braços. Y negativo = mais abaixo, Z negativo = mais para trás.")]
+    public Vector3 remoteViewmodelOffset = Vector3.zero;
+
     private AmmoHUD localAmmoHUD;
     // Using NetworkVariable so late-joiners instantly see the correct weapon
     public NetworkVariable<int> activeSlotIndex = new NetworkVariable<int>(0);
@@ -301,13 +305,13 @@ public class WeaponManager : NetworkBehaviour
 
     private void LateUpdate()
     {
-        if (!IsOwner) return;
         if (inventory.Length > activeSlotIndex.Value && inventory[activeSlotIndex.Value] != null)
         {
             Weapon activeWeapon = inventory[activeSlotIndex.Value];
             if (activeWeapon.gameObject.activeSelf)
             {
-                activeWeapon.transform.position = weaponHolder.position;
+                Vector3 offset = IsOwner ? Vector3.zero : weaponHolder.rotation * remoteViewmodelOffset;
+                activeWeapon.transform.position = weaponHolder.position + offset;
                 activeWeapon.transform.rotation = weaponHolder.rotation;
             }
         }
