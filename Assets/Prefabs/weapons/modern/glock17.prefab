@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 0
+  GlobalObjectIdHash: 1318434426
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -84,16 +84,30 @@ MonoBehaviour:
   alwaysIgnoreLayers:
   - Corpse
   - Player
+  drawDebugRays: 1
   animator: {fileID: 6319126974343626218}
   drawTrigger: Draw
   drawStateName: Draw
+  emptyBool: Empty
+  drawEmptyStateName: 
   reloadTrigger: Reload
   fireTrigger: Fire
   drawTag: Draw
+  drawEmptyTag: Draw_Empty
   reloadTag: Reload
+  slotIndex:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: -1
   data: {fileID: 11400000, guid: 319ce45666718d24dbbe008cb79dd314, type: 2}
   reloadShellTrigger: ReloadShell
   reloadEndTrigger: ReloadEnd
+  cycleTrigger: Cycle
+  cycleTag: Cycle
+  reloadStartTag: 
+  reloadEndTag: 
+  debugBulletHoles: 0
 --- !u!95 &6319126974343626218
 Animator:
   serializedVersion: 7

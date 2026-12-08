@@ -374,12 +374,13 @@ MonoBehaviour:
   soundMaxDistance: 20
   pitchFollowsSpeed: 1
   pitchRange: {x: 0.6, y: 1}
+  spinCost: 0
   spinPromptText: Prima [F] para girar a Roda
   swapPrompt: 'Saiu {1}! Prima [F] para Trocar Arma: {0}'
   busyPrompt: "A roda est\xE1 a ser usada."
   stepThroughSlices: 0
   stepStartSlice: 0
-  showDebugOverlay: 1
+  showDebugOverlay: 0
   debugLog: 0
   previewSlice: 0
   savedBaseRotation: {x: 0, y: 0, z: 0, w: 1}

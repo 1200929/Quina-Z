@@ -153,7 +153,7 @@ MonoBehaviour:
   minStaminaToResume: 20
   playerCamera: {fileID: 4504617980776427936}
   mouseSensitivity: 0.1
-  allowNoclip: 1
+  allowNoclip: 0
   noclipSpeed: 10
   noclipFastMultiplier: 3
 --- !u!114 &2323459268781928928

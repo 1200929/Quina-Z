@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// The end game screen. Put this script on the CANVAS (which stays active) and assign the panel,
@@ -39,6 +40,7 @@ public class GameOverScreen : MonoBehaviour
     {
         GameManager.GameOver += Show;
         if (restartButton != null) restartButton.onClick.AddListener(OnRestartClicked);
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private void OnDisable()
@@ -69,6 +71,17 @@ public class GameOverScreen : MonoBehaviour
     {
         if (restartButton != null) restartButton.interactable = false; // avoid double clicks
         if (GameManager.Instance != null) GameManager.Instance.RequestRestart();
+    }
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        Hide();
+        if (gameObject.scene.name == "DontDestroyOnLoad") Destroy(gameObject);
+    }
+
+    private void Hide()
+    {
+        if (panel != null) panel.SetActive(false);
+        if (restartButton != null) restartButton.interactable = true; // pronto para a próxima vez
     }
 
     private static string FormatTime(float seconds)
