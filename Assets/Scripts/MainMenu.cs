@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -80,6 +81,18 @@ public class MainMenu : MonoBehaviour
     [Tooltip("Duração do fade do resto do menu (fundo + painel) (s).")]
     public float menuFadeTime = 1.0f;
 
+    [Header("Música")]
+    [Tooltip("Música do menu principal. Arrasta aqui um AudioClip. Vazio = sem música.")]
+    public AudioClip menuMusic;
+    [Range(0f, 1f)] public float musicVolume = 0.5f;
+    public bool musicLoop = true;
+    [Tooltip("Tempo (s) que a música demora a subir ao volume final. 0 = começa logo.")]
+    public float musicFadeInTime = 2f;
+    [Tooltip("Opcional: Audio Mixer Group (por exemplo o grupo de Música).")]
+    public AudioMixerGroup musicMixerGroup;
+
+    private AudioSource musicSource;
+
     private TMP_InputField nameField;
     private TMP_InputField addressField;
     private TMP_Text addressLabel;
@@ -121,6 +134,7 @@ public class MainMenu : MonoBehaviour
 
         EnsureCamera();
         EnsureEventSystem();
+        StartMusic();
 
         introActive = logoImage != null && !(playIntroOnlyOnce && introAlreadyPlayed);
         BuildUI();
@@ -135,10 +149,45 @@ public class MainMenu : MonoBehaviour
         }
     }
 
+    private void StartMusic()
+    {
+        if (menuMusic == null) return;
+
+        // Sem AudioListener na cena não se ouve nada
+        if (FindFirstObjectByType<AudioListener>() == null)
+        {
+            Camera cam = Camera.main != null ? Camera.main : FindFirstObjectByType<Camera>();
+            if (cam != null) cam.gameObject.AddComponent<AudioListener>();
+        }
+
+        musicSource = gameObject.AddComponent<AudioSource>();
+        musicSource.clip = menuMusic;
+        musicSource.loop = musicLoop;
+        musicSource.playOnAwake = false;
+        musicSource.spatialBlend = 0f; // 2D
+        musicSource.outputAudioMixerGroup = musicMixerGroup;
+        musicSource.volume = musicFadeInTime > 0f ? 0f : musicVolume;
+        musicSource.Play();
+
+        if (musicFadeInTime > 0f) StartCoroutine(FadeInMusic());
+    }
+
+    private IEnumerator FadeInMusic()
+    {
+        float t = 0f;
+        while (t < musicFadeInTime)
+        {
+            t += Time.unscaledDeltaTime;
+            if (musicSource != null) musicSource.volume = Mathf.Lerp(0f, musicVolume, t / musicFadeInTime);
+            yield return null;
+        }
+        if (musicSource != null) musicSource.volume = musicVolume;
+    }
+
     private static void EnsureCamera()
     {
         if (FindFirstObjectByType<Camera>() != null) return;
-        var go = new GameObject("MenuCamera", typeof(Camera));
+        var go = new GameObject("MenuCamera", typeof(Camera), typeof(AudioListener));
         var cam = go.GetComponent<Camera>();
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = Color.black;

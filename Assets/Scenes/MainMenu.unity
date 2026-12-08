@@ -394,6 +394,11 @@ MonoBehaviour:
   logoHoldTime: 1
   logoSlideTime: 1.3
   menuFadeTime: 1
+  menuMusic: {fileID: 8300000, guid: 7669517728840c34abdafb70550c81c4, type: 3}
+  musicVolume: 0.5
+  musicLoop: 1
+  musicFadeInTime: 2
+  musicMixerGroup: {fileID: 0}
 --- !u!4 &1938834909
 Transform:
   m_ObjectHideFlags: 0
