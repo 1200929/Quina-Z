@@ -114,15 +114,8 @@ public class PerkMenu : MonoBehaviour
             countdownText.color = left <= 5f ? new Color(1f, 0.35f, 0.3f) : Color.white;
         }
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         if (!IsOpen || ChatBox.IsTyping) return; // a escrever no chat, 1/2/3 não escolhem perks
-=======
         if (!perkSelectionOpen) return;
->>>>>>> Stashed changes
-=======
-        if (!perkSelectionOpen) return;
->>>>>>> Stashed changes
 
         var kb = Keyboard.current;
         if (kb == null) return;
