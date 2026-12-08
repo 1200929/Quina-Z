@@ -223,7 +223,8 @@ public class ZombieSpawner : NetworkBehaviour
 
             foreach (PlayerHealth health in FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None))
             {
-                health.RespawnIfDead(); // quem sangrou até morrer volta antes da cura/munição/perks
+                // Todos os jogadores caídos ou mortos são reanimados (vida cheia) antes da cura/munição/perks
+                health.ReviveAtRoundEnd();
 
                 health.HealRoundEnd();
 

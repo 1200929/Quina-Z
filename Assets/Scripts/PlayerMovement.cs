@@ -404,6 +404,18 @@ public class PlayerMovement : NetworkBehaviour
         });
     }
 
+    /// <summary>
+    /// Chamado quando o jogador se levanta depois de caído: apaga a velocidade e a altura de queda antigas,
+    /// para não levar dano de queda nem arrancar com a velocidade de quando caiu.
+    /// </summary>
+    public void ResetMotionState()
+    {
+        velocity = Vector3.zero;
+        peakY = transform.position.y;
+        wasGrounded = false;
+        coyoteTimer = 0f;
+    }
+
     public void MoveToSpawnPoint()
     {
         var points = FindObjectsByType<PlayerSpawnPoint>(FindObjectsSortMode.InstanceID);

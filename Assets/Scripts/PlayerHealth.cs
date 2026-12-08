@@ -65,6 +65,12 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
     private string shownPrompt;          // texto que ESTE script pôs no ecrã (null = nenhum)
     private float downedYaw;             // para onde estava virado quando caiu
 
+    // Só no dono: depois de cair, o corpo desce até tocar no chão (não fica a flutuar)
+    private bool settlingOnGround;
+    private float settleFallSpeed;
+    private const float SettleMaxSpeed = 30f;
+    private const float GroundSkin = 0.02f;
+
     /// <summary>Vida máxima real: a base mais o bonus do perk.</summary>
     public float MaxHealth => maxHealth * (perks != null ? perks.MaxHealthMultiplier : 1f);
 
@@ -99,6 +105,9 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
 
             var movement = GetComponent<PlayerMovement>();
             if (movement != null) movement.MoveToSpawnPoint();
+
+            // Se o Revive() correr depois deste callback, levanta-se virado como no spawn
+            downedYaw = transform.eulerAngles.y;
         };
     }
 
@@ -130,7 +139,11 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
 
     private void Update()
     {
-        if (IsOwner) UpdateLocalPlayer();
+        if (IsOwner)
+        {
+            UpdateLocalPlayer();
+            if (settlingOnGround) SettleOnGround();
+        }
         if (IsServer)
         {
             UpdateBleedOut();
@@ -246,14 +259,25 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
     {
         Debug.Log("PLAYER REVIVED!");
 
+        settlingOnGround = false;
+
         // Levanta-se, virado para onde estava
         transform.rotation = Quaternion.Euler(0f, downedYaw, 0f);
 
         var controller = GetComponent<CharacterController>();
+
+        // Deitado, o pivot estava ~0.5 m acima do chão; de pé tem de ficar à altura certa
+        // (senão o CharacterController nasce enterrado no chão)
+        if (controller != null) SnapStandingOnGround(controller);
+
         if (controller != null) controller.enabled = true;
 
         var movementScript = GetComponent<PlayerMovement>();
-        if (movementScript != null) movementScript.enabled = true;
+        if (movementScript != null)
+        {
+            movementScript.enabled = true;
+            movementScript.ResetMotionState(); // sem dano de queda nem velocidade antiga ao levantar
+        }
 
         foreach (Weapon w in GetComponentsInChildren<Weapon>(true))
             w.enabled = true;
@@ -266,14 +290,22 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
         }
     }
 
-    public void RespawnIfDead()
+    /// <summary>
+    /// Fim de ronda (só no servidor): TODOS os jogadores caídos ou mortos voltam com a vida cheia.
+    /// Quem estava caído (ainda a sangrar) levanta-se onde está; quem já tinha morrido de vez
+    /// volta ao ponto de spawn (ver o callback de isDead em OnNetworkSpawn).
+    /// </summary>
+    public void ReviveAtRoundEnd()
     {
-        if (!IsServer || !isDead.Value) return;
+        if (!IsServer || currentHealth.Value > 0f) return; // já está de pé
 
         isDead.Value = false;
-        currentHealth.Value = MaxHealth; 
+        currentHealth.Value = MaxHealth;
         lastDamageTime = Time.time;
     }
+
+    /// <summary>Mantido por compatibilidade com código antigo.</summary>
+    public void RespawnIfDead() => ReviveAtRoundEnd();
 
     private void Die()
     {
@@ -295,5 +327,102 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
             w.gameObject.SetActive(false);
         }
         transform.Rotate(new Vector3(0, 0, 90));
+
+        // O pivot do Player é o centro da cápsula: deitado ficava ~0.5 m no ar (e, se caísse a meio
+        // de um salto, ficava parado no ar porque o CharacterController está desligado).
+        // Por isso o corpo desce até tocar no chão.
+        settleFallSpeed = 0f;
+        settlingOnGround = true;
+    }
+
+    // ---------------------------------------------------------------- Assentar no chão (só o dono)
+    /// <summary>Cada frame: faz o corpo caído descer (com gravidade) até a parte de baixo tocar no chão.</summary>
+    private void SettleOnGround()
+    {
+        if (!TryGetBodyBounds(out Bounds bounds))
+        {
+            settlingOnGround = false;
+            return;
+        }
+
+        if (!TryFindGroundBelow(bounds.center + Vector3.up * 0.25f, out float groundY))
+        {
+            settlingOnGround = false; // sem chão por baixo (fora do mapa): não o persegue para sempre
+            return;
+        }
+
+        float gap = bounds.min.y - groundY; // > 0 no ar, < 0 enterrado
+
+        if (gap <= GroundSkin)
+        {
+            // Chegou: encosta ao chão (e sobe, se estiver enterrado)
+            transform.position += Vector3.up * (-gap + GroundSkin * 0.5f);
+            settlingOnGround = false;
+            return;
+        }
+
+        settleFallSpeed = Mathf.Min(SettleMaxSpeed, settleFallSpeed + Mathf.Abs(Physics.gravity.y) * Time.deltaTime);
+        float step = Mathf.Min(gap, settleFallSpeed * Time.deltaTime);
+        transform.position += Vector3.down * step;
+    }
+
+    /// <summary>Caixa à volta do corpo visível (a cápsula do Player). Se não houver, usa o raio do CharacterController.</summary>
+    private bool TryGetBodyBounds(out Bounds bounds)
+    {
+        bool found = false;
+        bounds = new Bounds(transform.position, Vector3.zero);
+
+        foreach (Renderer r in GetComponentsInChildren<Renderer>())
+        {
+            if (!r.enabled || r.GetComponentInParent<Weapon>() != null) continue;
+            if (!found) { bounds = r.bounds; found = true; }
+            else bounds.Encapsulate(r.bounds);
+        }
+
+        if (found) return true;
+
+        var controller = GetComponent<CharacterController>();
+        if (controller == null) return false;
+
+        // Deitado: a parte de baixo está a um raio do centro
+        float radius = controller.radius * Mathf.Max(transform.lossyScale.x, transform.lossyScale.z);
+        bounds = new Bounds(transform.position, new Vector3(radius * 2f, radius * 2f, radius * 2f));
+        return true;
+    }
+
+    /// <summary>Procura o chão por baixo de um ponto, ignorando o próprio jogador, outros jogadores, zombies e triggers.</summary>
+    private bool TryFindGroundBelow(Vector3 origin, out float groundY)
+    {
+        groundY = 0f;
+        RaycastHit[] hits = Physics.RaycastAll(origin, Vector3.down, 200f,
+                                               Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        if (hits.Length == 0) return false;
+
+        System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+
+        foreach (RaycastHit hit in hits)
+        {
+            if (hit.transform.IsChildOf(transform)) continue;                 // o próprio corpo
+            if (hit.collider.GetComponentInParent<PlayerHealth>() != null) continue; // outro jogador
+            if (hit.collider.GetComponentInParent<ZombieHealth>() != null) continue; // um zombie
+
+            groundY = hit.point.y;
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>Ao levantar: põe o pivot à altura certa para o CharacterController ficar em cima do chão.</summary>
+    private void SnapStandingOnGround(CharacterController controller)
+    {
+        float scaleY = transform.lossyScale.y;
+        // Distância do pivot até aos pés (a cápsula do CharacterController inclui as semiesferas)
+        float feetOffset = (controller.height * 0.5f - controller.center.y) * scaleY;
+
+        if (!TryFindGroundBelow(transform.position + Vector3.up * 0.25f, out float groundY)) return;
+
+        Vector3 pos = transform.position;
+        pos.y = groundY + feetOffset + GroundSkin;
+        transform.position = pos;
     }
 }
