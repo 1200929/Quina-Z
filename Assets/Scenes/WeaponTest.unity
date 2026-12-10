@@ -11448,49 +11448,49 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponTestRig
   recordPoint: {fileID: 2014571293}
   weapons:
-  - {fileID: -6046859839870491681, guid: 0adb7653f81aa464aa9b9adb6014b40d, type: 3}
+  - {fileID: -4636647440872908025, guid: 9c70af2dcd36c60488baee665339a9e1, type: 3}
+  - {fileID: -4636647440872908025, guid: f42f2d25c9d9e2f4caa709c41b76ac94, type: 3}
+  - {fileID: 6328442887167635146, guid: 0255e1b56431164428024c99abe7fedd, type: 3}
+  - {fileID: 6328442887167635146, guid: bbb217d9bb0e33440ba8276caddab162, type: 3}
   - {fileID: 1699595963234178282, guid: 34624edd00b3e784a944328bd4957a33, type: 3}
   - {fileID: 1699595963234178282, guid: 27dbee8ed0e11ff4db1477e2a2aed0db, type: 3}
-  - {fileID: 5712255810809184627, guid: 17e7fa63f19c1ab488c429101edc55de, type: 3}
+  - {fileID: 2378279613410687096, guid: 6b247e1fd65935f41b6c1e93122d4149, type: 3}
+  - {fileID: 2378279613410687096, guid: 9eca93d27a87bc94daf8ebce49d59c72, type: 3}
+  - {fileID: 3264009425646641990, guid: 020b1c602fde0fb4f9cc600beb36b815, type: 3}
+  - {fileID: 8551582316687321658, guid: 72488d385afaf114e8c5df8981f88926, type: 3}
+  - {fileID: 8551582316687321658, guid: f2aeedd71ca74b94f87211c31d533249, type: 3}
+  - {fileID: 8551582316687321658, guid: 9f38ac3636b9de442b3f4a9fb3039894, type: 3}
   - {fileID: 379392234764328857, guid: 3bed82c808da6854483f67c70cd12f45, type: 3}
   - {fileID: 379392234764328857, guid: 9fbded262fa54ac4a91e8f83d57a5ff0, type: 3}
   - {fileID: 379392234764328857, guid: 5dcc9978ed8cd1446948f6230179c951, type: 3}
   - {fileID: 6136893295068095737, guid: c79d99e0d8fbdef4a894a3e55a6818d1, type: 3}
   - {fileID: 6136893295068095737, guid: 0b7cafe78747c274383d3fb8b3e62132, type: 3}
   - {fileID: 6136893295068095737, guid: f12cb1858e8bdd4429b84687643d6093, type: 3}
-  - {fileID: 8918846153190674870, guid: 7382289a9dc05d04592bbaaf551ad296, type: 3}
-  - {fileID: 8918846153190674870, guid: f2848b8dbd8fc2e418bcb2c0d4549af7, type: 3}
-  - {fileID: 8918846153190674870, guid: 0fe8d58bb63f5014492ffe07a0f3e893, type: 3}
-  - {fileID: 696349025596042653, guid: 972b5d01cedb2154b879077b407d2e1e, type: 3}
-  - {fileID: 1321515078087972662, guid: 492f65df7532aef449ecbf78648a6ecd, type: 3}
-  - {fileID: 3748698547144709524, guid: 92f6c94d02d40854fb9f00c8ddd72d9d, type: 3}
-  - {fileID: 3748698547144709524, guid: afcc09feaa9f9cd4c834ebaed8964236, type: 3}
   - {fileID: 5685023107342810759, guid: 56143726dd5eb6748948ac07ae570db1, type: 3}
+  - {fileID: 5712255810809184627, guid: 17e7fa63f19c1ab488c429101edc55de, type: 3}
   - {fileID: 1965139093139232967, guid: d312a5a48550938419f6c653a18eb62e, type: 3}
+  - {fileID: 1965139093139232967, guid: a811ac46e3b0d80439ab8f92ab50e127, type: 3}
+  - {fileID: 3352419512724396658, guid: 667b454d732aa2b4794121b0a869194f, type: 3}
+  - {fileID: 3990994299670532730, guid: 9302cd174d43b1444b9bf4569889922b, type: 3}
+  - {fileID: 8886863889923736824, guid: 294e596bc1e9be946a70917e0fdb0214, type: 3}
   - {fileID: -2639498727539546751, guid: e5b5e3106301f034e8eff98cd90a7e10, type: 3}
-  - {fileID: 4490126374879593060, guid: 050b70822a04f6845ba8e841fd5c54a5, type: 3}
   - {fileID: -2639498727539546751, guid: 8340f1365a0715c4792256d9cbe3b26c, type: 3}
+  - {fileID: 4490126374879593060, guid: 050b70822a04f6845ba8e841fd5c54a5, type: 3}
   - {fileID: -3194035236134611682, guid: d02b3ffc45887c04bae4d9d8bc3f4eb4, type: 3}
   - {fileID: -3194035236134611682, guid: 991faa684285729409d4345fdde3958e, type: 3}
-  - {fileID: -4636647440872908025, guid: 9c70af2dcd36c60488baee665339a9e1, type: 3}
-  - {fileID: -4636647440872908025, guid: f42f2d25c9d9e2f4caa709c41b76ac94, type: 3}
+  - {fileID: 696349025596042653, guid: 972b5d01cedb2154b879077b407d2e1e, type: 3}
+  - {fileID: 1321515078087972662, guid: 492f65df7532aef449ecbf78648a6ecd, type: 3}
+  - {fileID: -6046859839870491681, guid: 0adb7653f81aa464aa9b9adb6014b40d, type: 3}
+  - {fileID: 3748698547144709524, guid: 92f6c94d02d40854fb9f00c8ddd72d9d, type: 3}
+  - {fileID: 3748698547144709524, guid: afcc09feaa9f9cd4c834ebaed8964236, type: 3}
   - {fileID: -6601968451723406631, guid: c13a3f2d1d85eb647b55b74904f72eb1, type: 3}
   - {fileID: -6601968451723406631, guid: edff2c04e3b0e494ab5d804613f5cde0, type: 3}
-  - {fileID: 3352419512724396658, guid: 667b454d732aa2b4794121b0a869194f, type: 3}
   - {fileID: 3309195555489761748, guid: 074c4db1f0f695b4ea9977e0540277bd, type: 3}
-  - {fileID: 3990994299670532730, guid: 9302cd174d43b1444b9bf4569889922b, type: 3}
-  - {fileID: 6328442887167635146, guid: 0255e1b56431164428024c99abe7fedd, type: 3}
-  - {fileID: 6328442887167635146, guid: bbb217d9bb0e33440ba8276caddab162, type: 3}
-  - {fileID: 8551582316687321658, guid: 72488d385afaf114e8c5df8981f88926, type: 3}
-  - {fileID: 8551582316687321658, guid: f2aeedd71ca74b94f87211c31d533249, type: 3}
-  - {fileID: 8551582316687321658, guid: 9f38ac3636b9de442b3f4a9fb3039894, type: 3}
-  - {fileID: 8886863889923736824, guid: 294e596bc1e9be946a70917e0fdb0214, type: 3}
-  - {fileID: 2378279613410687096, guid: 6b247e1fd65935f41b6c1e93122d4149, type: 3}
-  - {fileID: 2378279613410687096, guid: 9eca93d27a87bc94daf8ebce49d59c72, type: 3}
-  - {fileID: 3264009425646641990, guid: 020b1c602fde0fb4f9cc600beb36b815, type: 3}
-  - {fileID: 1965139093139232967, guid: a811ac46e3b0d80439ab8f92ab50e127, type: 3}
+  - {fileID: 8918846153190674870, guid: 7382289a9dc05d04592bbaaf551ad296, type: 3}
+  - {fileID: 8918846153190674870, guid: 0fe8d58bb63f5014492ffe07a0f3e893, type: 3}
+  - {fileID: 8918846153190674870, guid: f2848b8dbd8fc2e418bcb2c0d4549af7, type: 3}
   slot: 0
-  teleportOnWeaponChange: 1
+  teleportOnWeaponChange: 0
   godMode: 1
   giveFirstOnStart: 1
 --- !u!4 &43305259
@@ -71852,9 +71852,9 @@ MonoBehaviour:
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 0
+  m_InScenePlaced: 1
   ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
+  SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
   DontDestroyWithOwner: 0
   AutoObjectParentSync: 1
@@ -162135,9 +162135,9 @@ MonoBehaviour:
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 0
+  m_InScenePlaced: 1
   ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
+  SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
   DontDestroyWithOwner: 0
   AutoObjectParentSync: 1
@@ -530687,9 +530687,9 @@ MonoBehaviour:
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 0
+  m_InScenePlaced: 1
   ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
+  SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
   DontDestroyWithOwner: 0
   AutoObjectParentSync: 1
